@@ -95,7 +95,9 @@ table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:ta
 th{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;text-align:right;white-space:nowrap}
 td{padding:7px 8px;text-align:right;border-top:1px solid var(--ln);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-.odds th,.odds td{text-align:center;padding:8px 6px}.odds th:first-child,.odds td:first-child{text-align:left;padding-left:0}
+.odds th,.odds td{text-align:center;padding:8px 6px}
+.odds tr.grp th{padding:0 6px 4px;text-transform:none;letter-spacing:0}.odds tr.grp th span{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;border-radius:9px;background:var(--prt);color:var(--pr);font-size:11px;font-weight:800}.odds tr.grp th.sep span{background:var(--soft);color:var(--tx)}
+.odds th.tn{font-size:14px;font-weight:800;color:var(--tx);line-height:1.1}.odds th.tn small{display:block;font-size:9px;font-weight:700;color:var(--mu);letter-spacing:.04em}.odds th:first-child,.odds td:first-child{text-align:left;padding-left:0}
 .odds td:first-child b{display:block;font-size:13px}.odds td:first-child small{display:block;font-size:11px;color:var(--mu)}
 .odds td.pc{background:rgba(83,82,212,var(--a));font-weight:700;border:2px solid #fff;border-radius:8px;min-width:44px}.odds td.pc[data-hi]{color:#fff}
 .odds td.nil{color:#D6D7E4}
@@ -201,7 +203,7 @@ th:first-child,td:first-child{text-align:left}
 <details><summary>View as table</summary><div class="tw"><table id="dt"></table></div></details>
 </section>
 
-<footer>made with love by <a href="https://mirakingshot.github.io/">Mira [221330479]</a></footer>
+<footer>made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></footer>
 </div>
 </div>
 <script>
@@ -293,10 +295,11 @@ const ro={};["c1","c2","c3","c4"].forEach(id=>new ResizeObserver(()=>{const w=$(
 try{const g=localStorage.getItem("tgGroup"),r={a:"Servers 1428–1558",b:"Servers 1559–1689"}[g];if(r)$("srvr").textContent=r}catch(e){}
 /* TTG odds per tier: [TTG result, chance %] */
 const ODDS=[[[1,65],[2,25],[3,10]],[[2,85],[3,15]],[[3,85],[4,12.5],[5,2],[6,.5]],[[3,75],[4,15],[5,5],[6,3],[7,1],[8,.5],[9,.5]],[[3,70],[4,12],[5,9],[6,4],[7,1.5],[8,1],[9,1],[10,.5],[11,.5],[12,.5]]];
-(()=>{let h='<tr><th>Tier</th>'+Array.from({length:12},(_,i)=>'<th>'+(i+1)+'</th>').join("")+'<th class="sep">Average</th><th>Shitty</th><th>Guaranteed</th></tr>';
+(()=>{let h='<tr class="grp"><th></th><th colspan="12"><span><img class="gi" src="temperedtruegold.png" alt="">TTG you get from one refinement</span></th><th colspan="3" class="sep"><span>Average TTG per refinement</span></th></tr>'+
+'<tr><th>Tier</th>'+Array.from({length:12},(_,i)=>'<th class="tn">'+(i+1)+'<small>TTG</small></th>').join("")+'<th class="sep">Average</th><th>Shitty</th><th>Guaranteed</th></tr>';
 ODDS.forEach((o,t)=>{const m=new Map(o);h+='<tr><td><b>Tier '+(t+1)+'</b><small>#'+(t*20+1)+'–'+(t*20+20)+' · '+T[t]+' TG</small></td>';
 for(let v=1;v<=12;v++){const p=m.get(v);h+=p?'<td class="pc" style="--a:'+Math.sqrt(p/100).toFixed(3)+'"'+(p>=40?' data-hi':'')+'>'+p+'%</td>':'<td class="nil">·</td>'}
 h+='<td class="sep"><b>'+(+AV[t].toFixed(3))+'</b></td><td>'+(+SH[t].toFixed(3))+'</td><td>'+MN[t]+'</td></tr>'});
-$("ot").innerHTML=h+'<tr class="cap"><td></td><td colspan="12">TTG per refinement</td><td colspan="3" class="sep">TTG per refinement, by luck</td></tr>'})();
+$("ot").innerHTML=h})();
 all();
 </script></body></html>
