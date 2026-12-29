@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My TG Goal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#EEF0F7;--shell:#fff;--side:#FCFCFE;--tx:#1C1E3C;--mu:#9A9DB5;--ln:#EEEFF5;--soft:#F7F8FC;--pr:#5352D4;--prt:#ECECFC;--co:#F86F6B;--cot:#FEEDEC;--ye:#F2B53C;--yet:#FFF5DE;--s:36px;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+
+/* shell (shared with planner) */
+.shell{max-width:1320px;margin:28px auto;display:grid;grid-template-columns:244px minmax(0,1fr);background:var(--shell);border-radius:32px;box-shadow:0 30px 80px rgba(70,80,140,.10);overflow:hidden}
+.sidebar{background:var(--side);padding:34px 22px 26px;display:flex;flex-direction:column;border-right:1px solid var(--ln)}
+.brand{font-size:22px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;margin:0 12px 44px}.brand em,.brand i{font-style:normal;color:var(--pr)}
+.nav-label{margin:0 14px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#B5B8CC}
+.side-nav+.nav-label{margin-top:30px}
+.side-nav{display:flex;flex-direction:column;gap:8px}
+.side-nav a{position:relative;display:flex;align-items:center;gap:14px;min-height:46px;padding:10px 14px;line-height:1.25;border-radius:14px;color:var(--mu);text-decoration:none;font-weight:600}
+.side-nav a:hover{color:var(--tx)}
+.side-nav a.active{background:var(--cot);color:var(--tx);font-weight:700}.side-nav a.active svg{color:var(--pr)}
+.side-nav a.active:after{content:"";position:absolute;right:-23px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--pr)}
+.side-nav svg{width:20px;height:20px;flex:none}
+.sub{display:flex;flex-direction:column;gap:2px;margin:2px 0 6px 23px;padding-left:9px;border-left:1.5px solid var(--ln)}
+.side-nav a.srv{min-height:0;gap:10px;padding:6px 8px;border-radius:12px;font-weight:400}
+.side-nav a.srv:hover{background:var(--soft)}
+.srv>span{display:flex;flex-direction:column;min-width:0;white-space:nowrap}
+.srv b{font-size:13px;font-weight:600;line-height:1.3}.srv span small{font-size:11px;color:var(--mu)}
+.dt{width:34px;height:34px;flex:none;border-radius:10px;background:var(--soft);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px;line-height:1}
+.dt small{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:2px}
+.workspace{min-width:0;padding:34px 32px 26px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:26px}
+.topbar h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.topbar p{margin:4px 0 0;color:var(--mu);font-size:13px;max-width:640px}
+.profile{display:flex;align-items:center;gap:12px;flex:none}
+.profile b{display:block;font-size:13px;text-align:right}.profile div span{display:block;font-size:11px;color:var(--mu);text-align:right}
+.ovl{padding:8px 14px;border-radius:12px;background:var(--tx);color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}.ovl:hover{background:var(--pr)}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#8C8BF0,var(--pr));color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 8px 18px rgba(83,82,212,.25)}
+.card{background:#fff;border-radius:22px;padding:22px;margin-bottom:22px;box-shadow:0 8px 30px rgba(70,80,140,.07)}
+.card h2{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:700}
+.note{color:var(--mu);font-size:12px;margin:14px 0 0}
+footer{text-align:center;color:var(--mu);font-size:12px;margin-top:6px}
+footer a{color:inherit;font-weight:700;text-decoration:none}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.ch p{margin:4px 0 0;font-size:12px;color:var(--mu)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--soft);flex:none}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;color:var(--mu);cursor:pointer}
+.seg button:hover{color:var(--tx)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--pr);box-shadow:0 2px 8px rgba(70,80,140,.10)}
+
+/* summary tiles */
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.stat{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 30px rgba(70,80,140,.07);display:flex;align-items:center;gap:12px}
+.stat i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;font-style:normal;font-weight:800;font-size:13px}
+.stat b{display:block;font-size:20px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}.stat span{display:block;font-size:12px;color:var(--mu)}
+.i1{background:var(--yet);color:#B07A0E}.i2{background:var(--prt);color:var(--pr)}.i3{background:var(--cot);color:var(--co)}.i4{background:var(--soft);color:var(--tx)}
+
+/* tables */
+.w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;padding:0 10px 10px;text-align:right;white-space:nowrap;vertical-align:bottom}
+td{padding:11px 10px;text-align:right;border-top:1px solid var(--ln);white-space:nowrap;vertical-align:middle}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+td:first-child{font-weight:600}
+.lv{display:inline-grid;place-items:center;min-width:42px;height:26px;padding:0 8px;border-radius:8px;background:var(--prt);color:var(--pr);font-weight:800;font-size:11px}
+.pq{display:flex;flex-wrap:wrap;gap:6px}
+.pq i{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--tx);white-space:nowrap}
+.tg{font-weight:800;color:#8A5F00}.tt{font-weight:800;color:var(--pr)}
+tr.sum td{background:var(--soft);font-weight:800;border-top:0}tr.sum td:first-child{border-radius:12px 0 0 12px}tr.sum td:last-child{border-radius:0 12px 12px 0}
+tr.sum.cu td{background:var(--prt)}
+tr.gap td{border:0;padding:3px}
+
+/* responsive (same breakpoints as planner) */
+@media(max-width:1180px){.shell{grid-template-columns:84px minmax(0,1fr)}.sidebar{padding:30px 14px}.brand{margin:0 0 40px;text-align:center;font-size:18px}.brand em,.brand span{display:none}.side-nav a span,.nav-label{display:none}.side-nav a{justify-content:center;padding:0}.side-nav a.active:after{right:-15px}.side-nav a.srv{justify-content:center;padding:4px 0}.sub{margin:4px 0;padding:8px 0;border:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}}
+@media(max-width:1000px){.kp{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.shell{display:block;margin:0;border-radius:0;box-shadow:none;background:var(--bg)}.sidebar{display:block;background:none;border:0;padding:20px 16px 0}.brand,.sub{display:none}.nav-label{display:block;margin:0 2px 8px}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pages a{justify-content:center;padding:0 8px;background:#fff;box-shadow:0 6px 20px rgba(70,80,140,.07);font-size:12px}.pages a svg{display:none}.pages a span{display:inline;white-space:normal;text-align:center;line-height:1.2}.pages a.active{background:var(--prt);box-shadow:inset 0 0 0 1.5px var(--pr)}.pages a.active:after{display:none}
+.workspace{padding:20px 16px}.topbar{flex-direction:column}.topbar h1{font-size:22px}.profile{display:none}.card{padding:16px;border-radius:20px;margin-bottom:16px}.ch{flex-wrap:wrap}.kp{gap:12px;margin-bottom:16px}.stat{padding:14px;border-radius:20px}.stat b{font-size:17px}
+.stk tr:first-child{display:none}.stk tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 0;border-top:1px solid var(--ln)}.stk tr:nth-child(2){border-top:0}
+.stk td{border:0;padding:0;text-align:left;white-space:normal;min-width:0}.stk td:before{content:attr(data-l);display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.stk td:first-child,.stk td.l{grid-column:1/-1}.stk td:first-child:before{display:none}
+.stk tr.gap{display:none}.stk tr.sum{border-radius:14px;padding:12px 14px;border:0;margin-top:8px;background:var(--soft)}.stk tr.sum.cu{background:var(--prt)}.stk tr.sum td{background:none}}
+@media(max-width:720px){.sidebar .brand{display:block!important;margin:0 2px 18px;text-align:left;font-size:22px}.sidebar .brand em,.sidebar .brand span{display:inline!important}}
+.gi{width:1.3em;height:1.3em;vertical-align:-.32em;margin-right:.3em;object-fit:contain}.gi.gl{width:28px;height:28px;margin:0;vertical-align:middle}.gi.gx{width:46px;height:46px;vertical-align:-5px;margin-right:10px}
+.side-nav a.ext{margin-top:17px}.side-nav a.ext:before{content:"";position:absolute;left:14px;right:14px;top:-13px;height:1px;background:var(--ln)}
+@media(max-width:720px){.side-nav a.ext{grid-column:1/-1;margin-top:9px}.side-nav a.ext:before{top:-9px;left:4px;right:4px;background:#DCDDE8}}
+/* calendar */
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#mt{font-size:17px;font-weight:800}
+.nav div{display:flex;gap:8px}
+.nav button{width:30px;height:30px;padding:0;border:1.5px solid var(--ln);border-radius:9px;background:#fff;color:var(--tx);cursor:pointer;display:grid;place-items:center;font-size:16px;line-height:1}
+.nav button#nx:not(:disabled){color:var(--co);border-color:#FBD3D1}
+.nav button:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px}
+.cal b{font-size:10px;font-weight:700;color:var(--mu);text-align:center;text-transform:uppercase;letter-spacing:.04em;padding-bottom:8px}
+.c{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;min-width:0}
+.c:before{content:"";position:absolute;top:0;left:0;right:0;height:var(--s)}
+.c.in:before{background:var(--prt)}
+.c.a:before{left:50%}.c.z:before{right:50%}
+.c.in.rs:before{border-radius:12px 0 0 12px}.c.in.re:before{border-radius:0 12px 12px 0}.c.in.rs.re:before{border-radius:12px}
+.n{position:relative;z-index:1;width:var(--s);height:var(--s);border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:600}
+.c.x .n,.c.off .n{color:#C6C8D8}
+.c.pk{cursor:pointer}.c.pk .n{box-shadow:inset 0 0 0 1.5px var(--pr);color:var(--pr);font-weight:700}
+.c.pk:not(.sel):not(.sel1):hover .n{background:#fff}
+.c.in1:before{background:var(--yet)}
+.c.st .n,.c.sel .n{background:var(--pr);color:#fff;box-shadow:0 6px 14px rgba(83,82,212,.32)}
+.c.sel1 .n{background:var(--ye);color:var(--tx);box-shadow:0 6px 14px rgba(242,181,60,.35)}
+.c.rl .n{background:var(--co);color:#fff;box-shadow:0 6px 14px rgba(248,111,107,.32)}
+.m{height:12px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:700;font-style:normal;color:var(--pr)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--pr)}.dot.kv{background:var(--co)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln);font-size:11px;color:var(--mu)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:5px;flex:none;font-style:normal}
+.lg-ye{background:var(--ye)}.lg-rl{background:var(--co)}.lg-pr{background:var(--pr)}.lg-pk{box-shadow:inset 0 0 0 1.5px var(--pr)}.lg-in{background:var(--prt)}
+.legend i.dot{width:6px;height:6px;margin:0 4px}
+.lg-q{width:auto!important;height:auto!important;color:var(--pr);font-weight:800;font-size:10px}
+
+/* goal page */
+button,input,select{font:inherit;color:inherit}
+select:focus-visible,input:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+[hidden]{display:none!important}
+.wiz{max-width:820px;margin:0 auto}.wiz h2:focus{outline:none}
+.steps{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:0 0 18px;padding:0;scroll-margin-top:12px}
+.steps button{width:100%;display:flex;align-items:center;gap:8px;padding:8px 2px 10px;border:0;border-bottom:3px solid var(--ln);background:none;color:var(--mu);font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.steps i{width:24px;height:24px;flex:none;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.steps .done button{border-color:var(--pr);color:var(--tx)}.steps .done i{background:var(--prt);color:var(--pr)}
+.steps [aria-current]{border-color:var(--pr)!important;color:var(--pr)}.steps [aria-current] i{background:var(--pr)!important;color:#fff!important}.steps button:disabled{cursor:default;opacity:.6}
+.snav{display:flex;align-items:center;gap:12px;margin-top:22px}.snav .note{margin:0}.snav .cta{margin:0 0 0 auto;padding:13px 22px;font-size:14px}.cta:disabled{background:var(--ln);color:var(--mu);cursor:default;filter:none}
+.bk{padding:13px 18px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}.bk:hover{border-color:var(--pr);color:var(--pr)}#s4>.snav{margin:0 0 22px}
+.cal .n{align-content:center;line-height:1.05}.cal .n small{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.stw,.gw{padding:14px;border:1.5px solid var(--ln);border-radius:18px}.stw{background:var(--cot);border-color:#FBD3D1}.gw{margin-top:8px;cursor:pointer}.gw:hover{border-color:#B9B8F2}.gw.on{border-color:var(--pr);box-shadow:inset 0 0 0 1px var(--pr)}
+.gwh{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:14px;padding:0;border:0;border-radius:12px;background:none;text-align:left}button.gwh{cursor:pointer}.stw .gwh:last-child{margin-bottom:0}
+.gwh span{min-width:0}.gwh b{display:block;font-size:15px;font-weight:800;line-height:1.3}.gwh span small{display:block;font-size:12px;font-weight:600;color:var(--mu)}.stw .gwh span small{color:#B8423E}
+.gwh em{margin-left:auto;flex:none;padding:6px 12px;border-radius:10px;background:var(--soft);font-style:normal;font-size:12px;font-weight:700}.gw.on em{background:var(--pr);color:#fff}
+.dtl{width:46px;height:48px;flex:none;border-radius:12px;background:var(--prt);color:var(--pr);display:grid;place-items:center;align-content:center;font-style:normal;font-size:18px;font-weight:800;line-height:1.1}.dtl small{font-size:10px;text-transform:uppercase;letter-spacing:.05em}.gw.on .dtl{background:var(--pr);color:#fff}.stw .dtl{background:var(--co);color:#fff}
+.stw .c.in:before{background:#fff}.c.st .n{background:var(--co);box-shadow:none}.c.sel .n{background:var(--pr);color:#fff}.gw .c.pk{cursor:inherit}
+.gwc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}.gwc b{font-weight:800}.gwc span{padding-left:12px;border-left:1.5px solid #D5D7E5;font-weight:600}.gwc.no{color:#B8423E;background:var(--cot);font-weight:700}
+@media(max-width:480px){.gwc{flex-direction:column;align-items:flex-start}.gwc span{padding:0;border:0}}
+.pk-h{margin:26px 0 4px;font-size:15px;font-weight:800}
+.btw{margin-top:8px;border:1.5px solid var(--ln);border-radius:14px}.btw summary{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;list-style:none;font-size:12px;font-weight:700}.btw summary::-webkit-details-marker{display:none}.btw summary:hover{background:var(--soft);border-radius:12px}.btw summary span{color:var(--mu);font-weight:600}
+.btw .chev{margin-left:auto;width:18px;height:18px;flex:none;color:var(--mu);transition:transform .2s}.btw[open] .chev{transform:rotate(180deg)}.btw .cal{padding:6px 14px 8px}@media(prefers-reduced-motion:reduce){.btw .chev{transition:none}}
+.more{width:100%;margin-top:14px}.fit{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:13px}.fit .warn{margin:0}
+@media(max-width:720px){.steps{gap:6px}.steps button{flex-direction:column;gap:4px;font-size:11px;text-align:center}.snav{flex-wrap:wrap}.snav .cta{flex:1}#need{flex-basis:100%}}
+.card h2{margin:0 0 16px}
+.step{width:24px;height:24px;border-radius:8px;background:var(--prt);color:var(--pr);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.row.top{margin-top:0}.row.have{margin-bottom:20px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:6px}
+input,select{width:100%;padding:10px 12px;border:1.5px solid transparent;border-radius:12px;background:var(--soft);font-size:14px}
+input:focus,select:focus{border-color:var(--pr);outline:none}
+.warn{color:var(--co);font-size:13px;font-weight:600;margin-top:12px}.warn:empty,.note:empty{display:none}
+#bt td{padding:7px 8px}#bt th,#bt td{text-align:left}#bt th:nth-child(n+4),#bt td:nth-child(n+4){text-align:right}
+.mos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}.mo{--s:28px}.mo h3{margin:0 0 8px;font-size:14px;font-weight:800}.mo .cal{row-gap:3px}.mo .cal b{padding-bottom:4px;font-size:9px}.mo .n{font-size:11px;border-radius:9px}.mo .m{height:11px;font-size:9px}
+.legend.mol{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 22px;padding:0 0 18px;border-top:0;border-bottom:1px solid var(--ln)}
+@media(max-width:560px){.mos{grid-template-columns:1fr}.mo{--s:32px}}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:14px}.how button{padding:22px 20px;border:1.5px solid var(--ln);border-radius:18px;background:#fff;text-align:left;cursor:pointer}.how button:hover{border-color:var(--pr);background:var(--prt)}.how b{display:block;margin-bottom:4px;font-size:17px;font-weight:800}.how span{font-size:13px;color:#6B6E8A}
+.wiz:not(.help) .help-only,.help .know-only,.help #auto,.help #bt tr.sum{display:none}.help #bt th:nth-child(n+3),.help #bt td:nth-child(n+3){display:none}.help #bt td:nth-child(2) select{max-width:240px}
+.pick{display:block;width:100%;margin-top:10px;padding:14px;border:1.5px solid var(--ln);border-radius:18px;background:#fff;text-align:left;cursor:pointer}.pick:hover{border-color:#B9B8F2}.pick[aria-pressed=true]{border-color:var(--pr);box-shadow:inset 0 0 0 1px var(--pr)}
+.pick .gwh{margin-bottom:12px}.pick .gwc{margin:0}.pick[aria-pressed=true] em{background:var(--pr);color:#fff}
+@media(max-width:560px){.how{grid-template-columns:1fr}}
+#lfw{margin-top:16px}.help #lfw{margin-top:0}#lfw label{color:var(--tx);font-size:13px}#lfw .note{margin-top:6px}
+/* goal date: buttons stay in view while the list scrolls (clip, because overflow:hidden on the shell would stop sticky working) */
+.shell{overflow:clip}html:has(#s3:not([hidden])){scroll-padding-bottom:100px}
+#s3>.snav{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:10;margin:18px -10px 0;padding:10px;border-radius:18px;background:#fff;box-shadow:0 8px 30px rgba(28,30,60,.18)}
+.lbl{margin-bottom:6px;font-size:12px;font-weight:600;color:var(--mu)}.strow{gap:22px}.dp{padding:14px;border:1.5px solid var(--ln);border-radius:18px}.dp .nav{margin-bottom:10px}.dp .nav b{font-size:15px;font-weight:800}.dp .nav button{width:36px;height:36px}
+.dpg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;justify-items:center}.dpg>b{padding-bottom:4px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase}
+.dpg button{width:100%;max-width:42px;height:38px;padding:0;border:0;border-radius:11px;background:none;font-size:13px;font-weight:600;cursor:pointer}.dpg button:hover:not(:disabled){background:var(--prt);color:var(--pr)}.dpg button:disabled{color:#C6C8D8;cursor:default}.dpg button.td{box-shadow:inset 0 0 0 1.5px var(--ln)}.dpg button[aria-pressed=true]{background:var(--co);color:#fff}
+.dps{margin:10px 0 0;font-size:13px;font-weight:700}
+@media(max-width:720px){.strow{grid-template-columns:1fr}}
+.tls{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:14px}.tl{padding:16px 18px;border-radius:18px;background:var(--soft);font-variant-numeric:tabular-nums}
+.tl span{display:block;font-size:12px;font-weight:600;color:#6B6E8A}.tl div>b{display:block;font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.tl.wide{display:grid;grid-template-columns:1fr 1fr}.tl.wide>div+div{padding-left:18px;border-left:1px solid #E1E3EE}
+.tl p{display:flex;flex-wrap:wrap;gap:2px 18px;margin:6px 0 0}.tl p b{font-size:13px;font-weight:800;color:var(--ink,#1C1E3C)}
+@media(max-width:720px){.tls{grid-template-columns:1fr 1fr}.tls .tl:first-child{grid-column:1/-1}.tls .tl:not(:first-child){display:grid;padding:14px}.tls .tl:not(:first-child)>div{display:flex;flex-direction:column;justify-content:space-between}}
+.plg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:20px}.plg .mos{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.plg .legend.mol{margin:16px 0 0;padding:0;border:0}
+.sm-p{border:1.5px solid var(--ln);border-radius:16px;padding:14px 16px}.sm-p h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:700}.pp{font-style:normal;font-size:10px;font-weight:800;padding:2px 8px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;background:var(--prt);color:var(--pr)}
+.sm-l{list-style:none;margin:0;padding:0}.sm-l li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--ln);font-size:13px}.sm-l li:first-child{border-top:0}.sm-l li:last-child{padding-bottom:0}.sm-l li>span:last-child{white-space:nowrap}.sm-l small{color:var(--mu);font-weight:600}.sm-lv{display:inline-block;min-width:46px;text-align:center;padding:2px 8px;border-radius:7px;background:var(--pr);color:#fff;font-weight:800;font-size:11px}
+@media(max-width:1000px){.plg{grid-template-columns:1fr}}@media(max-width:560px){.plg .mos{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;width:max-content;max-width:min(480px,calc(100vw - 32px));padding:14px 18px;border-radius:14px;background:var(--tx);color:#fff;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(28,30,60,.3);transform:translate(-50%,12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#bt tr.hit td{animation:hit 1.6s ease-out}@keyframes hit{0%,40%{background:var(--yet)}100%{background:transparent}}@media(prefers-reduced-motion:reduce){.toast{transition:none}#bt tr.hit td{animation:none}}
+.gl-c{display:flex;align-items:center;gap:8px}.gl-c select{flex:1}
+.clr{width:28px;height:28px;flex:none;padding:0;border:0;border-radius:8px;background:var(--cot);color:var(--co);font-weight:700;cursor:pointer;display:grid;place-items:center}.clr:disabled{background:var(--soft);color:#C6C8D8;cursor:default}.setall .clr:disabled{background:#fff}
+#bt select{min-width:86px;padding:8px 10px;font-weight:700}#bt tr.up select[data-goal]{background:var(--prt);color:var(--pr)}
+#bt tr.grp th{padding:16px 8px 5px;font-size:12px;font-weight:700;color:var(--mu);text-transform:none;letter-spacing:0}#bt tr.grp+tr td{border-top:0}
+.wk{--s:32px;display:grid;grid-template-columns:120px minmax(0,1fr) 150px;gap:8px 28px;align-items:end;padding:14px 0;border-top:1px solid var(--ln)}.wk:first-child{padding-top:0;border-top:0}.wk .cal{row-gap:2px}.wk .cal b{padding-bottom:4px}
+.wk-h,.wk-r{padding-bottom:14px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}.wk-h b{display:block;margin-bottom:3px;font-size:14px;font-weight:800}.wk-h span{display:block;white-space:nowrap}.wk-r{display:flex;flex-wrap:wrap;justify-content:space-between}.wk-r span{color:var(--mu)}.wk-r b{font-weight:700}.wk-r .bar{flex-basis:100%}
+@media(max-width:1000px){.wk{grid-template-columns:1fr;gap:10px;padding:16px 0}.wk-h,.wk-r{padding:0}.wk-h{display:flex;align-items:baseline;gap:14px}.wk-h b{margin:0 auto 0 0}}
+.sh{margin:20px 0 8px;font-size:12px;font-weight:700;color:var(--mu)}.sh:before,#bt tr.grp th:before{content:"";display:inline-block;width:4px;height:12px;margin-right:7px;border-radius:2px;background:#C6C8D8;vertical-align:-1px}
+#bt tr.setall td{border-top:0;background:var(--soft)}#bt tr.setall select{background:#fff}#bt tr.setall td:first-child{border-radius:12px 0 0 12px}#bt tr.setall td:last-child{border-radius:0 12px 12px 0}
+.pdrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;font-size:12px;font-weight:600;color:var(--mu)}
+.cta{margin-top:12px;padding:10px 16px;border:0;border-radius:12px;background:var(--pr);color:#fff;font-size:13px;font-weight:700;cursor:pointer}.cta:hover{filter:brightness(1.08)}
+.bar{height:6px;background:var(--prt);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--pr)}
+@media(max-width:720px){#bt td,#bt td:nth-child(n+4){text-align:left;padding:0}#bt tr.setall{background:var(--soft);border-radius:14px;padding:12px 14px;border:0}#bt tr.setall+tr{border-top:0}#bt tr.setall td:nth-child(n+4){display:none}.row{gap:10px}.gl-c{gap:6px}#bt .gl-c select{min-width:0}.clr{width:34px;height:36px}}
+/* levels on phones: one row per building, headings once at the top, costs under the name */
+@media(max-width:720px){#bt tr{display:grid;grid-template-columns:auto minmax(0,1fr) 75px 107px;gap:0 6px;align-items:center;padding:7px 0}#bt tr:first-child{display:grid;padding:0 0 6px;border:0}#bt th{padding:0;font-size:10px}#bt th:nth-child(n+4),#bt td:before{display:none}
+#bt th:first-child,#bt td:first-child{grid-column:1/3;grid-row:1;font-size:13px;line-height:1.25}#bt th:first-child{font-size:10px}#bt th:nth-child(2),#bt td:nth-child(2){grid-column:3;grid-row:1/3}#bt th:nth-child(3),#bt td:nth-child(3){grid-column:4;grid-row:1/3}
+#bt td:nth-child(4),#bt td:nth-child(5){grid-row:2;font-size:11px;white-space:nowrap}#bt td:nth-child(4):after{content:" TG"}#bt td:nth-child(5):after{content:" TTG"}
+#bt select{min-width:0;padding:8px 2px 8px 8px}#bt .clr{width:28px}#bt .gl-c{gap:4px}.w:has(#bt){margin:0 -8px;padding:0 8px}#bt tr.setall{margin:0 -8px 4px;padding:8px;border-radius:12px}#bt tr.setall td:first-child{grid-row:1/3}
+#bt tr.sum{display:flex;gap:12px;margin-top:6px;padding:12px 14px}#bt tr.sum td:first-child{flex:1}#bt tr.sum td:nth-child(2),#bt tr.sum td:nth-child(3){display:none}#bt tr.sum td:nth-child(n+4){font-size:13px}
+#bt tr:first-child th{grid-row:1}.help #bt tr{grid-template-columns:auto minmax(0,1fr) 120px}.help #bt td:first-child{grid-row:1/3}}
+@media(max-width:720px){#bt tr.grp,.help #bt tr.grp{display:block;padding:12px 0 0;border:0}#bt tr.grp th{display:block;padding:0;font-size:12px}#bt tr.grp+tr{border-top:0;padding-top:4px}}
+@media(max-width:350px){#bt tr{grid-template-columns:auto minmax(0,1fr) 70px 98px;gap:0 5px}#bt select{padding-left:5px;font-size:13px}#bt .clr{width:24px}}
+@media(max-width:400px){:root{--s:32px}.legend{grid-template-columns:1fr}}
+@media(min-width:721px) and (max-width:1180px){.pages+.nav-label+.pages{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}}
+@media(max-width:720px){.pages>a:only-child,.pages>a:nth-of-type(3){grid-column:1/-1}.pages+.nav-label{margin-top:18px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><span>Mira&rsquo;s</span><i>TG</i><em>Planner</em></div>
+<div class="nav-label">Calculator</div>
+<nav class="side-nav pages" aria-label="Calculator">
+<a href="goal.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg><span>Plan Ahead</span></a>
+</nav>
+<div class="nav-label">Knowledge Corner</div>
+<nav class="side-nav pages" aria-label="Knowledge Corner">
+<a href="refinement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span>How Refinement Works</span></a>
+<a href="overview.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 7-8"/></svg><span>Overview</span></a>
+<a href="requirements.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M9 21v-6h6v6"/></svg><span>Building Requirements</span></a>
+<a href="https://mirakingshot.github.io/" class="ext" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span>My other projects</span></a>
+</nav>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<div><h1>My TG Goal</h1><p>Enter where your buildings are now, where you want them, and the prep day you want to finish on. You’ll see the Truegold (TG) and Tempered Truegold (TTG) it takes and how much to refine each week.</p></div>
+<div class="profile"><div><b>Welcome, NPC!</b><span id="srvr"></span></div><span class="avatar">N</span></div>
+</header>
+<div class="wiz">
+<section class="card" id="s0"><h2 tabindex="-1">How do you want to plan?</h2>
+<div class="how"><button data-how="know"><b>I know my goals</b><span>Set the level you want for each building, then pick your prep day.</span></button><button data-how="help"><b>Mira, hold my hand</b><span>Enter your current levels and pick from ready-made goals. Prerequisites and dates are worked out for you.</span></button></div></section>
+<ol class="steps" id="steps" hidden><li><button data-step="1"><i>1</i><span>Levels</span></button></li><li><button data-step="2"><i>2</i><span>Start</span></button></li><li><button data-step="3"><i>3</i><span>Goal date</span></button></li><li><button data-step="4"><i>4</i><span>Your plan</span></button></li><li hidden><button data-step="5"><i>5</i><span></span></button></li></ol>
+<section class="card" id="s1" hidden><h2 tabindex="-1"><span class="step">1</span><span id="h1t">Current and goal levels</span></h2>
+<p class="note help-only" style="margin:0 0 16px">Set where each building is right now. Next you’ll pick a start date, then a goal.</p>
+<div class="row top have"><div><label for="tgh"><img class="gi" src="truegold.png" alt="">TG you have now</label><input id="tgh" type="number" min="0" inputmode="numeric" value="0"></div><div><label for="tt"><img class="gi" src="temperedtruegold.png" alt="">TTG you have now</label><input id="tt" type="number" min="0" inputmode="numeric" value="0"></div></div>
+<div class="w"><table class="stk" id="bt"></table></div>
+<p class="note" id="auto" role="status"></p>
+<p class="note">TG5.1 means 1 of the 5 upgrades from TG5 to TG6 is done.<span class="know-only"> Prerequisite buildings are added when a goal finishes a full level. × sets a goal back to its current level, or to the lowest level your other goals need.</span></p>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><span class="note" id="need">Set a goal above a current level to continue.</span><button class="cta" data-rel="1">Next: start date</button></div></section>
+<section class="card" id="s2" hidden><h2 tabindex="-1"><span class="step">2</span><span id="h2t">Start date and luck</span></h2>
+<div class="row top strow"><div><div class="lbl" id="sdl">Start refining on</div><input id="sd" type="hidden"><div class="dp" id="dp" role="group" aria-labelledby="sdl"></div></div><div><div class="know-only"><label for="mode">Plan for</label><select id="mode"><option value="av">Average luck</option><option value="sh">Shitty luck</option><option value="mn">Guaranteed (worst case)</option></select></div><div id="lfw" hidden><label for="lf">How many refinements do you have left this week?</label><input id="lf" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0 to 100" aria-describedby="lfh"><p class="note" id="lfh">You get 100 a week, and it resets every Monday. Fill this in to continue.</p></div></div></div>
+<div class="warn" id="sdw" role="status"></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: goal date</button></div></section>
+<section class="card" id="s2h" hidden><h2 tabindex="-1"><span class="step">3</span>Pick a goal</h2>
+<p class="note" style="margin:0 0 14px">Each one shows the earliest prep day you could finish and what it costs by then. You can choose a later day next.</p>
+<div id="picks"></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: goal date</button></div></section>
+<section class="card" id="s3" hidden><h2 tabindex="-1"><span class="step">3</span>Goal completion date</h2>
+<p class="note help-only" style="margin:0 0 14px">The earliest day that works is already picked. A later day usually costs less TG, because you refine less each week. This assumes average luck.</p>
+<div class="pdrow"><span>Prep day:</span><div class="seg" role="group" aria-label="Prep day"><button data-pd="0">Mon</button><button data-pd="1">Tue</button><button data-pd="4">Fri</button></div></div>
+<div id="cal"></div>
+<div class="legend"><span><i class="lg-rl"></i>Start day</span><span><i class="lg-pr"></i>Goal day</span><span><i class="lg-pk"></i>Other prep days</span><span><i class="lg-q">×N</i>Refinements that day</span></div>
+<div class="fit" id="fit" role="status"></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">See my plan</button></div></section>
+<div id="s4" hidden>
+<section class="card" id="res"></section>
+<section class="card" id="weeks" hidden><h2>Week by week</h2><div id="wt"></div>
+<p class="note">Assumes you haven’t refined yet on your start day, and that everything is spent on your goal date. Up to 100 refinements a week; the first each day is half price. TTG amounts are estimates unless you plan for Guaranteed.</p></section>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="bk" data-step="1">Change my levels</button></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<footer>made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></footer>
+</div>
+</div>
+<script>
+/* refinement maths, prep weeks and building order match index.html */
+const T=[20,50,100,130,160],MN=[1,2,3,3,3],AV=[1.45,2.15,3.18,3.435,3.71],SH=AV.map((a,t)=>(a+MN[t])/2);
+const N=["Town Center","Embassy","Command Center","Infirmary","Barracks","Stable","Range","War Academy"];
+// Each level is 5 upgrades. [TG, TTG] of each of upgrades 1-4, then [TG, TTG] of the 5th (same figures as requirements.html)
+const U={6:[[200,10,100,20],[50,2,25,5],[40,2,20,4],[40,2,20,4],[90,4,45,9],[90,4,45,9],[90,4,45,9],[90,4,45,9]],7:[[240,15,120,30],[60,3,30,7],[48,3,24,6],[48,3,24,6],[108,6,54,13],[108,6,54,13],[108,6,54,13],[108,6,54,13]],8:[[240,20,120,40],[60,5,30,10],[48,4,24,8],[48,4,24,8],[108,9,54,18],[108,9,54,18],[108,9,54,18],[108,9,54,18]]};
+/* Prep weeks count from the Dec 21 unlock. The Nov 23 group is exactly 4 weeks earlier, so its prep days are the same. */
+const START=new Date(2026,11,21),SV={a:"Servers 1428–1558",b:"Servers 1559–1689"},DAY=864e5,TOP=15;
+const MS=["January","February","March","April","May","June","July","August","September","October","November","December"],DW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const $=id=>document.getElementById(id),f=n=>Math.round(n).toLocaleString(),fm=d=>MS[d.getMonth()].slice(0,3)+" "+d.getDate(),iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const GI='<img class="gi" src="truegold.png" alt="">',TI='<img class="gi" src="temperedtruegold.png" alt="">';
+/* levels are stored as upgrades done past TG5: 0 = TG5, 1 = TG5.1, 5 = TG6 ... 15 = TG8 */
+const name=k=>"TG"+(5+Math.floor(k/5))+(k%5?"."+k%5:""),full=l=>(l-5)*5,lvl=k=>5+Math.floor(k/5);
+/* table order: Infirmary last. Indexes stay the same so saved inputs keep working */
+const ORD=[0,1,2,4,5,6,7,3];
+let cur=N.map(()=>0),goal=N.map(()=>0),ST,sel=1,pd=0;
+/* game days change at 00:00 UTC */
+const today=()=>{const d=new Date();return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};
+const dn=d=>Math.round((d-START)/DAY),dOf=n=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+n);
+const parse=s=>{const p=s.split("-");return p.length==3?new Date(+p[0],+p[1]-1,+p[2]):null};
+
+/* prerequisites to finish level l: [building, level] */
+const pre=(b,l)=>b==0?(l==7?[[1,6],[6,6]]:l==8?[[1,7],[5,7]]:[]):b==2?[[1,l],[0,l]]:[[0,l]];
+const reqs=b=>{const r=[];for(let l=lvl(cur[b])+1;l<=lvl(goal[b]);l++)pre(b,l).forEach(([p,q])=>r.push([p,full(q),l]));return r};
+function raise(){let ch=true;while(ch){ch=false;N.forEach((_,b)=>reqs(b).forEach(([p,k])=>{if(goal[p]<k){goal[p]=k;ch=true}}))}}
+function lower(){let ch=true;while(ch){ch=false;N.forEach((_,b)=>{const x=reqs(b).find(([p,k])=>goal[p]<k);if(x){goal[b]=Math.max(cur[b],full(x[2]-1));ch=true}})}}
+function cost(b){let tg=0,tt=0;for(let k=cur[b];k<goal[b];k++){const u=U[6+Math.floor(k/5)][b],i=k%5==4?2:0;tg+=u[i];tt+=u[i+1]}return{tg,tt}}
+const needs=()=>N.reduce((q,_,b)=>{const c=cost(b);return{tg:q.tg+c.tg,tt:q.tt+c.tt}},{tg:0,tt:0});
+
+/* tot refinements in a week: B on the first day, then 1 a day. u = already done that week, so prices carry on from there */
+const wkN=(B,tot,u)=>{let tg=0,mn=0,av=0,sh=0;for(let i=1;i<=tot;i++){const t=Math.floor((u+i-1)/20);let p=T[t];if(i==1||i>B)p/=2;tg+=p;mn+=MN[t];av+=AV[t];sh+=SH[t]}return{tg,mn,av,sh}};
+/* calendar weeks from the start day to the prep day; n = days refined that week */
+function weeksTo(w){const s=dn(ST),end=w*7+pd,a=[];for(let m=s-(ST.getDay()+6)%7;m<=end;m+=7){const x=Math.max(m,s);a.push({s:x,n:Math.min(m+6,end)-x+1})}return a}
+/* refinements left in the start week; only asked when the start day isn't a Monday */
+const asks=()=>ST.getDay()!=1,leftOk=()=>{const v=$("lf").value;return!asks()||(v!==""&&Number.isInteger(+v)&&+v>=0&&+v<=100)},used=()=>asks()&&leftOk()?100-$("lf").value:0;
+/* one week at batch B. A part-used start week only tops up to the same weekly level, so it doesn't pay for the pricier tiers, and never goes past what is left */
+function seg(B,x){const left=100-x.u,b=B?Math.min(Math.max(B-x.u,Math.min(1,left)),Math.max(left-x.n+1,Math.min(1,left))):0,tot=b?Math.min(b+x.n-1,left):0;return{b,tot,r:wkN(b,tot,x.u)}}
+const cnt=(x,dd)=>dd==x.s?x.B:x.B+dd-x.s<=x.tot?1:0;
+const wkTxt=x=>{const k=x.tot-x.B;return!x.tot?"No refinements left":DW[dOf(x.s).getDay()]+" ×"+x.B+(k>0?", then 1 a day"+(k<x.n-1?" for "+k+(k>1?" days":" day"):""):"")};
+/* smallest equal weekly batch (up to x94) that reaches the TTG; if x94 is short, the last week can use the rest of its 100 */
+function solve(w){const m=$("mode").value,n=needs(),need=Math.max(0,n.tt-(+$("tt").value||0)),W=weeksTo(w).map((x,i)=>Object.assign(x,{u:i?0:used()})),last=W[W.length-1],out={m,n,need,W,ok:true};
+const tot=(B,Y)=>W.reduce((q,x)=>q+seg(x==last?Y:B,x).r[m],0),fin=(B,Y,ok)=>{W.forEach(x=>{const g=seg(x==last?Y:B,x);x.B=g.b;x.tot=g.tot;x.r=g.r});return Object.assign(out,{B,Y,ok,rt:W.reduce((q,x)=>q+x.r.tg,0),got:B?tot(B,Y):0})};
+if(!need)return fin(0,0,true);
+for(let B=1;B<=94;B++)if(tot(B,B)>=need-1e-9)return fin(B,B,true);
+const mx=101-last.n;for(let Y=95;Y<=mx;Y++)if(tot(94,Y)>=need-1e-9)return fin(94,Y,true);
+return fin(94,mx,false)}
+const firstPrep=()=>{let w=1;while(w*7+pd<dn(ST))w+=4;return w};
+
+function table(){const opt=(v,from,mixed)=>(mixed?'<option value="" selected>Mixed</option>':'')+Array.from({length:TOP+1-from},(_,i)=>i+from).map(k=>'<option value="'+k+'"'+(!mixed&&k==v?" selected":"")+'>'+name(k)+'</option>').join("");
+const clr=(k,n,on)=>'<button class="clr" data-clr="'+k+'" aria-label="Reset goal, '+n+'" title="Reset goal"'+(on?"":" disabled")+'>×</button>';
+const same=a=>a.every(x=>x==a[0]),n=needs();
+let h='<tr><th>Building</th><th>Current</th><th>Goal</th><th>'+GI+'TG</th><th>'+TI+'TTG</th></tr><tr class="setall"><td>Set all buildings</td><td data-l="Current"><select data-cur="all" aria-label="Current level, all buildings">'+opt(cur[0],0,!same(cur))+'</select></td><td data-l="Goal"><span class="gl-c"><select data-goal="all" aria-label="Goal level, all buildings">'+opt(goal[0],Math.min(...cur),!same(goal))+'</select>'+clr("all","all buildings",goal.some((g,b)=>g>cur[b]))+'</span></td><td></td><td></td></tr>';
+const GRP={0:"General",4:"Troops",7:"Other"};/* sub header before the first building of each group */
+ORD.forEach(b=>{const x=N[b],c=cost(b);if(GRP[b])h+='<tr class="grp"><th colspan="5">'+GRP[b]+'</th></tr>';h+='<tr'+(goal[b]>cur[b]?' class="up"':'')+'><td>'+x+'</td><td data-l="Current"><select data-cur="'+b+'" aria-label="'+x+' current level">'+opt(cur[b],0)+'</select></td><td data-l="Goal"><span class="gl-c"><select data-goal="'+b+'" aria-label="'+x+' goal level">'+opt(goal[b],cur[b])+'</select>'+clr(b,x,goal[b]>cur[b])+'</span></td><td class="tg" data-l="TG">'+f(c.tg)+'</td><td class="tt" data-l="TTG">'+f(c.tt)+'</td></tr>'});
+$("bt").innerHTML=h+'<tr class="sum"><td>Total for upgrades</td><td></td><td></td><td data-l="TG">'+f(n.tg)+'</td><td data-l="TTG">'+f(n.tt)+'</td></tr>'}
+/* say which other goals moved because of prerequisites */
+function others(ids,was){const o=N.map((x,b)=>!ids.includes(b)&&goal[b]!=was[b]?x+" to "+name(goal[b]):"").filter(Boolean);$("auto").textContent=o.length?"Goals changed to match the prerequisites: "+o.join(", ")+".":""}
+/* x: goal back to current, or to the lowest level the other goals still need, with a short message saying why */
+let tmr;function flash(b){const by=ORD.filter(x=>x!=b&&reqs(x).some(([p,k])=>p==b&&k==goal[b])).map(x=>name(goal[x])+" "+N[x]),t=$("toast");
+t.textContent=N[b]+" must be upgraded to "+name(goal[b])+" for your "+(by.length>1?by.slice(0,-1).join(", ")+" and "+by[by.length-1]+" goals":by[0]+" goal")+".";
+t.classList.add("on");clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove("on"),5000);$("bt").querySelector('[data-goal="'+b+'"]').closest("tr").classList.add("hit")}
+$("bt").onclick=e=>{const c=e.target.closest("[data-clr]");if(!c)return;const k=c.dataset.clr;(k=="all"?N.map((_,b)=>b):[+k]).forEach(b=>goal[b]=cur[b]);raise();$("auto").textContent="";$("toast").classList.remove("on");render();if(k!="all"&&goal[k]>cur[k])flash(+k);$("bt").querySelector('[data-goal="'+k+'"]').focus()};
+$("bt").onchange=e=>{const s=e.target,isC=s.dataset.cur!==undefined,k=isC?s.dataset.cur:s.dataset.goal,v=+s.value;if(s.value==="")return;
+const ids=k=="all"?N.map((_,b)=>b):[+k],was=[...goal];
+if(isC){ids.forEach(b=>{cur[b]=v;goal[b]=Math.max(goal[b],v)});raise();if(help()&&picked!=null){usePick(picked);if(needs().tg)sel=earliest().w;else picked=null}}
+else{const down=ids.length==1&&v<goal[ids[0]];ids.forEach(b=>goal[b]=Math.max(cur[b],v));down?lower():raise()}
+others(ids,was);
+const q=isC?'[data-cur="'+k+'"]':'[data-goal="'+k+'"]';render();$("bt").querySelector(q).focus()};
+
+/* the goal date list: each prep week is a row (Mon-Sun), and the weeks between them fold up */
+const costLine=q=>'<div class="gwc'+(q.ok?'"><b>'+GI+'≈ '+f(q.rt+q.n.tg)+' TG total</b><span>'+TI+f(q.n.tt)+' TTG + '+GI+f(q.n.tg)+' TG for upgrades</span>':' no">Too soon to reach this goal')+'</div>';
+const opened=new Set();let more=4;
+function days(w,p){const s=dn(ST),end=sel*7+pd;let h="";
+for(let i=0;i<7;i++){const dd=w*7+i,dt=dOf(dd),ok=dd>=s&&w>=1&&w%4==1&&i==pd,inP=dd>=s&&dd<=end,wk=inP&&p.W.find(x=>dd>=x.s&&dd<x.s+x.n),c=wk&&p.B?cnt(wk,dd):0;
+let k="c",lb=[];if(inP)k+=" in";if(dd==s){k+=" a st";lb.push("Start")}if(dd==end){k+=" z sel";lb.push("Goal date")}if(i==0)k+=" rs";if(i==6)k+=" re";if(dd<s)k+=" off";if(ok){k+=" pk";if(dd!=end)lb.push("Prep day")}if(c)lb.push(c+" refinement"+(c>1?"s":""));
+const tl=fm(dt)+(lb.length?": "+lb.join(", "):""),body='<span class="n">'+(i==0||dt.getDate()==1?"<small>"+MS[dt.getMonth()].slice(0,3)+"</small>":"")+dt.getDate()+'</span><i class="m">'+(c?"×"+c:"")+'</i>';
+h+='<div class="'+k+'" title="'+tl+'">'+body+'</div>'}return h}
+function cal(p){const HD=[1,2,3,4,5,6,0].map(i=>"<b>"+DW[i]+"</b>").join(""),grid=c=>'<div class="cal">'+HD+c+'</div>',tile=d=>'<i class="dtl"><small>'+MS[d.getMonth()].slice(0,3)+'</small>'+d.getDate()+'</i>',long=d=>DW[d.getDay()]+", "+MS[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
+const fold=(a,b)=>{if(b<a)return"";let c="";for(let w=a;w<=b;w++)c+=days(w,p);return'<details class="btw" data-f="'+a+'"'+(opened.has(a)?" open":"")+'><summary>'+(b-a+1)+(b>a?" weeks":" week")+' in between<span>'+fm(dOf(a*7))+" – "+fm(dOf(b*7+6))+'</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'+grid(c)+'</details>'};
+const card=w=>{const d=dOf(w*7+pd),on=w==sel,q=solve(w),n=q.W.length;return'<div class="gw'+(on?" on":"")+'" data-w="'+w+'"><button class="gwh" aria-pressed="'+on+'">'+tile(d)+'<span><b>'+long(d)+'</b><small>'+n+(n==1?" week":" weeks")+' of refining</small></span><em>'+(on?"Your goal":"Pick")+'</em></button>'+costLine(q)+grid(days(w,p))+'</div>'};
+const ws=Math.floor(dn(ST)/7),fp=firstPrep(),last=Math.max(sel,fp+4*(more-1));
+let h='<div class="stw"><div class="gwh">'+tile(ST)+'<span><small>You start refining</small><b>'+long(ST)+'</b></span></div>'+(ws<fp?grid(days(ws,p)):"")+'</div>'+fold(ws+1,fp-1)+'<h3 class="pk-h">Pick the prep week you want to finish in</h3>';
+for(let w=fp;w<=last;w+=4)h+=(w>fp?fold(w-3,w-1):"")+card(w);
+$("cal").innerHTML=h+(last<fp+48?'<button class="bk more" data-more>Show later prep weeks</button>':"")}
+$("cal").addEventListener("toggle",e=>{const f=+e.target.dataset.f;e.target.open?opened.add(f):opened.delete(f)},true);
+
+/* message when the date is too soon, with the earliest prep day that works */
+function tooSoon(p){const end=dOf(sel*7+pd);let w=sel+4;while(w<sel+400&&!solve(w).ok)w+=4;const e=dOf(w*7+pd);
+return'<p class="warn" style="margin-top:0">This goal can’t be reached by '+fm(end)+'. Refining as much as the weekly limit allows gets about '+f(p.got)+' of the '+f(p.need)+' TTG you still need.</p>'+(solve(w).ok?'<button class="cta" data-go="'+w+'">Use '+fm(e)+", "+e.getFullYear()+', the earliest prep day that works</button>':'')}
+const still=p=>f(Math.max(0,p.rt+p.n.tg-(+$("tgh").value||0)));
+
+/* "hold my hand": ready-made goals, [name, level, buildings]. Prerequisites are added by raise(). */
+const PICKS=[["TG6 Town Center + troops",6,[0,4,5,6]],["TG7 Town Center + troops",7,[0,4,5,6]],["TG7 Town Center, troops + Command Center",7,[0,2,4,5,6]],["TG8 Town Center + Barracks",8,[0,4]],["TG8 Town Center + troops",8,[0,4,5,6]],["TG8 Town Center, troops + Command Center",8,[0,2,4,5,6]],["Everything to TG8",8,[0,1,2,3,4,5,6,7]]];
+let how="know",picked=null;
+function usePick(i){goal=[...cur];PICKS[i][2].forEach(b=>goal[b]=Math.max(cur[b],full(PICKS[i][1])));raise()}
+const earliest=()=>{let w=firstPrep(),q=solve(w);while(!q.ok&&w<400){w+=4;q=solve(w)}return{w,q}};
+/* name a goal by what is left: finished buildings are never mentioned */
+function pickName([t,l,bs]){const left=ORD.filter(b=>bs.includes(b)&&cur[b]<full(l));if(left.length==bs.length)return t;if(bs.length==N.length&&left.length>3)return"Everything else to TG"+l;
+const tr=[4,5,6].every(b=>left.includes(b)),n=left.filter(b=>!tr||b<4||b>6).map(b=>N[b]);if(tr)n.push("Troops");return(n.length>1?n.slice(0,-1).join(", ")+" + "+n[n.length-1]:n[0])+" to TG"+l}
+function picks(){const keep=goal,seen=new Set();let mine="";if(picked!=null){usePick(picked);mine=goal.join()}$("picks").innerHTML=PICKS.map((P,i)=>{usePick(i);const bs=P[2],t=pickName(P),n=needs(),id=goal.join(),on=id==mine;if(seen.has(id))return"";seen.add(id);
+if(!n.tg)return"";
+const{w,q}=earliest(),d=dOf(w*7+pd),also=ORD.filter(b=>!bs.includes(b)&&goal[b]>cur[b]).map(b=>N[b]+" "+name(goal[b]));
+return'<button class="pick" data-pick="'+i+'" aria-pressed="'+on+'"><span class="gwh"><span><b>'+t+'</b><small>Earliest: '+DW[d.getDay()]+", "+fm(d)+", "+d.getFullYear()+(also.length?" · Also needs "+also.join(", "):"")+'</small></span><em>'+(on?"Your goal":"Pick")+'</em></span>'+costLine(q)+'</button>'}).join("")||'<p class="note" style="margin:0"><b>You’ve already reached every goal here.</b> All your buildings are at TG8.</p>';goal=keep}
+$("picks").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;picked=+b.dataset.pick;usePick(picked);sel=earliest().w;render();$("picks").querySelector('[data-pick="'+picked+'"]').focus()};
+
+/* steps: 0 is the opening choice. The guided path has one more, the ready-made goals, after the start date */
+let at=0;const help=()=>how=="help",FLOW={know:["s0","s1","s2","s3","s4"],help:["s0","s1","s2","s2h","s3","s4"]},sec=n=>$(FLOW[how][n]),SN={know:["Levels","Start","Goal date","Your plan"],help:["Levels","Start","Goal","Goal date","Your plan"]};
+const ready=n=>{const id=FLOW[how][n],up=needs().tg>0,st=!$("sdw").textContent&&leftOk();return!id?false:id=="s0"||id=="s1"||(id=="s2"?help()||up:id=="s2h"?st:st&&up&&(!help()||picked!=null))};
+/* guided: a new start date, refinements left or TTG can move the earliest day that works */
+const repick=()=>{if(help()&&picked!=null&&needs().tg)sel=earliest().w};
+function steps(){if(help())picks();document.querySelector(".wiz").classList.toggle("help",help());$("h1t").textContent=help()?"Where are you now?":"Current and goal levels";$("h2t").textContent=help()?"Start date":"Start date and luck";$("s2").querySelector(".cta").textContent=help()?"Next: pick a goal":"Next: goal date";FLOW[how].forEach((k,i)=>{const b=$(k).querySelector("h2>.step");if(b)b.textContent=i});
+document.querySelectorAll("[data-step]").forEach(b=>b.disabled=!ready(+b.dataset.step));document.querySelectorAll("[data-rel]").forEach(b=>b.disabled=!ready(at+ +b.dataset.rel));$("need").hidden=ready(2);$("lfw").hidden=!asks();$("lf").setAttribute("aria-invalid",$("lf").value!==""&&!leftOk());$("steps").hidden=!at;
+[...$("steps").children].forEach((li,i)=>{li.className=i+1<at?"done":"";li.hidden=!SN[how][i];const b=li.firstChild;b.lastChild.textContent=SN[how][i]||"";i+1==at?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current")});
+["s0","s1","s2","s2h","s3","s4"].forEach(k=>$(k).hidden=$(k)!=sec(at))}
+function goTo(n){at=n;steps();(n?$("steps"):$("s0")).scrollIntoView();const h=sec(n).querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true})}
+document.querySelector(".wiz").addEventListener("click",e=>{const hw=e.target.closest("[data-how]");if(hw){how=hw.dataset.how;picked=null;
+if(help())$("mode").value="av";
+render();goTo(1);return}
+const rl=e.target.closest("[data-rel]");if(rl){if(ready(at+ +rl.dataset.rel))goTo(at+ +rl.dataset.rel);return}
+const b=e.target.closest("[data-step]");if(b&&ready(+b.dataset.step)){goTo(+b.dataset.step);return}
+const g=e.target.closest("[data-go]");if(g){sel=+g.dataset.go;render()}});
+
+/* calendar summary: every month from the start day to the goal day */
+function months(p){const s=dn(ST),end=sel*7+pd,E=dOf(end),blank='<div class="c x"></div>';let out="";
+for(let y=ST.getFullYear(),m=ST.getMonth();y*12+m<=E.getFullYear()*12+E.getMonth();m==11?(m=0,y++):m++){const pad=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate();let h=[1,2,3,4,5,6,0].map(i=>"<b>"+DW[i][0]+"</b>").join("")+blank.repeat(pad);
+for(let d=1;d<=nd;d++){const dt=new Date(y,m,d),dd=dn(dt),i=(dt.getDay()+6)%7,inP=p.B&&dd>=s&&dd<=end,wk=inP&&p.W.find(x=>dd>=x.s&&dd<x.s+x.n),c=wk?cnt(wk,dd):0;
+let k="c",t="";if(inP)k+=" in";if(p.B&&dd==s){k+=" a st";t="Start"}if(dd==end){k+=" z sel";t="Goal day"}if(i==0||d==1)k+=" rs";if(i==6||d==nd)k+=" re";if(dd<s||dd>end)k+=" off";
+h+='<div class="'+k+'" title="'+fm(dt)+(t?": "+t:"")+(c?(t?", ":": ")+c+" refinement"+(c>1?"s":""):"")+'"><span class="n">'+d+'</span><i class="m">'+(c?"×"+c:"")+'</i></div>'}
+out+='<div class="mo"><h3>'+MS[m]+" "+y+'</h3><div class="cal">'+h+'</div></div>'}
+return'<div class="mos">'+out+'</div><div class="legend mol">'+(p.B?'<span><i class="lg-rl"></i>Start: '+fm(ST)+'</span>':"")+'<span><i class="lg-pr"></i>Goal: '+fm(E)+'</span>'+(p.B?'<span><i class="lg-in"></i>Refining days</span><span><i class="lg-q">×N</i>Refinements that day</span>':"")+'</div>'}
+function results(p){const end=dOf(sel*7+pd),R=$("res"),any=p.n.tg>0;$("weeks").hidden=!any||!p.B;
+if(!any){R.innerHTML='<h2>Your plan</h2><p class="note" style="margin:0">Set a goal level above your current level to see what it takes.</p>';return}
+/* "still needed" takes off what they have; the tiles below it are the full cost */
+const one=p.W.length==1,part=(ic,label,v)=>'<div><span>'+ic+label+'</span><b>'+v+'</b></div>',tile=(x,c)=>'<div class="tl'+(c||"")+'">'+x+'</div>';
+let h='<h2>Your '+p.W.length+' Week Plan for '+fm(end)+", "+end.getFullYear()+'</h2>';
+if(!p.ok){R.innerHTML=h+tooSoon(p);$("weeks").hidden=true;return}
+/* building changes beside the calendar, same look as the planner's quick summary */
+const bch='<div class="sm-p"><h3><i class="pp">Prep day</i><span>'+DW[end.getDay()]+", "+fm(end)+", "+end.getFullYear()+'</span></h3><ul class="sm-l">'+ORD.filter(b=>goal[b]>cur[b]).map(b=>'<li><span>'+N[b]+'</span><span><small>'+name(cur[b])+' → </small><b class="sm-lv">'+name(goal[b])+'</b></span></li>').join("")+'</ul></div>';
+h+='<div class="plg"><div>'+months(p)+'</div>'+bch+'</div><h3 class="sh">Still Needed:</h3>'+tile(part(GI,"TG still needed",still(p))+part(TI,"TTG still needed",f(p.need))," wide")+'<h3 class="sh">Total Summary:</h3><div class="tls">'+tile(part(GI,"TG needed in total",f(p.rt+p.n.tg))+'<p><span>For refining <b>'+f(p.rt)+'</b></span><span>For upgrades <b>'+f(p.n.tg)+'</b></span></p>')+tile(part(TI,"TTG needed for upgrades",f(p.n.tt)))+tile(part("",p.B?(one?"Refinements on "+fm(ST):"Refinements each Monday"):"Refinements needed",p.B?"×"+(one?p.W[0].B:p.B):"None"))+'</div>';
+if(p.B&&p.W.length>1&&p.W[0].u)h+='<p class="note"><b>This week:</b> '+wkTxt(p.W[0])+". You’ve already done "+p.W[0].u+", so the plan only tops this week up.</p>";
+if(p.Y>p.B&&p.W.length>1)h+='<p class="note"><b>Heads up:</b> ×94 isn’t quite enough, so the last week starts with ×'+p.Y+'.</p>';
+if(!p.B)h+='<p class="note">You already have enough TTG, so you only need the TG for the upgrades.</p>';R.innerHTML=h}
+/* one block per week: what it costs, its calendar days with the refinements under them, and the running TTG */
+function weekTable(p){let run=+$("tt").value||0,h="";const s0=dn(ST),end=sel*7+pd,sg=p.m=="mn"?"≥ ":"≈ ";
+p.W.forEach((x,i)=>{const g=x.r[p.m],mon=x.s-(dOf(x.s).getDay()+6)%7;run+=g;let c=i?"":[1,2,3,4,5,6,0].map(k=>"<b>"+DW[k]+"</b>").join("");
+for(let k=0;k<7;k++){const dd=mon+k,d=dOf(dd),inW=dd>=x.s&&dd<x.s+x.n,q=inW?cnt(x,dd):0,t=dd==s0?"Start":dd==end?"Goal day":"";
+c+='<div class="c'+(inW?" in":" off")+(dd==s0?" a st":"")+(dd==end?" z sel":"")+(k==0?" rs":"")+(k==6?" re":"")+'" title="'+fm(d)+(t?": "+t:"")+(q?(t?", ":": ")+q+" refinement"+(q>1?"s":""):"")+'"><span class="n">'+(k==0||d.getDate()==1?"<small>"+MS[d.getMonth()].slice(0,3)+"</small>":"")+d.getDate()+'</span><i class="m">'+(q?"×"+q:"")+'</i></div>'}
+h+='<div class="wk"><div class="wk-h"><b>Week '+(i+1)+'</b><span>'+(x.tot?GI+f(x.r.tg)+" TG</span><span>"+TI+sg+f(g)+" TTG":"No refinements left this week")+'</span></div><div class="cal">'+c+'</div><div class="wk-r"><span>Running TTG</span><b>'+f(run)+" of "+f(p.n.tt)+'</b><div class="bar"><i style="width:'+Math.min(100,run/p.n.tt*100)+'%"></i></div></div></div>'});
+$("wt").innerHTML=h}
+
+function render(){table();
+document.querySelectorAll("[data-pd]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.pd==pd));
+const p=solve(sel),e=dOf(sel*7+pd);cal(p);$("fit").innerHTML=p.ok?"<b>"+DW[e.getDay()]+", "+fm(e)+", "+e.getFullYear()+"</b> works. "+(p.B?(p.W.length==1?wkTxt(p.W[0])+". ":(p.W[0].u?"This week: "+wkTxt(p.W[0])+". After that, refine":"Refine")+" ×"+p.B+" each Monday"+(p.Y>p.B?" and ×"+p.Y+" in the last week":"")+", then 1 a day. "):"No refining needed. ")+"You still need "+still(p)+" TG.":tooSoon(p);results(p);weekTable(p);picker();steps();save()}
+function setStart(){const v=parse($("sd").value),mx=parse($("sd").max),ok=v&&v>=START&&v<=mx;$("sdw").textContent=ok?"":"Pick a date from "+fm(START)+", "+START.getFullYear()+" to "+fm(mx)+", "+mx.getFullYear()+".";if(!ok){steps();return}ST=v;sel=Math.max(sel,firstPrep());repick();render()}
+function init(end){const t=today();ST=t>START?t:START;$("sd").min=iso(START);$("sd").max=iso(new Date(ST.getFullYear()+1,ST.getMonth(),ST.getDate()));$("sd").value=iso(ST);
+sel=firstPrep();if(end){const w=(dn(end)-pd)/7;if(w>=sel&&w%4==1)sel=w}render()}
+document.querySelectorAll("[data-pd]").forEach(x=>x.onclick=()=>{pd=+x.dataset.pd;sel=Math.max(sel,firstPrep());render()});
+$("cal").onclick=e=>{if(e.target.closest("[data-more]")){more+=4;cal(solve(sel));return}const b=e.target.closest("[data-w]");if(b){sel=+b.dataset.w;render();$("cal").querySelector('[data-w="'+sel+'"] button').focus()}};
+/* start date calendar */
+let dm=null;const mk=d=>d.getFullYear()*12+d.getMonth();
+function picker(focus){if(dm==null)dm=mk(ST);const lo=parse($("sd").min),hi=parse($("sd").max),y=Math.floor(dm/12),m=dm%12,pad=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),t=iso(today()),v=iso(ST),day=d=>new Date(y,m,d),ok=d=>day(d)>=lo&&day(d)<=hi;
+let tab=focus||(mk(ST)==dm?ST.getDate():1);while(!ok(tab)&&tab<nd)tab++;
+let h='<div class="nav"><b aria-live="polite">'+MS[m]+" "+y+'</b><div><button data-dm="-1" aria-label="Previous month"'+(dm<=mk(lo)?" disabled":"")+'>‹</button><button data-dm="1" aria-label="Next month"'+(dm>=mk(hi)?" disabled":"")+'>›</button></div></div><div class="dpg">'+[1,2,3,4,5,6,0].map(i=>"<b>"+DW[i]+"</b>").join("")+"<span></span>".repeat(pad);
+for(let d=1;d<=nd;d++){const i=iso(day(d));h+='<button data-d="'+i+'" tabindex="'+(d==tab?0:-1)+'" aria-pressed="'+(i==v)+'" aria-label="'+DW[day(d).getDay()]+", "+MS[m]+" "+d+", "+y+(i==t?", today":"")+'"'+(i==t?' class="td"':"")+(ok(d)?"":" disabled")+'>'+d+'</button>'}
+$("dp").innerHTML=h+'</div><p class="dps">'+DW[ST.getDay()]+", "+MS[ST.getMonth()]+" "+ST.getDate()+", "+ST.getFullYear()+(v==t?" (today)":"")+'</p>';if(focus)$("dp").querySelector('[tabindex="0"]').focus()}
+$("dp").onclick=e=>{const n=e.target.closest("[data-dm]"),d=e.target.closest("[data-d]");if(n){dm+=+n.dataset.dm;picker();const b=$("dp").querySelector('[data-dm="'+n.dataset.dm+'"]');(b.disabled?$("dp").querySelector("[data-dm]:not(:disabled)"):b).focus();return}
+if(d&&d.dataset.d!=iso(ST)){$("sd").value=d.dataset.d;$("lf").value="";setStart();picker(ST.getDate())}};
+$("dp").onkeydown=e=>{const d=e.target.dataset.d,n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!d||!n)return;e.preventDefault();const c=parse(d),x=new Date(c.getFullYear(),c.getMonth(),c.getDate()+n);if(x<parse($("sd").min)||x>parse($("sd").max))return;dm=mk(x);picker(x.getDate())};
+$("lf").oninput=$("tt").oninput=()=>{repick();render()};$("mode").onchange=$("tgh").oninput=render;
+
+/* remember the inputs on this device */
+function save(){try{localStorage.setItem("tgMyGoal",JSON.stringify({cur,goal,tt:$("tt").value,tg:$("tgh").value,mode:$("mode").value,pd,end:iso(dOf(sel*7+pd))}))}catch(e){}}
+let end=null;try{$("srvr").textContent=SV[localStorage.getItem("tgGroup")]||"";const s=JSON.parse(localStorage.getItem("tgMyGoal")||"null"),good=a=>Array.isArray(a)&&a.length==N.length&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=TOP);
+if(s&&good(s.cur)&&good(s.goal)){cur=s.cur;goal=s.goal.map((x,b)=>Math.max(x,cur[b]));raise();$("tt").value=Math.max(0,+s.tt||0);$("tgh").value=Math.max(0,+s.tg||0);if(["av","sh","mn"].includes(s.mode))$("mode").value=s.mode;if([0,1,4].includes(s.pd))pd=s.pd;end=parse(String(s.end))}}catch(e){}
+init(end);
+</script></body></html>

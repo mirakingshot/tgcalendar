@@ -114,35 +114,28 @@ th:first-child,td:first-child{text-align:left}
 .gi{width:1.3em;height:1.3em;vertical-align:-.32em;margin-right:.3em;object-fit:contain}.gi.gl{width:28px;height:28px;margin:0;vertical-align:middle}.gi.gx{width:46px;height:46px;vertical-align:-5px;margin-right:10px}
 .side-nav a.ext{margin-top:17px}.side-nav a.ext:before{content:"";position:absolute;left:14px;right:14px;top:-13px;height:1px;background:var(--ln)}
 @media(max-width:720px){.side-nav a.ext{grid-column:1/-1;margin-top:9px}.side-nav a.ext:before{top:-9px;left:4px;right:4px;background:#DCDDE8}}
+@media(min-width:721px) and (max-width:1180px){.pages+.nav-label+.pages{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}}
+@media(max-width:720px){.pages>a:only-child,.pages>a:nth-of-type(3){grid-column:1/-1}.pages+.nav-label{margin-top:18px}}
 </style></head><body>
 <div class="shell">
 <aside class="sidebar">
 <div class="brand"><span>Mira&rsquo;s</span><i>TG</i><em>Planner</em></div>
-<div class="nav-label">Pages</div>
-<nav class="side-nav pages" aria-label="Pages">
-<a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Planner</span></a>
-<div class="sub" aria-label="Open the planner for a server group">
-<a class="srv" href="index.html?g=a"><i class="dt"><small>Nov</small>23</i><span><b>Nov 23 unlock</b><small>Servers 1428–1558</small></span></a>
-<a class="srv" href="index.html?g=b"><i class="dt"><small>Dec</small>21</i><span><b>Dec 21 unlock</b><small>Servers 1559–1689</small></span></a>
-</div>
-<a href="overview.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 7-8"/></svg><span>Overview</span></a>
+<div class="nav-label">Calculator</div>
+<nav class="side-nav pages" aria-label="Calculator">
+<a href="goal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg><span>Plan Ahead</span></a>
+</nav>
+<div class="nav-label">Knowledge Corner</div>
+<nav class="side-nav pages" aria-label="Knowledge Corner">
 <a href="refinement.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span>How Refinement Works</span></a>
+<a href="overview.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 7-8"/></svg><span>Overview</span></a>
 <a href="requirements.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M9 21v-6h6v6"/></svg><span>Building Requirements</span></a>
 <a href="https://mirakingshot.github.io/" class="ext" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span>My other projects</span></a>
-</nav>
-<div class="nav-label jl">Jump to</div>
-<nav class="side-nav jump">
-<a href="#odds-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>TTG odds</span></a>
-<a href="#week-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M10 20V8M15 20V14M20 20V5"/></svg><span>A week</span></a>
-<a href="#tier-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V4h-4z"/></svg><span>Price tiers</span></a>
-<a href="#batch-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 17C9 16 13 12 20 5"/></svg><span>Batch size</span></a>
-<a href="#weeks-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>More weeks</span></a>
 </nav>
 </aside>
 <div class="workspace">
 <header class="topbar">
 <div><h1>How Refinement Works</h1><p>Refining Truegold into Tempered Truegold (TTG) has a weekly cap, a daily discount and rising price tiers. These charts show how those rules shape what a week costs, and why spreading refining out is cheaper.</p></div>
-<div class="profile"><a class="ovl" href="index.html"><span aria-hidden="true">←</span> Planner</a><div><b>Welcome, NPC!</b><span id="srvr">Pick a server group</span></div><span class="avatar">N</span></div>
+<div class="profile"><a class="ovl" href="goal.html"><span aria-hidden="true">←</span> Plan Ahead</a><div><b>Welcome, NPC!</b><span id="srvr"></span></div><span class="avatar">N</span></div>
 </header>
 
 <div class="rules">
