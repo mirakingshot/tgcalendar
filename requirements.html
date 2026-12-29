@@ -117,10 +117,20 @@ tr.gap td{border:0;padding:3px}
 @media(max-width:720px){.side-nav a.ext{grid-column:1/-1;margin-top:9px}.side-nav a.ext:before{top:-9px;left:4px;right:4px;background:#DCDDE8}}
 @media(min-width:721px) and (max-width:1180px){.pages+.nav-label+.pages{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}}
 @media(max-width:720px){.pages>a:only-child,.pages>a:nth-of-type(3){grid-column:1/-1}.pages+.nav-label{margin-top:18px}}
+/* phones: the page links open from a floating menu button */
+.mb{display:none}
+@media(max-width:720px){.sidebar .brand{margin-bottom:0;padding-right:60px;line-height:36px}
+.mb{display:grid;place-items:center;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:50;width:48px;height:48px;padding:0;border:0;border-radius:15px;background:var(--pr);color:#fff;box-shadow:0 8px 22px rgba(83,82,212,.4);cursor:pointer}.mb svg{width:22px;height:22px}.mb:focus-visible{outline:3px solid var(--tx);outline-offset:2px}.mb .x,.mb[aria-expanded=true] .l{display:none}.mb[aria-expanded=true] .x{display:inline}
+.menu{position:fixed;inset:0;z-index:40;background:rgba(28,30,60,0);visibility:hidden;transition:background-color .2s ease-out,visibility .2s}.menu.on{background:rgba(28,30,60,.4);visibility:visible}
+.mp{position:absolute;top:calc(70px + env(safe-area-inset-top,0px));right:12px;width:min(290px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;padding:18px 12px 12px;border-radius:20px;background:#fff;box-shadow:0 16px 40px rgba(28,30,60,.25);transform:scale(.05);transform-origin:calc(100% - 24px) -34px;transition:transform .2s cubic-bezier(.4,0,.6,1)}.menu.on .mp{transform:none;transition:transform .3s cubic-bezier(.23,1,.32,1)}/* starts hidden behind the button and grows out of it */
+.menu .nav-label{margin:0 12px 6px}.menu .pages{display:flex;gap:2px}.menu .pages a{justify-content:flex-start;padding:10px 12px;background:none;box-shadow:none;font-size:14px;color:#6B6E8A}.menu .pages a svg{display:block}.menu .pages a span{text-align:left}.menu .pages a.active{background:var(--cot);color:var(--tx)}.menu .pages+.nav-label{margin-top:16px}.menu .pages a.ext{margin-top:17px}.menu .pages a.ext:before{top:-9px;left:12px;right:12px;background:var(--ln)}}
+@media(prefers-reduced-motion:reduce){.menu .mp,.menu.on .mp{transform:none;transition:none}}
 </style></head><body>
 <div class="shell">
 <aside class="sidebar">
 <div class="brand"><span>Mira&rsquo;s</span><i>TG</i><em>Planner</em></div>
+<button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="menu" id="menu"><div class="mp">
 <div class="nav-label">Calculator</div>
 <nav class="side-nav pages" aria-label="Calculator">
 <a href="goal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg><span>Plan Ahead</span></a>
@@ -132,7 +142,14 @@ tr.gap td{border:0;padding:3px}
 <a href="requirements.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M9 21v-6h6v6"/></svg><span>Building Requirements</span></a>
 <a href="https://mirakingshot.github.io/" class="ext" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span>My other projects</span></a>
 </nav>
+</div></div>
 </aside>
+<script>
+/* phone menu: closes on a tap outside, Escape or the button */
+(()=>{const b=document.getElementById("mb"),m=document.getElementById("menu"),set=o=>{m.classList.toggle("on",o);b.setAttribute("aria-expanded",o)};
+b.onclick=()=>set(!m.classList.contains("on"));m.onclick=e=>{if(e.target==m||e.target.closest("a"))set(false)};
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&m.classList.contains("on")){set(false);b.focus()}})})();
+</script>
 <div class="workspace">
 <header class="topbar">
 <div><h1>Building Requirements</h1><p>What each building needs before it can go to the next Truegold level, and the Truegold and Tempered Truegold (TTG) it costs. Each level’s cost covers all of its upgrade stages combined.</p></div>
