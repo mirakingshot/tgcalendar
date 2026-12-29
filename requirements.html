@@ -67,6 +67,7 @@ td:first-child{font-weight:600}
 .lv{display:inline-grid;place-items:center;min-width:42px;height:26px;padding:0 8px;border-radius:8px;background:var(--prt);color:var(--pr);font-weight:800;font-size:11px}
 .pq{display:flex;flex-wrap:wrap;gap:6px}
 .pq i{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--tx);white-space:nowrap}
+.uc{display:inline-grid;grid-template-columns:auto auto;gap:4px 12px;font-weight:600}.uc span{min-width:44px;white-space:nowrap}
 .tg{font-weight:800;color:#8A5F00}.tt{font-weight:800;color:var(--pr)}
 tr.sum td{background:var(--soft);font-weight:800;border-top:0}tr.sum td:first-child{border-radius:12px 0 0 12px}tr.sum td:last-child{border-radius:0 12px 12px 0}
 tr.sum.cu td{background:var(--prt)}
@@ -134,7 +135,7 @@ tr.gap td{border:0;padding:3px}
 </aside>
 <div class="workspace">
 <header class="topbar">
-<div><h1>Building Requirements</h1><p>What each building needs before it can go to the next Truegold level, and the Truegold and Tempered Truegold (TTG) it costs. Each level’s cost covers all of its upgrade stages combined.</p></div>
+<div><h1>Building Requirements</h1><p>What each building needs before it can go to the next Truegold level, and the Truegold and Tempered Truegold (TTG) it costs. Each level takes 5 upgrades.</p></div>
 <div class="profile"><a class="ovl" href="index.html"><span aria-hidden="true">←</span> Planner</a><div><b>Welcome, NPC!</b><span id="srvr">Pick a server group</span></div><span class="avatar">N</span></div>
 </header>
 
@@ -147,16 +148,17 @@ tr.gap td{border:0;padding:3px}
 </section>
 
 <section class="card" id="all">
-<div class="ch"><div><h2>All buildings</h2><p>Prerequisites and cost for each level. Every building also needs its own previous level. Tap a level to open it.</p></div></div>
+<div class="ch"><div><h2>All buildings</h2><p>Prerequisites and cost of each of the 5 upgrades in a level. Every building also needs its own previous level. Tap a level to open it.</p></div></div>
 <div id="tiers"></div>
 <div class="grand" id="grand"></div>
+<p class="note">The first 4 upgrades in a level cost the same. The 5th finishes the level: it costs half the Truegold but at least twice the Tempered Truegold.</p>
 <p class="note">The Town Center sets the cap: no other building can be a higher TG level than it. Troop buildings, the Embassy, Infirmary and War Academy need the Town Center at the same level, and the Command Center needs the Embassy at the same level.</p>
 </section>
 
 <section class="card" id="tc">
-<div class="ch"><div><h2>Other resources, per building</h2><p>Each building costs these resources, plus its Truegold and TTG above, for each level, all upgrade stages combined</p></div></div>
+<div class="ch"><div><h2>Other resources</h2><p>What each building costs on top of its Truegold and TTG, for all 5 upgrades of the level</p></div><div class="seg" id="rseg" role="group" aria-label="Truegold level"></div></div>
 <div class="w"><table class="stk" id="tcr"></table></div>
-<p class="note">Power is the power once the level is finished. Time is total build time before any speedups or boosts.</p>
+<p class="note">All 5 upgrades in a level cost the same resources and time, so one upgrade is a fifth of these. Resource amounts are approximate, because the source figures are rounded. Power is the building’s power once the level is finished. Time is total build time before any speedups or boosts.</p>
 </section>
 
 <footer>made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></footer>
@@ -164,17 +166,20 @@ tr.gap td{border:0;padding:3px}
 </div>
 <script>
 const N=["Town Center","Embassy","Barracks","Stable","Range","Command Center","Infirmary","War Academy"];
-// [Truegold, TTG] per level, same order as N
-const C={6:[[900,60],[225,13],[405,25],[405,25],[405,25],[180,12],[180,12],[405,25]],7:[[1080,90],[270,19],[486,37],[486,37],[486,37],[216,18],[216,18],[486,37]],8:[[1080,120],[270,30],[486,54],[486,54],[486,54],[216,24],[216,24],[486,54]]};
+// Each level is 5 upgrades. [Truegold, TTG] of each of upgrades 1-4, then [Truegold, TTG] of the 5th; same order as N
+const U={6:[[200,10,100,20],[50,2,25,5],[90,4,45,9],[90,4,45,9],[90,4,45,9],[40,2,20,4],[40,2,20,4],[90,4,45,9]],7:[[240,15,120,30],[60,3,30,7],[108,6,54,13],[108,6,54,13],[108,6,54,13],[48,3,24,6],[48,3,24,6],[108,6,54,13]],8:[[240,20,120,40],[60,5,30,10],[108,9,54,18],[108,9,54,18],[108,9,54,18],[48,4,24,8],[48,4,24,8],[108,9,54,18]]};
+// [Truegold, TTG] for the whole level
+const C=Object.fromEntries(Object.entries(U).map(([l,a])=>[l,a.map(u=>[4*u[0]+u[2],4*u[1]+u[3]])]));
 const TCPRE={6:["Embassy TG5","Barracks TG5"],7:["Embassy TG6","Range TG6"],8:["Embassy TG7","Stable TG7"]};
 const pre=(b,l)=>b==0?TCPRE[l]:b==5?["Embassy TG"+l]:["Town Center TG"+l];
-// Town Center other resources, all 5 stages combined: bread M, wood M, stone M, iron M, power at completion, days
-const TCR={6:[496,496,103,26.4,3354500,87],7:[620,620,125,31.8,3692500,98],8:[690,690,142,35.4,4320100,72]};
+// Other resources for ONE upgrade (all 5 in a level are the same): bread M (wood is the same), stone M, iron M, minutes; then power once the level is finished.
+// TG6 is upgrades 5.1, 5.2, 5.3, 5.4 and TG6 itself, not 6.1-6.4.
+const R={6:[[96,19,4.8,21600,3354500],[19,3.8,0.96,14256,737990],[33,6.7,1.6,3240,670900],[33,6.7,1.6,3240,670900],[33,6.7,1.6,3240,670900],[29,5.8,1.4,2592,469630],[24,4.8,1.2,3024,503175],[48,9.6,2.4,4320,402540]],7:[[100,21,5.4,25920,3692500],[21,4.3,1,17107,812350],[38,7.6,1.9,3888,738500],[38,7.6,1.9,3888,738500],[38,7.6,1.9,3888,738500],[32,6.5,1.6,3110,516950],[27,5.4,1.3,3628,553875],[54,10,2.7,5184,443100]],8:[[130,26,6.6,28800,4030500],[26,5.3,1.3,19008,886710],[46,9.3,2.3,4320,806100],[46,9.3,2.3,4320,806100],[46,9.3,2.3,4320,806100],[39,7.9,1.9,3456,564270],[33,6.6,1.6,4032,604575],[66,13,3.3,5760,483660]]};
 const $=id=>document.getElementById(id),f=n=>Math.round(n).toLocaleString();
 const res=m=>m>=1000?(m/1000).toFixed(2).replace(/\.?0+$/,"")+"B":(+m.toFixed(1))+"M";
 const lt=(l,k)=>C[l].reduce((q,x)=>q+x[k],0);
 const GI='<img class="gi" src="truegold.png" alt="">',TI='<img class="gi" src="temperedtruegold.png" alt="">';
-$("kp").innerHTML=[["i1","<img class='gi gl' src='truegold.png' alt=''>",f(lt(6,0)+lt(7,0)+lt(8,0)),"Truegold, all buildings TG6–8"],["i2","<img class='gi gl' src='temperedtruegold.png' alt=''>",f(lt(6,1)+lt(7,1)+lt(8,1)),"Tempered Truegold"],["i3","8",N.length+" buildings","3 levels each"],["i4","d",[6,7,8].reduce((q,l)=>q+TCR[l][5],0)+" days","Build time per building, TG6–8"]].map(([c,i,b,s])=>'<div class="stat"><i class="'+c+'">'+i+'</i><div><b>'+b+'</b><span>'+s+'</span></div></div>').join("");
+$("kp").innerHTML=[["i1","<img class='gi gl' src='truegold.png' alt=''>",f(lt(6,0)+lt(7,0)+lt(8,0)),"Truegold, all buildings TG6–8"],["i2","<img class='gi gl' src='temperedtruegold.png' alt=''>",f(lt(6,1)+lt(7,1)+lt(8,1)),"Tempered Truegold"],["i3","8",N.length+" buildings","3 levels each"],["i4","d",[6,7,8].reduce((q,l)=>q+R[l][0][3]*5/1440,0)+" days","Town Center build time, TG6–8"]].map(([c,i,b,s])=>'<div class="stat"><i class="'+c+'">'+i+'</i><div><b>'+b+'</b><span>'+s+'</span></div></div>').join("");
 
 /* Truegold chart, TG1–TG8. Rows in chart order; TG1–5 are Truegold only. path = levels where this building is needed for the next Town Center level */
 const LO={0:[660,790,1190,1400,1675],1:[165,195,295,350,415],5:[130,155,235,280,335],6:[130,155,235,280,335],4:[295,355,535,630,750],3:[295,355,535,630,750],2:[295,355,535,630,750],7:[0,355,535,630,750]};
@@ -187,19 +192,24 @@ const sum=(bs,l,k)=>bs.reduce((q,b)=>q+(l<6?LO[b][l-1]:C[l][b][k]),0),ALLB=[0,1,
 $("tgc").innerHTML=h+'</tbody>'})();
 
 /* All buildings, collapsible per level */
-(()=>{let h='',cg=0,ct=0;
+(()=>{let h='',cg=0,ct=0;const uc=(g,t)=>'<span class="uc"><span>'+GI+f(g)+'</span><span>'+TI+f(t)+'</span></span>';
 [6,7,8].forEach(l=>{cg+=lt(l,0);ct+=lt(l,1);
-let t='<tr><th>Building</th><th class="l">Prerequisites</th><th>'+GI+'Truegold</th><th>'+TI+'Tempered</th></tr>';
-N.forEach((n,b)=>{t+='<tr><td data-l="Building">'+n+'</td><td class="l" data-l="Prerequisites"><span class="pq">'+pre(b,l).map(p=>'<i>'+p+'</i>').join("")+'</span></td><td class="tg" data-l="Truegold">'+f(C[l][b][0])+'</td><td class="tt" data-l="Tempered">'+f(C[l][b][1])+'</td></tr>'});
+let t='<tr><th>Building</th><th class="l">Prerequisites</th><th>Upgrades 1–4, each</th><th>5th upgrade</th><th>'+GI+'Total</th><th>'+TI+'Total</th></tr>';
+N.forEach((n,b)=>{t+='<tr><td data-l="Building">'+n+'</td><td class="l" data-l="Prerequisites"><span class="pq">'+pre(b,l).map(p=>'<i>'+p+'</i>').join("")+'</span></td><td data-l="Upgrades 1–4, each">'+uc(U[l][b][0],U[l][b][1])+'</td><td data-l="5th upgrade">'+uc(U[l][b][2],U[l][b][3])+'</td><td class="tg" data-l="Total Truegold">'+f(C[l][b][0])+'</td><td class="tt" data-l="Total Tempered">'+f(C[l][b][1])+'</td></tr>'});
 h+='<details class="tier"><summary><span class="lv">TG'+l+'</span><b>TG'+l+' upgrades</b><span class="ts">'+GI+f(lt(l,0))+' TG<i></i>'+TI+f(lt(l,1))+' TTG</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="w"><table class="stk">'+t+'</table></div></details>'});
 $("tiers").innerHTML=h;
 $("grand").innerHTML='<b>TG6–8 total</b><span>All 8 buildings, all 3 levels</span><span class="ts">'+GI+f(cg)+' TG<i></i>'+TI+f(ct)+' TTG</span>'})();
 
-let t='<tr><th>Level</th><th>Bread</th><th>Wood</th><th>Stone</th><th>Iron</th><th>Power</th><th>Time</th></tr>';
-[6,7,8].forEach(l=>{const r=TCR[l];t+='<tr><td data-l="Level"><span class="lv">TG'+l+'</span></td><td data-l="Bread">'+res(r[0])+'</td><td data-l="Wood">'+res(r[1])+'</td><td data-l="Stone">'+res(r[2])+'</td><td data-l="Iron">'+res(r[3])+'</td><td data-l="Power">'+f(r[4])+'</td><td data-l="Time">'+r[5]+'d</td></tr>'});
-const ts=k=>[6,7,8].reduce((q,l)=>q+TCR[l][k],0);
-t+='<tr class="gap"><td colspan="7"></td></tr><tr class="sum"><td data-l="">TG6–8</td><td data-l="Bread">'+res(ts(0))+'</td><td data-l="Wood">'+res(ts(1))+'</td><td data-l="Stone">'+res(ts(2))+'</td><td data-l="Iron">'+res(ts(3))+'</td><td data-l="Power">'+f(TCR[8][4])+'</td><td data-l="Time">'+ts(5)+'d</td></tr>';
-$("tcr").innerHTML=t;
+/* Other resources, one level at a time */
+(()=>{const time=m=>{const d=Math.floor(m/1440),h=Math.round(m%1440/60);return d+"d"+(h?" "+h+"h":"")},K=["Bread","Wood","Stone","Iron"];
+const tot=r=>[r[0],r[0],r[1],r[2]].map(x=>x*5);
+const show=l=>{let t='<tr><th>Building</th>'+K.map(k=>'<th>'+k+'</th>').join("")+'<th>Power</th><th>Time</th></tr>';
+const row=(a,p,m)=>a.map((x,i)=>'<td data-l="'+K[i]+'">'+res(x)+'</td>').join("")+'<td data-l="Power">'+p+'</td><td data-l="Time">'+m+'</td></tr>';
+R[l].forEach((r,b)=>{t+='<tr><td data-l="Building">'+N[b]+'</td>'+row(tot(r),f(r[4]),time(r[3]*5))});
+t+='<tr class="gap"><td colspan="7"></td></tr><tr class="sum"><td data-l="">All buildings</td>'+row(K.map((k,i)=>R[l].reduce((q,r)=>q+tot(r)[i],0)),f(R[l].reduce((q,r)=>q+r[4],0)),time(R[l].reduce((q,r)=>q+r[3]*5,0)));
+$("tcr").innerHTML=t;[...$("rseg").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l))};
+$("rseg").innerHTML=[6,7,8].map(l=>'<button type="button" data-l="'+l+'">TG'+l+'</button>').join("");
+$("rseg").onclick=e=>{const b=e.target.closest("button");if(b)show(+b.dataset.l)};show(6)})();
 
 try{const g=localStorage.getItem("tgGroup"),r={a:"Servers 1428–1558",b:"Servers 1559–1689"}[g];if(r)$("srvr").textContent=r}catch(e){}
 </script></body></html>
