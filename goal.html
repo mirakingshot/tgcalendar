@@ -122,11 +122,15 @@ button,input,select{font:inherit;color:inherit}
 select:focus-visible,input:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
 [hidden]{display:none!important}
 .wiz{max-width:820px;margin:0 auto}.wiz h2:focus{outline:none}
-.steps{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:0 0 18px;padding:0;scroll-margin-top:12px}
-.steps button{width:100%;display:flex;align-items:center;gap:8px;padding:8px 2px 10px;border:0;border-bottom:3px solid var(--ln);background:none;color:var(--mu);font-size:13px;font-weight:700;text-align:left;cursor:pointer}
-.steps i{width:24px;height:24px;flex:none;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
-.steps .done button{border-color:var(--pr);color:var(--tx)}.steps .done i{background:var(--prt);color:var(--pr)}
-.steps [aria-current]{border-color:var(--pr)!important;color:var(--pr)}.steps [aria-current] i{background:var(--pr)!important;color:#fff!important}.steps button:disabled{cursor:default;opacity:.6}
+.steps{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0 0 18px;padding:0;scroll-margin-top:12px}
+/* progress: numbered circles joined by a line that fills up to the current step */
+.steps li:not([hidden]){position:relative;display:grid}.steps li+li:before,.steps li+li:after{content:"";position:absolute;top:18px;left:calc(-50% + 14px);width:calc(100% - 28px);height:4px;background:#E1E3EE}
+.steps li+li:after{background:var(--pr);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.23,1,.32,1)}.steps li.done:after,.steps li.now:after{transform:none}
+.steps button{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 1px;border:0;border-radius:12px;background:none;color:#6B6E8A;font-size:12px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer}.steps button:disabled{cursor:default;color:var(--mu)}
+.steps i{position:relative;z-index:1;width:28px;height:28px;flex:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #E1E3EE;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;transition:background-color .25s .1s,color .25s .1s,box-shadow .25s .1s}
+.steps .done button{color:var(--tx)}.steps .done i,.steps .now i{background:var(--pr);color:#fff}.steps .now i{box-shadow:0 0 0 4px #CFCEF6}.steps .now button{color:var(--pr)}
+.steps .done i{box-shadow:none;font-size:0}.steps .done i:after{content:"";position:absolute;inset:0;width:6px;height:11px;margin:auto;translate:0 -1.5px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.steps li+li:after,.steps i{transition:none}}
 .snav{display:flex;align-items:center;gap:12px;margin-top:22px}.snav .note{margin:0}.snav .cta{margin:0 0 0 auto;padding:13px 22px;font-size:14px}.cta:disabled{background:var(--ln);color:var(--mu);cursor:default;filter:none}
 .bk{padding:13px 18px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}.bk:hover{border-color:var(--pr);color:var(--pr)}#s4>.snav{margin:0 0 22px}
 .cal .n{align-content:center;line-height:1.05}.cal .n small{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
@@ -142,10 +146,10 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--pr);outline-off
 .btw{margin-top:8px;border:1.5px solid var(--ln);border-radius:14px}.btw summary{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;list-style:none;font-size:12px;font-weight:700}.btw summary::-webkit-details-marker{display:none}.btw summary:hover{background:var(--soft);border-radius:12px}.btw summary span{color:var(--mu);font-weight:600}
 .btw .chev{margin-left:auto;width:18px;height:18px;flex:none;color:var(--mu);transition:transform .2s}.btw[open] .chev{transform:rotate(180deg)}.btw .cal{padding:6px 14px 8px}@media(prefers-reduced-motion:reduce){.btw .chev{transition:none}}
 .more{width:100%;margin-top:14px}.fit{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:13px}.fit .warn{margin:0}
-@media(max-width:720px){.steps{gap:6px}.steps button{flex-direction:column;gap:4px;font-size:11px;text-align:center}.snav{flex-wrap:wrap}.snav .cta{flex:1}#need{flex-basis:100%}}
+@media(max-width:720px){.steps button{font-size:11px}.snav{flex-wrap:wrap}.snav .cta{flex:1}#need{flex-basis:100%}}
 .card h2{margin:0 0 16px}
 .step{width:24px;height:24px;border-radius:8px;background:var(--prt);color:var(--pr);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.row.top{margin-top:0}.row.have{margin-bottom:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.row.top{margin-top:0}
 label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:6px}
 input,select{width:100%;padding:10px 12px;border:1.5px solid transparent;border-radius:12px;background:var(--soft);font-size:14px}
 input:focus,select:focus{border-color:var(--pr);outline:none}
@@ -158,8 +162,9 @@ input:focus,select:focus{border-color:var(--pr);outline:none}
 .wiz:not(.help) .help-only,.help .know-only,.help #auto,.help #bt tr.sum{display:none}.help #bt th:nth-child(n+3),.help #bt td:nth-child(n+3){display:none}.help #bt td:nth-child(2) select{max-width:240px}
 .pick{display:block;width:100%;margin-top:10px;padding:14px;border:1.5px solid var(--ln);border-radius:18px;background:#fff;text-align:left;cursor:pointer}.pick:hover{border-color:#B9B8F2}.pick[aria-pressed=true]{border-color:var(--pr);box-shadow:inset 0 0 0 1px var(--pr)}
 .pick .gwh{margin-bottom:12px}.pick .gwc{margin:0}.pick[aria-pressed=true] em{background:var(--pr);color:#fff}
-@media(max-width:560px){.how{grid-template-columns:1fr}}
-#lfw{margin-top:16px}.help #lfw{margin-top:0}#lfw label{color:var(--tx);font-size:13px}#lfw .note{margin-top:6px}
+.how.lk{grid-template-columns:repeat(3,1fr)}.lk button{display:flex;flex-direction:column}.lk small{margin-top:auto;padding-top:12px;font-size:12px;line-height:1.45;color:#6B6E8A}.lk small b{margin:0;font-size:12px;color:var(--pr)}.how [aria-pressed=true]{border-color:var(--pr);box-shadow:inset 0 0 0 1px var(--pr);background:var(--prt)}
+@media(max-width:560px){.how{grid-template-columns:1fr}}@media(max-width:1000px){.how.lk{grid-template-columns:1fr}.lk button{padding:16px 18px}}
+#lfw label{color:var(--tx);font-size:13px}#lfw .note{margin-top:6px}
 /* goal date: buttons stay in view while the list scrolls (clip, because overflow:hidden on the shell would stop sticky working) */
 .shell{overflow:clip}html:has(#s3:not([hidden])){scroll-padding-bottom:100px}
 #s3>.snav{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:10;margin:18px -10px 0;padding:10px;border-radius:18px;background:#fff;box-shadow:0 8px 30px rgba(28,30,60,.18)}
@@ -204,6 +209,19 @@ input:focus,select:focus{border-color:var(--pr);outline:none}
 @media(max-width:400px){:root{--s:32px}.legend{grid-template-columns:1fr}}
 @media(min-width:721px) and (max-width:1180px){.pages+.nav-label+.pages{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}}
 @media(max-width:720px){.pages>a:only-child,.pages>a:nth-of-type(3){grid-column:1/-1}.pages+.nav-label{margin-top:18px}}
+/* phones: one line per building, tap to open its controls (the table stays on bigger screens) */
+.ml,.phn{display:none}
+@media(max-width:720px){.dk{display:none}.phn{display:inline}.w:has(#bt){display:none}.ml{display:block}
+.ml h3{margin:20px 0 2px}.ml-r{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:6px 0;border:0;border-top:1px solid var(--ln);background:none;color:var(--tx);font-size:14px;font-weight:600;text-align:left;cursor:pointer}.ml h3+div .ml-r{border-top:0}
+.ml-r span{margin-left:auto;font-size:14px;color:#44476A;white-space:nowrap;font-variant-numeric:tabular-nums}.ml-r i{font-style:normal}.ml-r span b{font-weight:700;color:var(--pr)}.ml-r svg{width:18px;height:18px;flex:none;color:#6B6E8A;transition:transform .2s}.ml-r[aria-expanded=true] svg{transform:rotate(180deg)}
+.ml .all .ml-r{padding:8px 14px;border:0;border-radius:14px;background:var(--soft)}
+.ml-e{margin:0 0 12px;padding:14px;border-radius:16px;background:var(--soft)}.ml .all .ml-e{margin-top:6px}.ml-s{display:grid;grid-template-columns:minmax(58px,1fr) 46px 100px 46px;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--tx)}.ml-s+.ml-s{margin-top:10px}
+.ml-s button{height:46px;padding:0;border:0;border-radius:12px;background:var(--prt);color:var(--pr);font-size:20px;font-weight:600;line-height:1;cursor:pointer}.ml-s button:disabled{background:#fff;color:#B5B8CC;cursor:default}.ml-s select{height:46px;padding:0 8px 0 12px;background:#fff;font-size:14px;font-weight:700}.ml-s select.up{color:var(--pr)}
+.ml-c{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-top:8px;font-size:13px;font-weight:600;color:#44476A}.ml-c button{min-height:44px;padding:0 4px;border:0;background:none;color:#C23F3B;font-size:13px;font-weight:700;cursor:pointer}
+.ml-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:16px;padding:16px 14px;border-radius:14px;background:var(--prt);font-size:14px;font-weight:700}
+.ml .hit .ml-r{animation:hit 1.6s ease-out}}
+@media(max-width:359px){.ml-s{grid-template-columns:46px 1fr 46px}.ml-s span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.ml-r svg{transition:none}.ml .hit .ml-r{animation:none}}
 /* phones: the page links open from a floating menu button */
 .mb{display:none}
 @media(max-width:720px){.sidebar .brand{margin-bottom:0;padding-right:60px;line-height:36px}
@@ -222,6 +240,7 @@ input:focus,select:focus{border-color:var(--pr);outline:none}
 <div class="nav-label">Calculator</div>
 <nav class="side-nav pages" aria-label="Calculator">
 <a href="goal.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg><span>Plan Ahead</span></a>
+<a href="today.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span>Use Today</span></a>
 </nav>
 <div class="nav-label">Knowledge Corner</div>
 <nav class="side-nav pages" aria-label="Knowledge Corner">
@@ -246,16 +265,23 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&m.classList.contains
 <div class="wiz">
 <section class="card" id="s0"><h2 tabindex="-1">How do you want to plan?</h2>
 <div class="how"><button data-how="know"><b>I know my goals</b><span>Set the level you want for each building, then pick your prep day.</span></button><button data-how="help"><b>Mira, hold my hand</b><span>Enter your current levels and pick from ready-made goals. Prerequisites and dates are worked out for you.</span></button></div></section>
-<ol class="steps" id="steps" hidden><li><button data-step="1"><i>1</i><span>Levels</span></button></li><li><button data-step="2"><i>2</i><span>Start</span></button></li><li><button data-step="3"><i>3</i><span>Goal date</span></button></li><li><button data-step="4"><i>4</i><span>Your plan</span></button></li><li hidden><button data-step="5"><i>5</i><span></span></button></li></ol>
+<ol class="steps" id="steps" hidden><li><button data-step="1"><i>1</i><span>Levels</span></button></li><li><button data-step="2"><i>2</i><span>Start</span></button></li><li><button data-step="3"><i>3</i><span>Goal date</span></button></li><li><button data-step="4"><i>4</i><span>Your plan</span></button></li><li><button data-step="5"><i>5</i><span></span></button></li><li><button data-step="6"><i>6</i><span></span></button></li><li hidden><button data-step="7"><i>7</i><span></span></button></li></ol>
+<section class="card" id="sa" hidden><h2 tabindex="-1"><span class="step">1</span>What do you have now?</h2>
+<div class="row top"><div><label for="tgh"><img class="gi" src="truegold.png" alt="">TG you have now</label><input id="tgh" type="number" min="0" inputmode="numeric" value="0"></div><div><label for="tt"><img class="gi" src="temperedtruegold.png" alt="">TTG you have now</label><input id="tt" type="number" min="0" inputmode="numeric" value="0"></div></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: building levels</button></div></section>
 <section class="card" id="s1" hidden><h2 tabindex="-1"><span class="step">1</span><span id="h1t">Current and goal levels</span></h2>
-<p class="note help-only" style="margin:0 0 16px">Set where each building is right now. Next you’ll pick a start date, then a goal.</p>
-<div class="row top have"><div><label for="tgh"><img class="gi" src="truegold.png" alt="">TG you have now</label><input id="tgh" type="number" min="0" inputmode="numeric" value="0"></div><div><label for="tt"><img class="gi" src="temperedtruegold.png" alt="">TTG you have now</label><input id="tt" type="number" min="0" inputmode="numeric" value="0"></div></div>
+<p class="note help-only" style="margin:0 0 16px">Set where each building is right now. Next you’ll pick your luck and a start date, then a goal.</p>
 <div class="w"><table class="stk" id="bt"></table></div>
+<div class="ml" id="ml"></div>
 <p class="note" id="auto" role="status"></p>
-<p class="note">TG5.1 means 1 of the 5 upgrades from TG5 to TG6 is done.<span class="know-only"> Prerequisite buildings are added when a goal finishes a full level. × sets a goal back to its current level, or to the lowest level your other goals need.</span></p>
-<div class="snav"><button class="bk" data-rel="-1">Back</button><span class="note" id="need">Set a goal above a current level to continue.</span><button class="cta" data-rel="1">Next: start date</button></div></section>
-<section class="card" id="s2" hidden><h2 tabindex="-1"><span class="step">2</span><span id="h2t">Start date and luck</span></h2>
-<div class="row top strow"><div><div class="lbl" id="sdl">Start refining on</div><input id="sd" type="hidden"><div class="dp" id="dp" role="group" aria-labelledby="sdl"></div></div><div><div class="know-only"><label for="mode">Plan for</label><select id="mode"><option value="av">Average luck</option><option value="sh">Shitty luck</option><option value="mn">Guaranteed (worst case)</option></select></div><div id="lfw" hidden><label for="lf">How many refinements do you have left this week?</label><input id="lf" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0 to 100" aria-describedby="lfh"><p class="note" id="lfh">You get 100 a week, and it resets every Monday. Fill this in to continue.</p></div></div></div>
+<p class="note">TG5.1 means 1 of the 5 upgrades from TG5 to TG6 is done.<span class="know-only"> Prerequisite buildings are added when a goal finishes a full level. <span class="dk">×</span><span class="phn">Clear goal</span> sets a goal back to its current level, or to the lowest level your other goals need.</span></p>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><span class="note" id="need">Set a goal above a current level to continue.</span><button class="cta" data-rel="1">Next: luck</button></div></section>
+<section class="card" id="sl" hidden><h2 tabindex="-1"><span class="step">3</span>How’s your luck?</h2>
+<p class="note" style="margin:0 0 14px">Each refinement gives a random amount of TTG. Pick what to plan for.</p>
+<input id="mode" type="hidden" value="av"><div class="how lk" id="lk" role="group" aria-label="Plan for"><button data-lk="av"><b>Average luck</b><span>The usual result over many refinements.</span><small><b>50th percentile bad luck</b>Worse than what about half of players get.</small></button><button data-lk="sh"><b>Shitty luck</b><span>A bit below average, so it plans a little more refining.</span><small><b>75th percentile bad luck</b>Worse than what about 75% of players get.</small></button><button data-lk="mn"><b>Guaranteed (worst case)</b><span>You only ever get the minimum TTG. Costs the most, but can’t fall short.</span><small><b>100th percentile bad luck</b>Nobody can do worse than this.</small></button></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: start date</button></div></section>
+<section class="card" id="s2" hidden><h2 tabindex="-1"><span class="step">2</span>Start date</h2>
+<div class="row top strow"><div><div class="lbl" id="sdl">Start refining on</div><input id="sd" type="hidden"><div class="dp" id="dp" role="group" aria-labelledby="sdl"></div></div><div><div id="lfw" hidden><label for="lf">How many refinements do you have left this week?</label><input id="lf" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0 to 100" aria-describedby="lfh"><p class="note" id="lfh">You get 100 a week, and it resets every Monday. Fill this in to continue.</p></div></div></div>
 <div class="warn" id="sdw" role="status"></div>
 <div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: goal date</button></div></section>
 <section class="card" id="s2h" hidden><h2 tabindex="-1"><span class="step">3</span>Pick a goal</h2>
@@ -263,7 +289,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&m.classList.contains
 <div id="picks"></div>
 <div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: goal date</button></div></section>
 <section class="card" id="s3" hidden><h2 tabindex="-1"><span class="step">3</span>Goal completion date</h2>
-<p class="note help-only" style="margin:0 0 14px">The earliest day that works is already picked. A later day usually costs less TG, because you refine less each week. This assumes average luck.</p>
+<p class="note help-only" style="margin:0 0 14px">The earliest day that works is already picked. A later day usually costs less TG, because you refine less each week. This assumes <span id="lkt"></span>.</p>
 <div class="pdrow"><span>Prep day:</span><div class="seg" role="group" aria-label="Prep day"><button data-pd="0">Mon</button><button data-pd="1">Tue</button><button data-pd="4">Fri</button></div></div>
 <div id="cal"></div>
 <div class="legend"><span><i class="lg-rl"></i>Start day</span><span><i class="lg-pr"></i>Goal day</span><span><i class="lg-pk"></i>Other prep days</span><span><i class="lg-q">×N</i>Refinements that day</span></div>
@@ -273,7 +299,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&m.classList.contains
 <section class="card" id="res"></section>
 <section class="card" id="weeks" hidden><h2>Week by week</h2><div id="wt"></div>
 <p class="note">Assumes you haven’t refined yet on your start day, and that everything is spent on your goal date. Up to 100 refinements a week; the first each day is half price. TTG amounts are estimates unless you plan for Guaranteed.</p></section>
-<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="bk" data-step="1">Change my levels</button></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="bk" data-step="2">Change my levels</button></div>
 </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -281,8 +307,10 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&m.classList.contains
 </div>
 </div>
 <script>
-/* refinement maths, prep weeks and building order match index.html */
-const T=[20,50,100,130,160],MN=[1,2,3,3,3],AV=[1.45,2.15,3.18,3.435,3.71],SH=AV.map((a,t)=>(a+MN[t])/2);
+/* refinement maths, prep weeks and building order match planner.html */
+const T=[20,50,100,130,160],MN=[1,2,3,3,3],AV=[1.45,2.15,3.18,3.435,3.71];
+/* shitty luck: the TTG total that 75% of players reach or beat (average minus .6745 standard deviations). VR = variance of one refinement per tier, from the odds on the refinement page */
+const VR=[0.4475,0.1275,0.2176,0.8958,2.1559],Z75=.6745;
 const N=["Town Center","Embassy","Command Center","Infirmary","Barracks","Stable","Range","War Academy"];
 // Each level is 5 upgrades. [TG, TTG] of each of upgrades 1-4, then [TG, TTG] of the 5th (same figures as requirements.html)
 const U={6:[[200,10,100,20],[50,2,25,5],[40,2,20,4],[40,2,20,4],[90,4,45,9],[90,4,45,9],[90,4,45,9],[90,4,45,9]],7:[[240,15,120,30],[60,3,30,7],[48,3,24,6],[48,3,24,6],[108,6,54,13],[108,6,54,13],[108,6,54,13],[108,6,54,13]],8:[[240,20,120,40],[60,5,30,10],[48,4,24,8],[48,4,24,8],[108,9,54,18],[108,9,54,18],[108,9,54,18],[108,9,54,18]]};
@@ -310,7 +338,7 @@ function cost(b){let tg=0,tt=0;for(let k=cur[b];k<goal[b];k++){const u=U[6+Math.
 const needs=()=>N.reduce((q,_,b)=>{const c=cost(b);return{tg:q.tg+c.tg,tt:q.tt+c.tt}},{tg:0,tt:0});
 
 /* tot refinements in a week: B on the first day, then 1 a day. u = already done that week, so prices carry on from there */
-const wkN=(B,tot,u)=>{let tg=0,mn=0,av=0,sh=0;for(let i=1;i<=tot;i++){const t=Math.floor((u+i-1)/20);let p=T[t];if(i==1||i>B)p/=2;tg+=p;mn+=MN[t];av+=AV[t];sh+=SH[t]}return{tg,mn,av,sh}};
+const wkN=(B,tot,u)=>{let tg=0,mn=0,av=0,vr=0;for(let i=1;i<=tot;i++){const t=Math.floor((u+i-1)/20);let p=T[t];if(i==1||i>B)p/=2;tg+=p;mn+=MN[t];av+=AV[t];vr+=VR[t]}return{tg,mn,av,vr}};
 /* calendar weeks from the start day to the prep day; n = days refined that week */
 function weeksTo(w){const s=dn(ST),end=w*7+pd,a=[];for(let m=s-(ST.getDay()+6)%7;m<=end;m+=7){const x=Math.max(m,s);a.push({s:x,n:Math.min(m+6,end)-x+1})}return a}
 /* refinements left in the start week; only asked when the start day isn't a Monday */
@@ -321,7 +349,7 @@ const cnt=(x,dd)=>dd==x.s?x.B:x.B+dd-x.s<=x.tot?1:0;
 const wkTxt=x=>{const k=x.tot-x.B;return!x.tot?"No refinements left":DW[dOf(x.s).getDay()]+" ×"+x.B+(k>0?", then 1 a day"+(k<x.n-1?" for "+k+(k>1?" days":" day"):""):"")};
 /* smallest equal weekly batch (up to x94) that reaches the TTG; if x94 is short, the last week can use the rest of its 100 */
 function solve(w){const m=$("mode").value,n=needs(),need=Math.max(0,n.tt-(+$("tt").value||0)),W=weeksTo(w).map((x,i)=>Object.assign(x,{u:i?0:used()})),last=W[W.length-1],out={m,n,need,W,ok:true};
-const tot=(B,Y)=>W.reduce((q,x)=>q+seg(x==last?Y:B,x).r[m],0),fin=(B,Y,ok)=>{W.forEach(x=>{const g=seg(x==last?Y:B,x);x.B=g.b;x.tot=g.tot;x.r=g.r});return Object.assign(out,{B,Y,ok,rt:W.reduce((q,x)=>q+x.r.tg,0),got:B?tot(B,Y):0})};
+const sum=(rs,k)=>rs.reduce((q,r)=>q+r[k],0),shT=rs=>Math.max(sum(rs,"mn"),sum(rs,"av")-Z75*Math.sqrt(sum(rs,"vr"))),tot=(B,Y)=>{const rs=W.map(x=>seg(x==last?Y:B,x).r);return m=="sh"?shT(rs):sum(rs,m)},fin=(B,Y,ok)=>{W.forEach(x=>{const g=seg(x==last?Y:B,x);x.B=g.b;x.tot=g.tot;x.r=g.r});const rs=W.map(x=>x.r),av=sum(rs,"av"),vr=sum(rs,"vr"),short=av-shT(rs);rs.forEach(r=>r.sh=r.av-(vr?short*r.vr/vr:0));/* shared out so the weeks add up to the total */return Object.assign(out,{B,Y,ok,rt:W.reduce((q,x)=>q+x.r.tg,0),got:B?tot(B,Y):0})};
 if(!need)return fin(0,0,true);
 for(let B=1;B<=94;B++)if(tot(B,B)>=need-1e-9)return fin(B,B,true);
 const mx=101-last.n;for(let Y=95;Y<=mx;Y++)if(tot(94,Y)>=need-1e-9)return fin(94,Y,true);
@@ -335,19 +363,35 @@ let h='<tr><th>Building</th><th>Current</th><th>Goal</th><th>'+GI+'TG</th><th>'+
 const GRP={0:"General",4:"Troops",7:"Other"};/* sub header before the first building of each group */
 ORD.forEach(b=>{const x=N[b],c=cost(b);if(GRP[b])h+='<tr class="grp"><th colspan="5">'+GRP[b]+'</th></tr>';h+='<tr'+(goal[b]>cur[b]?' class="up"':'')+'><td>'+x+'</td><td data-l="Current"><select data-cur="'+b+'" aria-label="'+x+' current level">'+opt(cur[b],0)+'</select></td><td data-l="Goal"><span class="gl-c"><select data-goal="'+b+'" aria-label="'+x+' goal level">'+opt(goal[b],cur[b])+'</select>'+clr(b,x,goal[b]>cur[b])+'</span></td><td class="tg" data-l="TG">'+f(c.tg)+'</td><td class="tt" data-l="TTG">'+f(c.tt)+'</td></tr>'});
 $("bt").innerHTML=h+'<tr class="sum"><td>Total for upgrades</td><td></td><td></td><td data-l="TG">'+f(n.tg)+'</td><td data-l="TTG">'+f(n.tt)+'</td></tr>'}
+/* phones: the same levels as a tap to edit list. open1 = the building that's open, or "all" */
+let open1=null;const CHV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function list(){const n=needs(),same=a=>a.every(x=>x==a[0]),fil=b=>goal[b]>cur[b];
+const ctl=(w,k,label,v,lo,who)=>{const mix=v==null;return'<div class="ml-s'+(w=="g"?" know-only":"")+'"><span>'+label+'</span><button data-st="'+w+',-1,'+k+'" aria-label="Lower '+who+'"'+(mix||v<=lo?" disabled":"")+'>−</button><select data-l'+w+'="'+k+'" aria-label="'+who+'"'+(w=="g"&&!mix&&k!="all"&&fil(k)?' class="up"':"")+'>'+(mix?'<option value="" selected>Mixed</option>':"")+Array.from({length:TOP+1-lo},(_,i)=>i+lo).map(x=>'<option value="'+x+'"'+(x===v?" selected":"")+'>'+name(x)+'</option>').join("")+'</select><button data-st="'+w+',1,'+k+'" aria-label="Raise '+who+'"'+(mix||v>=TOP?" disabled":"")+'>+</button></div>'};
+const row=(k,label,sum,body)=>'<div data-row="'+k+'"'+(k=="all"?' class="all"':"")+'><button class="ml-r" data-op="'+k+'" aria-expanded="'+(open1===k)+'">'+label+'<span>'+sum+'</span>'+CHV+'</button>'+(open1===k?'<div class="ml-e">'+body()+'</div>':"")+'</div>';
+const clr=(k,on)=>on?'<button data-lx="'+k+'">'+(k=="all"?"Clear all goals":"Clear goal")+'</button>':"";
+let h=row("all","Set all buildings","",()=>ctl("c","all","Current",same(cur)?cur[0]:null,0,"current level, all buildings")+ctl("g","all","Goal",same(goal)?goal[0]:null,Math.min(...cur),"goal level, all buildings")+(n.tg?'<div class="ml-c know-only"><span></span>'+clr("all",true)+'</div>':""));
+const GRP={0:"General",4:"Troops",7:"Other"};
+ORD.forEach(b=>{const c=cost(b);if(GRP[b])h+='<h3 class="sh">'+GRP[b]+'</h3>';h+=row(b,N[b],name(cur[b])+'<i class="know-only">'+(fil(b)?' → <b>'+name(goal[b])+'</b>':cur[b]==TOP?", done":"")+'</i>',()=>ctl("c",b,"Current",cur[b],0,N[b]+" current level")+(cur[b]<TOP?ctl("g",b,"Goal",goal[b],cur[b],N[b]+" goal level"):"")+(fil(b)?'<div class="ml-c know-only"><span>Costs '+f(c.tg)+' TG + '+f(c.tt)+' TTG</span>'+clr(b,true)+'</div>':""))});
+$("ml").innerHTML=h+'<div class="ml-t know-only"><span>Total for upgrades</span><span>'+f(n.tg)+' TG + '+f(n.tt)+' TTG</span></div>'}
 /* say which other goals moved because of prerequisites */
 function others(ids,was){const o=N.map((x,b)=>!ids.includes(b)&&goal[b]!=was[b]?x+" to "+name(goal[b]):"").filter(Boolean);$("auto").textContent=o.length?"Goals changed to match the prerequisites: "+o.join(", ")+".":""}
 /* x: goal back to current, or to the lowest level the other goals still need, with a short message saying why */
 let tmr;function flash(b){const by=ORD.filter(x=>x!=b&&reqs(x).some(([p,k])=>p==b&&k==goal[b])).map(x=>name(goal[x])+" "+N[x]),t=$("toast");
 t.textContent=N[b]+" must be upgraded to "+name(goal[b])+" for your "+(by.length>1?by.slice(0,-1).join(", ")+" and "+by[by.length-1]+" goals":by[0]+" goal")+".";
-t.classList.add("on");clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove("on"),5000);$("bt").querySelector('[data-goal="'+b+'"]').closest("tr").classList.add("hit")}
-$("bt").onclick=e=>{const c=e.target.closest("[data-clr]");if(!c)return;const k=c.dataset.clr;(k=="all"?N.map((_,b)=>b):[+k]).forEach(b=>goal[b]=cur[b]);raise();$("auto").textContent="";$("toast").classList.remove("on");render();if(k!="all"&&goal[k]>cur[k])flash(+k);$("bt").querySelector('[data-goal="'+k+'"]').focus()};
-$("bt").onchange=e=>{const s=e.target,isC=s.dataset.cur!==undefined,k=isC?s.dataset.cur:s.dataset.goal,v=+s.value;if(s.value==="")return;
-const ids=k=="all"?N.map((_,b)=>b):[+k],was=[...goal];
+t.classList.add("on");clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove("on"),5000);$("bt").querySelector('[data-goal="'+b+'"]').closest("tr").classList.add("hit");$("ml").querySelector('[data-row="'+b+'"]').classList.add("hit")}
+function clearGoal(k){(k=="all"?N.map((_,b)=>b):[+k]).forEach(b=>goal[b]=cur[b]);raise();$("auto").textContent="";$("toast").classList.remove("on");render();if(k!="all"&&goal[k]>cur[k])flash(+k)}
+$("bt").onclick=e=>{const c=e.target.closest("[data-clr]");if(!c)return;clearGoal(c.dataset.clr);$("bt").querySelector('[data-goal="'+c.dataset.clr+'"]').focus()};
+function setLevel(isC,k,v){const ids=k=="all"?N.map((_,b)=>b):[+k],was=[...goal];
 if(isC){ids.forEach(b=>{cur[b]=v;goal[b]=Math.max(goal[b],v)});raise();if(help()&&picked!=null){usePick(picked);if(needs().tg)sel=earliest().w;else picked=null}}
 else{const down=ids.length==1&&v<goal[ids[0]];ids.forEach(b=>goal[b]=Math.max(cur[b],v));down?lower():raise()}
-others(ids,was);
-const q=isC?'[data-cur="'+k+'"]':'[data-goal="'+k+'"]';render();$("bt").querySelector(q).focus()};
+others(ids,was);render()}
+$("bt").onchange=e=>{const s=e.target,isC=s.dataset.cur!==undefined,k=isC?s.dataset.cur:s.dataset.goal;if(s.value==="")return;setLevel(isC,k,+s.value);$("bt").querySelector(isC?'[data-cur="'+k+'"]':'[data-goal="'+k+'"]').focus()};
+const back=(...q)=>{const e=q.map(x=>$("ml").querySelector(x)).find(x=>x&&!x.disabled);if(e)e.focus({preventScroll:true})};
+$("ml").onchange=e=>{const s=e.target,isC=s.dataset.lc!==undefined,k=isC?s.dataset.lc:s.dataset.lg;if(s.value==="")return;setLevel(isC,k,+s.value);back('[data-l'+(isC?"c":"g")+'="'+k+'"]','[data-op="'+k+'"]')};
+$("ml").onclick=e=>{const o=e.target.closest("[data-op]"),t=e.target.closest("[data-st]"),x=e.target.closest("[data-lx]");
+if(o){const k=o.dataset.op=="all"?"all":+o.dataset.op;open1=open1===k?null:k;list();back('[data-op="'+k+'"]')}
+if(t){const[w,d,k]=t.dataset.st.split(","),a=w=="c"?cur:goal;setLevel(w=="c",k,a[k=="all"?0:+k]+ +d);back('[data-st="'+t.dataset.st+'"]','[data-l'+w+'="'+k+'"]','[data-op="'+k+'"]')}
+if(x){clearGoal(x.dataset.lx);back('[data-op="'+x.dataset.lx+'"]')}};
 
 /* the goal date list: each prep week is a row (Mon-Sun), and the weeks between them fold up */
 const costLine=q=>'<div class="gwc'+(q.ok?'"><b>'+GI+'≈ '+f(q.rt+q.n.tg)+' TG total</b><span>'+TI+f(q.n.tt)+' TTG + '+GI+f(q.n.tg)+' TG for upgrades</span>':' no">Too soon to reach this goal')+'</div>';
@@ -385,18 +429,17 @@ const{w,q}=earliest(),d=dOf(w*7+pd),also=ORD.filter(b=>!bs.includes(b)&&goal[b]>
 return'<button class="pick" data-pick="'+i+'" aria-pressed="'+on+'"><span class="gwh"><span><b>'+t+'</b><small>Earliest: '+DW[d.getDay()]+", "+fm(d)+", "+d.getFullYear()+(also.length?" · Also needs "+also.join(", "):"")+'</small></span><em>'+(on?"Your goal":"Pick")+'</em></span>'+costLine(q)+'</button>'}).join("")||'<p class="note" style="margin:0"><b>You’ve already reached every goal here.</b> All your buildings are at TG8.</p>';goal=keep}
 $("picks").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;picked=+b.dataset.pick;usePick(picked);sel=earliest().w;render();$("picks").querySelector('[data-pick="'+picked+'"]').focus()};
 
-/* steps: 0 is the opening choice. The guided path has one more, the ready-made goals, after the start date */
-let at=0;const help=()=>how=="help",FLOW={know:["s0","s1","s2","s3","s4"],help:["s0","s1","s2","s2h","s3","s4"]},sec=n=>$(FLOW[how][n]),SN={know:["Levels","Start","Goal date","Your plan"],help:["Levels","Start","Goal","Goal date","Your plan"]};
-const ready=n=>{const id=FLOW[how][n],up=needs().tg>0,st=!$("sdw").textContent&&leftOk();return!id?false:id=="s0"||id=="s1"||(id=="s2"?help()||up:id=="s2h"?st:st&&up&&(!help()||picked!=null))};
-/* guided: a new start date, refinements left or TTG can move the earliest day that works */
+/* steps: 0 is the opening choice. 1 is the TG and TTG they have. The guided path has one more, the ready-made goals, after the start date */
+let at=0;const help=()=>how=="help",FLOW={know:["s0","sa","s1","sl","s2","s3","s4"],help:["s0","sa","s1","sl","s2","s2h","s3","s4"]},sec=n=>$(FLOW[how][n]),SN={know:["TG/TTG","Levels","Luck","Start","Goal date","Your plan"],help:["TG/TTG","Levels","Luck","Start","Goal","Goal date","Your plan"]};
+const ready=n=>{const id=FLOW[how][n],up=needs().tg>0,st=!$("sdw").textContent&&leftOk();return!id?false:id=="s0"||id=="sa"||id=="s1"||(id=="sl"||id=="s2"?help()||up:id=="s2h"?st:st&&up&&(!help()||picked!=null))};
+/* guided: a new luck setting, start date, refinements left or TTG can move the earliest day that works */
 const repick=()=>{if(help()&&picked!=null&&needs().tg)sel=earliest().w};
-function steps(){if(help())picks();document.querySelector(".wiz").classList.toggle("help",help());$("h1t").textContent=help()?"Where are you now?":"Current and goal levels";$("h2t").textContent=help()?"Start date":"Start date and luck";$("s2").querySelector(".cta").textContent=help()?"Next: pick a goal":"Next: goal date";FLOW[how].forEach((k,i)=>{const b=$(k).querySelector("h2>.step");if(b)b.textContent=i});
-document.querySelectorAll("[data-step]").forEach(b=>b.disabled=!ready(+b.dataset.step));document.querySelectorAll("[data-rel]").forEach(b=>b.disabled=!ready(at+ +b.dataset.rel));$("need").hidden=ready(2);$("lfw").hidden=!asks();$("lf").setAttribute("aria-invalid",$("lf").value!==""&&!leftOk());$("steps").hidden=!at;
-[...$("steps").children].forEach((li,i)=>{li.className=i+1<at?"done":"";li.hidden=!SN[how][i];const b=li.firstChild;b.lastChild.textContent=SN[how][i]||"";i+1==at?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current")});
-["s0","s1","s2","s2h","s3","s4"].forEach(k=>$(k).hidden=$(k)!=sec(at))}
+function steps(){if(help())picks();document.querySelector(".wiz").classList.toggle("help",help());$("h1t").textContent=help()?"Where are you now?":"Current and goal levels";const lk=$("mode").value;document.querySelectorAll("[data-lk]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lk==lk));$("lkt").textContent={av:"average luck",sh:"shitty luck",mn:"the guaranteed minimum TTG"}[lk];$("s2").querySelector(".cta").textContent=help()?"Next: pick a goal":"Next: goal date";FLOW[how].forEach((k,i)=>{const b=$(k).querySelector("h2>.step");if(b)b.textContent=i});
+document.querySelectorAll("[data-step]").forEach(b=>b.disabled=!ready(+b.dataset.step));document.querySelectorAll("[data-rel]").forEach(b=>b.disabled=!ready(at+ +b.dataset.rel));$("need").hidden=ready(3);$("lfw").hidden=!asks();$("lf").setAttribute("aria-invalid",$("lf").value!==""&&!leftOk());$("steps").hidden=!at;
+[...$("steps").children].forEach((li,i)=>{li.className=i+1<at?"done":i+1==at?"now":"";li.hidden=!SN[how][i];const b=li.firstChild;b.lastChild.textContent=SN[how][i]||"";i+1==at?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current")});
+["s0","sa","s1","sl","s2","s2h","s3","s4"].forEach(k=>$(k).hidden=$(k)!=sec(at))}
 function goTo(n){at=n;steps();(n?$("steps"):$("s0")).scrollIntoView();const h=sec(n).querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true})}
 document.querySelector(".wiz").addEventListener("click",e=>{const hw=e.target.closest("[data-how]");if(hw){how=hw.dataset.how;picked=null;
-if(help())$("mode").value="av";
 render();goTo(1);return}
 const rl=e.target.closest("[data-rel]");if(rl){if(ready(at+ +rl.dataset.rel))goTo(at+ +rl.dataset.rel);return}
 const b=e.target.closest("[data-step]");if(b&&ready(+b.dataset.step)){goTo(+b.dataset.step);return}
@@ -430,7 +473,7 @@ c+='<div class="c'+(inW?" in":" off")+(dd==s0?" a st":"")+(dd==end?" z sel":"")+
 h+='<div class="wk"><div class="wk-h"><b>Week '+(i+1)+'</b><span>'+(x.tot?GI+f(x.r.tg)+" TG</span><span>"+TI+sg+f(g)+" TTG":"No refinements left this week")+'</span></div><div class="cal">'+c+'</div><div class="wk-r"><span>Running TTG</span><b>'+f(run)+" of "+f(p.n.tt)+'</b><div class="bar"><i style="width:'+Math.min(100,run/p.n.tt*100)+'%"></i></div></div></div>'});
 $("wt").innerHTML=h}
 
-function render(){table();
+function render(){table();list();
 document.querySelectorAll("[data-pd]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.pd==pd));
 const p=solve(sel),e=dOf(sel*7+pd);cal(p);$("fit").innerHTML=p.ok?"<b>"+DW[e.getDay()]+", "+fm(e)+", "+e.getFullYear()+"</b> works. "+(p.B?(p.W.length==1?wkTxt(p.W[0])+". ":(p.W[0].u?"This week: "+wkTxt(p.W[0])+". After that, refine":"Refine")+" ×"+p.B+" each Monday"+(p.Y>p.B?" and ×"+p.Y+" in the last week":"")+", then 1 a day. "):"No refining needed. ")+"You still need "+still(p)+" TG.":tooSoon(p);results(p);weekTable(p);picker();steps();save()}
 function setStart(){const v=parse($("sd").value),mx=parse($("sd").max),ok=v&&v>=START&&v<=mx;$("sdw").textContent=ok?"":"Pick a date from "+fm(START)+", "+START.getFullYear()+" to "+fm(mx)+", "+mx.getFullYear()+".";if(!ok){steps();return}ST=v;sel=Math.max(sel,firstPrep());repick();render()}
@@ -448,7 +491,8 @@ $("dp").innerHTML=h+'</div><p class="dps">'+DW[ST.getDay()]+", "+MS[ST.getMonth(
 $("dp").onclick=e=>{const n=e.target.closest("[data-dm]"),d=e.target.closest("[data-d]");if(n){dm+=+n.dataset.dm;picker();const b=$("dp").querySelector('[data-dm="'+n.dataset.dm+'"]');(b.disabled?$("dp").querySelector("[data-dm]:not(:disabled)"):b).focus();return}
 if(d&&d.dataset.d!=iso(ST)){$("sd").value=d.dataset.d;$("lf").value="";setStart();picker(ST.getDate())}};
 $("dp").onkeydown=e=>{const d=e.target.dataset.d,n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!d||!n)return;e.preventDefault();const c=parse(d),x=new Date(c.getFullYear(),c.getMonth(),c.getDate()+n);if(x<parse($("sd").min)||x>parse($("sd").max))return;dm=mk(x);picker(x.getDate())};
-$("lf").oninput=$("tt").oninput=()=>{repick();render()};$("mode").onchange=$("tgh").oninput=render;
+$("lf").oninput=$("tt").oninput=()=>{repick();render()};$("tgh").oninput=render;
+$("lk").onclick=e=>{const b=e.target.closest("[data-lk]");if(b){$("mode").value=b.dataset.lk;repick();render()}};
 
 /* remember the inputs on this device */
 function save(){try{localStorage.setItem("tgMyGoal",JSON.stringify({cur,goal,tt:$("tt").value,tg:$("tgh").value,mode:$("mode").value,pd,end:iso(dOf(sel*7+pd))}))}catch(e){}}

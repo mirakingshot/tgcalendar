@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Use Today</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#EEF0F7;--shell:#fff;--side:#FCFCFE;--tx:#1C1E3C;--mu:#9A9DB5;--ln:#EEEFF5;--soft:#F7F8FC;--pr:#5352D4;--prt:#ECECFC;--co:#F86F6B;--cot:#FEEDEC;--ye:#F2B53C;--yet:#FFF5DE;--s:36px;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+
+/* shell (shared with planner) */
+.shell{max-width:1320px;margin:28px auto;display:grid;grid-template-columns:244px minmax(0,1fr);background:var(--shell);border-radius:32px;box-shadow:0 30px 80px rgba(70,80,140,.10);overflow:hidden}
+.sidebar{background:var(--side);padding:34px 22px 26px;display:flex;flex-direction:column;border-right:1px solid var(--ln)}
+.brand{font-size:22px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;margin:0 12px 44px}.brand em,.brand i{font-style:normal;color:var(--pr)}
+.nav-label{margin:0 14px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#B5B8CC}
+.side-nav+.nav-label{margin-top:30px}
+.side-nav{display:flex;flex-direction:column;gap:8px}
+.side-nav a{position:relative;display:flex;align-items:center;gap:14px;min-height:46px;padding:10px 14px;line-height:1.25;border-radius:14px;color:var(--mu);text-decoration:none;font-weight:600}
+.side-nav a:hover{color:var(--tx)}
+.side-nav a.active{background:var(--cot);color:var(--tx);font-weight:700}.side-nav a.active svg{color:var(--pr)}
+.side-nav a.active:after{content:"";position:absolute;right:-23px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--pr)}
+.side-nav svg{width:20px;height:20px;flex:none}
+.sub{display:flex;flex-direction:column;gap:2px;margin:2px 0 6px 23px;padding-left:9px;border-left:1.5px solid var(--ln)}
+.side-nav a.srv{min-height:0;gap:10px;padding:6px 8px;border-radius:12px;font-weight:400}
+.side-nav a.srv:hover{background:var(--soft)}
+.srv>span{display:flex;flex-direction:column;min-width:0;white-space:nowrap}
+.srv b{font-size:13px;font-weight:600;line-height:1.3}.srv span small{font-size:11px;color:var(--mu)}
+.dt{width:34px;height:34px;flex:none;border-radius:10px;background:var(--soft);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px;line-height:1}
+.dt small{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:2px}
+.workspace{min-width:0;padding:34px 32px 26px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:26px}
+.topbar h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.topbar p{margin:4px 0 0;color:var(--mu);font-size:13px;max-width:640px}
+.profile{display:flex;align-items:center;gap:12px;flex:none}
+.profile b{display:block;font-size:13px;text-align:right}.profile div span{display:block;font-size:11px;color:var(--mu);text-align:right}
+.ovl{padding:8px 14px;border-radius:12px;background:var(--tx);color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}.ovl:hover{background:var(--pr)}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#8C8BF0,var(--pr));color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 8px 18px rgba(83,82,212,.25)}
+.card{background:#fff;border-radius:22px;padding:22px;margin-bottom:22px;box-shadow:0 8px 30px rgba(70,80,140,.07)}
+.card h2{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:700}
+.note{color:var(--mu);font-size:12px;margin:14px 0 0}
+footer{text-align:center;color:var(--mu);font-size:12px;margin-top:6px}
+footer a{color:inherit;font-weight:700;text-decoration:none}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.ch p{margin:4px 0 0;font-size:12px;color:var(--mu)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--soft);flex:none}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;color:var(--mu);cursor:pointer}
+.seg button:hover{color:var(--tx)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--pr);box-shadow:0 2px 8px rgba(70,80,140,.10)}
+
+/* summary tiles */
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.stat{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 30px rgba(70,80,140,.07);display:flex;align-items:center;gap:12px}
+.stat i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;font-style:normal;font-weight:800;font-size:13px}
+.stat b{display:block;font-size:20px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}.stat span{display:block;font-size:12px;color:var(--mu)}
+.i1{background:var(--yet);color:#B07A0E}.i2{background:var(--prt);color:var(--pr)}.i3{background:var(--cot);color:var(--co)}.i4{background:var(--soft);color:var(--tx)}
+
+/* tables */
+.w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;padding:0 10px 10px;text-align:right;white-space:nowrap;vertical-align:bottom}
+td{padding:11px 10px;text-align:right;border-top:1px solid var(--ln);white-space:nowrap;vertical-align:middle}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+td:first-child{font-weight:600}
+.lv{display:inline-grid;place-items:center;min-width:42px;height:26px;padding:0 8px;border-radius:8px;background:var(--prt);color:var(--pr);font-weight:800;font-size:11px}
+.pq{display:flex;flex-wrap:wrap;gap:6px}
+.pq i{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--tx);white-space:nowrap}
+.tg{font-weight:800;color:#8A5F00}.tt{font-weight:800;color:var(--pr)}
+tr.sum td{background:var(--soft);font-weight:800;border-top:0}tr.sum td:first-child{border-radius:12px 0 0 12px}tr.sum td:last-child{border-radius:0 12px 12px 0}
+tr.sum.cu td{background:var(--prt)}
+tr.gap td{border:0;padding:3px}
+
+/* responsive (same breakpoints as planner) */
+@media(max-width:1180px){.shell{grid-template-columns:84px minmax(0,1fr)}.sidebar{padding:30px 14px}.brand{margin:0 0 40px;text-align:center;font-size:18px}.brand em,.brand span{display:none}.side-nav a span,.nav-label{display:none}.side-nav a{justify-content:center;padding:0}.side-nav a.active:after{right:-15px}.side-nav a.srv{justify-content:center;padding:4px 0}.sub{margin:4px 0;padding:8px 0;border:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}}
+@media(max-width:1000px){.kp{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.shell{display:block;margin:0;border-radius:0;box-shadow:none;background:var(--bg)}.sidebar{display:block;background:none;border:0;padding:20px 16px 0}.brand,.sub{display:none}.nav-label{display:block;margin:0 2px 8px}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pages a{justify-content:center;padding:0 8px;background:#fff;box-shadow:0 6px 20px rgba(70,80,140,.07);font-size:12px}.pages a svg{display:none}.pages a span{display:inline;white-space:normal;text-align:center;line-height:1.2}.pages a.active{background:var(--prt);box-shadow:inset 0 0 0 1.5px var(--pr)}.pages a.active:after{display:none}
+.workspace{padding:20px 16px}.topbar{flex-direction:column}.topbar h1{font-size:22px}.profile{display:none}.card{padding:16px;border-radius:20px;margin-bottom:16px}.ch{flex-wrap:wrap}.kp{gap:12px;margin-bottom:16px}.stat{padding:14px;border-radius:20px}.stat b{font-size:17px}
+.stk tr:first-child{display:none}.stk tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 0;border-top:1px solid var(--ln)}.stk tr:nth-child(2){border-top:0}
+.stk td{border:0;padding:0;text-align:left;white-space:normal;min-width:0}.stk td:before{content:attr(data-l);display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.stk td:first-child,.stk td.l{grid-column:1/-1}.stk td:first-child:before{display:none}
+.stk tr.gap{display:none}.stk tr.sum{border-radius:14px;padding:12px 14px;border:0;margin-top:8px;background:var(--soft)}.stk tr.sum.cu{background:var(--prt)}.stk tr.sum td{background:none}}
+@media(max-width:720px){.sidebar .brand{display:block!important;margin:0 2px 18px;text-align:left;font-size:22px}.sidebar .brand em,.sidebar .brand span{display:inline!important}}
+.gi{width:1.3em;height:1.3em;vertical-align:-.32em;margin-right:.3em;object-fit:contain}.gi.gl{width:28px;height:28px;margin:0;vertical-align:middle}.gi.gx{width:46px;height:46px;vertical-align:-5px;margin-right:10px}
+.side-nav a.ext{margin-top:17px}.side-nav a.ext:before{content:"";position:absolute;left:14px;right:14px;top:-13px;height:1px;background:var(--ln)}
+@media(max-width:720px){.side-nav a.ext{grid-column:1/-1;margin-top:9px}.side-nav a.ext:before{top:-9px;left:4px;right:4px;background:#DCDDE8}}
+/* use today */
+button,input,select{font:inherit;color:inherit}
+select:focus-visible,input:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+[hidden]{display:none!important}
+.wiz{max-width:820px;margin:0 auto}.wiz h2:focus{outline:none}
+.steps{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0 0 18px;padding:0;scroll-margin-top:12px}
+/* progress: numbered circles joined by a line that fills up to the current step */
+.steps li:not([hidden]){position:relative;display:grid}.steps li+li:before,.steps li+li:after{content:"";position:absolute;top:18px;left:calc(-50% + 14px);width:calc(100% - 28px);height:4px;background:#E1E3EE}
+.steps li+li:after{background:var(--pr);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.23,1,.32,1)}.steps li.done:after,.steps li.now:after{transform:none}
+.steps button{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 1px;border:0;border-radius:12px;background:none;color:#6B6E8A;font-size:12px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer}.steps button:disabled{cursor:default;color:var(--mu)}
+.steps i{position:relative;z-index:1;width:28px;height:28px;flex:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #E1E3EE;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;transition:background-color .25s .1s,color .25s .1s,box-shadow .25s .1s}
+.steps .done button{color:var(--tx)}.steps .done i,.steps .now i{background:var(--pr);color:#fff}.steps .now i{box-shadow:0 0 0 4px #CFCEF6}.steps .now button{color:var(--pr)}
+.steps .done i{box-shadow:none;font-size:0}.steps .done i:after{content:"";position:absolute;inset:0;width:6px;height:11px;margin:auto;translate:0 -1.5px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.steps li+li:after,.steps i{transition:none}}
+.snav{display:flex;align-items:center;gap:12px;margin-top:22px}.snav .note{margin:0}.snav .cta{margin:0 0 0 auto;padding:13px 22px;font-size:14px}.cta:disabled{background:var(--ln);color:var(--mu);cursor:default;filter:none}
+.bk{padding:13px 18px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}.bk:hover{border-color:var(--pr);color:var(--pr)}#s4>.snav{margin:0 0 22px}
+.more{width:100%;margin-top:14px}.fit{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:13px}.fit .warn{margin:0}
+@media(max-width:720px){.steps button{font-size:11px}.snav{flex-wrap:wrap}.snav .cta{flex:1}#need{flex-basis:100%}}
+.card h2{margin:0 0 16px}
+.step{width:24px;height:24px;border-radius:8px;background:var(--prt);color:var(--pr);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.row.top{margin-top:0}
+label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:6px}
+input,select{width:100%;padding:10px 12px;border:1.5px solid transparent;border-radius:12px;background:var(--soft);font-size:14px}
+input:focus,select:focus{border-color:var(--pr);outline:none}
+.warn{color:var(--co);font-size:13px;font-weight:600;margin-top:12px}.warn:empty,.note:empty{display:none}
+#bt td{padding:7px 8px}#bt th,#bt td{text-align:left}#bt th:nth-child(n+4),#bt td:nth-child(n+4){text-align:right}
+.wiz:not(.help) .help-only,.help .know-only,.help #auto,.help #bt tr.sum{display:none}.help #bt th:nth-child(n+3),.help #bt td:nth-child(n+3){display:none}.help #bt td:nth-child(2) select{max-width:240px}
+.tls{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:14px}.tl{padding:16px 18px;border-radius:18px;background:var(--soft);font-variant-numeric:tabular-nums}
+.tl span{display:block;font-size:12px;font-weight:600;color:#6B6E8A}.tl div>b{display:block;font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.tl.wide{display:grid;grid-template-columns:1fr 1fr}.tl.wide>div+div{padding-left:18px;border-left:1px solid #E1E3EE}
+.tl p{display:flex;flex-wrap:wrap;gap:2px 18px;margin:6px 0 0}.tl p b{font-size:13px;font-weight:800;color:var(--ink,#1C1E3C)}
+@media(max-width:720px){.tls{grid-template-columns:1fr 1fr}.tls .tl:first-child{grid-column:1/-1}.tls .tl:not(:first-child){display:grid;padding:14px}.tls .tl:not(:first-child)>div{display:flex;flex-direction:column;justify-content:space-between}}
+.plg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:20px}.plg .mos{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.plg .legend.mol{margin:16px 0 0;padding:0;border:0}
+.sm-p{border:1.5px solid var(--ln);border-radius:16px;padding:14px 16px}.sm-p h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:700}.pp{font-style:normal;font-size:10px;font-weight:800;padding:2px 8px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;background:var(--prt);color:var(--pr)}
+.sm-l{list-style:none;margin:0;padding:0}.sm-l li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--ln);font-size:13px}.sm-l li:first-child{border-top:0}.sm-l li:last-child{padding-bottom:0}.sm-l li>span:last-child{white-space:nowrap}.sm-l small{color:var(--mu);font-weight:600}.sm-lv{display:inline-block;min-width:46px;text-align:center;padding:2px 8px;border-radius:7px;background:var(--pr);color:#fff;font-weight:800;font-size:11px}
+@media(max-width:1000px){.plg{grid-template-columns:1fr}}@media(max-width:560px){.plg .mos{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;width:max-content;max-width:min(480px,calc(100vw - 32px));padding:14px 18px;border-radius:14px;background:var(--tx);color:#fff;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(28,30,60,.3);transform:translate(-50%,12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#bt tr.hit td{animation:hit 1.6s ease-out}@keyframes hit{0%,40%{background:var(--yet)}100%{background:transparent}}@media(prefers-reduced-motion:reduce){.toast{transition:none}#bt tr.hit td{animation:none}}
+.gl-c{display:flex;align-items:center;gap:8px}.gl-c select{flex:1}
+.clr{width:28px;height:28px;flex:none;padding:0;border:0;border-radius:8px;background:var(--cot);color:var(--co);font-weight:700;cursor:pointer;display:grid;place-items:center}.clr:disabled{background:var(--soft);color:#C6C8D8;cursor:default}.setall .clr:disabled{background:#fff}
+#bt select{min-width:86px;padding:8px 10px;font-weight:700}#bt tr.up select[data-goal]{background:var(--prt);color:var(--pr)}
+#bt tr.grp th{padding:16px 8px 5px;font-size:12px;font-weight:700;color:var(--mu);text-transform:none;letter-spacing:0}#bt tr.grp+tr td{border-top:0}
+.sh{margin:20px 0 8px;font-size:12px;font-weight:700;color:var(--mu)}.sh:before,#bt tr.grp th:before{content:"";display:inline-block;width:4px;height:12px;margin-right:7px;border-radius:2px;background:#C6C8D8;vertical-align:-1px}
+#bt tr.setall td{border-top:0;background:var(--soft)}#bt tr.setall select{background:#fff}#bt tr.setall td:first-child{border-radius:12px 0 0 12px}#bt tr.setall td:last-child{border-radius:0 12px 12px 0}
+.cta{margin-top:12px;padding:10px 16px;border:0;border-radius:12px;background:var(--pr);color:#fff;font-size:13px;font-weight:700;cursor:pointer}.cta:hover{filter:brightness(1.08)}
+.bar{height:6px;background:var(--prt);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--pr)}
+@media(max-width:720px){#bt td,#bt td:nth-child(n+4){text-align:left;padding:0}#bt tr.setall{background:var(--soft);border-radius:14px;padding:12px 14px;border:0}#bt tr.setall+tr{border-top:0}#bt tr.setall td:nth-child(n+4){display:none}.row{gap:10px}.gl-c{gap:6px}#bt .gl-c select{min-width:0}.clr{width:34px;height:36px}}
+/* levels on phones: one row per building, headings once at the top, costs under the name */
+@media(max-width:720px){#bt tr{display:grid;grid-template-columns:auto minmax(0,1fr) 75px 107px;gap:0 6px;align-items:center;padding:7px 0}#bt tr:first-child{display:grid;padding:0 0 6px;border:0}#bt th{padding:0;font-size:10px}#bt th:nth-child(n+4),#bt td:before{display:none}
+#bt th:first-child,#bt td:first-child{grid-column:1/3;grid-row:1;font-size:13px;line-height:1.25}#bt th:first-child{font-size:10px}#bt th:nth-child(2),#bt td:nth-child(2){grid-column:3;grid-row:1/3}#bt th:nth-child(3),#bt td:nth-child(3){grid-column:4;grid-row:1/3}
+#bt td:nth-child(4),#bt td:nth-child(5){grid-row:2;font-size:11px;white-space:nowrap}#bt td:nth-child(4):after{content:" TG"}#bt td:nth-child(5):after{content:" TTG"}
+#bt select{min-width:0;padding:8px 2px 8px 8px}#bt .clr{width:28px}#bt .gl-c{gap:4px}.w:has(#bt){margin:0 -8px;padding:0 8px}#bt tr.setall{margin:0 -8px 4px;padding:8px;border-radius:12px}#bt tr.setall td:first-child{grid-row:1/3}
+#bt tr.sum{display:flex;gap:12px;margin-top:6px;padding:12px 14px}#bt tr.sum td:first-child{flex:1}#bt tr.sum td:nth-child(2),#bt tr.sum td:nth-child(3){display:none}#bt tr.sum td:nth-child(n+4){font-size:13px}
+#bt tr:first-child th{grid-row:1}.help #bt tr{grid-template-columns:auto minmax(0,1fr) 120px}.help #bt td:first-child{grid-row:1/3}}
+@media(max-width:720px){#bt tr.grp,.help #bt tr.grp{display:block;padding:12px 0 0;border:0}#bt tr.grp th{display:block;padding:0;font-size:12px}#bt tr.grp+tr{border-top:0;padding-top:4px}}
+@media(max-width:350px){#bt tr{grid-template-columns:auto minmax(0,1fr) 70px 98px;gap:0 5px}#bt select{padding-left:5px;font-size:13px}#bt .clr{width:24px}}
+@media(max-width:400px){:root{--s:32px}.legend{grid-template-columns:1fr}}
+@media(min-width:721px) and (max-width:1180px){.pages+.nav-label+.pages{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}}
+@media(max-width:720px){.pages>a:only-child,.pages>a:nth-of-type(3){grid-column:1/-1}.pages+.nav-label{margin-top:18px}}
+/* phones, upgrades step: one line per building, tap to open its controls (the levels step and bigger screens use the table) */
+.ml,.phn{display:none}
+@media(max-width:720px){.dk{display:none}.phn{display:inline}.wiz:not(.lvls) .w:has(#bt){display:none}.wiz:not(.lvls) .ml{display:block}
+.ml h3{margin:20px 0 2px}.ml-r{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:6px 0;border:0;border-top:1px solid var(--ln);background:none;color:var(--tx);font-size:14px;font-weight:600;text-align:left;cursor:pointer}.ml h3+div .ml-r{border-top:0}
+.ml-r span{margin-left:auto;font-size:14px;color:#44476A;white-space:nowrap;font-variant-numeric:tabular-nums}.ml-r i{font-style:normal}.ml-r span b{font-weight:700;color:var(--pr)}.ml-r svg{width:18px;height:18px;flex:none;color:#6B6E8A;transition:transform .2s}.ml-r.off{cursor:default}.ml-r[aria-expanded=true] svg{transform:rotate(180deg)}
+.ml-e{margin:0 0 12px;padding:14px;border-radius:16px;background:var(--soft)}.ml-s{display:grid;grid-template-columns:minmax(58px,1fr) 46px 100px 46px;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--tx)}
+.ml-s button{height:46px;padding:0;border:0;border-radius:12px;background:var(--prt);color:var(--pr);font-size:20px;font-weight:600;line-height:1;cursor:pointer}.ml-s button:disabled{background:#fff;color:#B5B8CC;cursor:default}.ml-s select{height:46px;padding:0 8px 0 12px;background:#fff;font-size:14px;font-weight:700}.ml-s select.up{color:var(--pr)}
+.ml-c{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-top:8px;font-size:13px;font-weight:600;color:#44476A}.ml-c button{min-height:44px;padding:0 4px;border:0;background:none;color:#C23F3B;font-size:13px;font-weight:700;cursor:pointer}
+.ml-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:16px;padding:16px 14px;border-radius:14px;background:var(--prt);font-size:14px;font-weight:700}
+.ml .hit .ml-r{animation:hit 1.6s ease-out}}
+@media(max-width:359px){.ml-s{grid-template-columns:46px 1fr 46px}.ml-s span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.ml-r svg{transition:none}.ml .hit .ml-r{animation:none}}
+/* phones: the page links open from a floating menu button */
+.mb{display:none}
+@media(max-width:720px){.sidebar .brand{margin-bottom:0;padding-right:60px;line-height:36px}
+.mb{display:grid;place-items:center;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:50;width:48px;height:48px;padding:0;border:0;border-radius:15px;background:var(--pr);color:#fff;box-shadow:0 8px 22px rgba(83,82,212,.4);cursor:pointer}.mb svg{width:22px;height:22px}.mb:focus-visible{outline:3px solid var(--tx);outline-offset:2px}.mb .x,.mb[aria-expanded=true] .l{display:none}.mb[aria-expanded=true] .x{display:inline}
+.menu{position:fixed;inset:0;z-index:40;background:rgba(28,30,60,0);visibility:hidden;transition:background-color .2s ease-out,visibility .2s}.menu.on{background:rgba(28,30,60,.4);visibility:visible}
+.mp{position:absolute;top:calc(70px + env(safe-area-inset-top,0px));right:12px;width:min(290px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;padding:18px 12px 12px;border-radius:20px;background:#fff;box-shadow:0 16px 40px rgba(28,30,60,.25);transform:scale(.05);transform-origin:calc(100% - 24px) -34px;transition:transform .2s cubic-bezier(.4,0,.6,1)}.menu.on .mp{transform:none;transition:transform .3s cubic-bezier(.23,1,.32,1)}/* starts hidden behind the button and grows out of it */
+.menu .nav-label{margin:0 12px 6px}.menu .pages{display:flex;gap:2px}.menu .pages a{justify-content:flex-start;padding:10px 12px;background:none;box-shadow:none;font-size:14px;color:#6B6E8A}.menu .pages a svg{display:block}.menu .pages a span{text-align:left}.menu .pages a.active{background:var(--cot);color:var(--tx)}.menu .pages+.nav-label{margin-top:16px}.menu .pages a.ext{margin-top:17px}.menu .pages a.ext:before{top:-9px;left:12px;right:12px;background:var(--ln)}}
+@media(prefers-reduced-motion:reduce){.menu .mp,.menu.on .mp{transform:none;transition:none}}
+@media(max-width:720px){.steps,#s0{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}}
+/* current levels step hides the upgrade columns */
+.lvls #auto,.lvls #bt tr.sum{display:none}.lvls #bt th:nth-child(n+3),.lvls #bt td:nth-child(n+3){display:none}.lvls #bt td:nth-child(2) select{max-width:240px}
+@media(max-width:720px){.lvls #bt tr{grid-template-columns:auto minmax(0,1fr) 120px}.lvls #bt td:first-child{grid-row:1/3}.lvls #bt tr.grp{display:block}}
+#bt .cl{font-weight:700;color:#6B6E8A}#bt .full{font-weight:700;color:var(--mu)}
+.fills{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.fills>span{font-size:12px;font-weight:600;color:var(--mu)}.lnk{padding:8px 4px;border:0;background:none;color:var(--pr);font-size:13px;font-weight:700;cursor:pointer}.lnk:disabled{color:var(--mu);cursor:default}@media(max-width:560px){.fills{gap:4px 10px}.lnk{margin-left:auto}.fills .seg{order:1;flex:1 0 100%}.fills .seg button{flex:1;padding:8px 4px}}
+.left{margin-bottom:16px}.spg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}.spg .sh:first-child{margin-top:0}.spg .tl{padding:14px 16px}
+.ord{list-style:none;margin:0;padding:4px 16px;border:1.5px solid var(--ln);border-radius:16px}.ord li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--ln);font-size:13px}.ord li:first-child{border-top:0}.ord i{width:24px;height:24px;flex:none;border-radius:8px;background:var(--prt);color:var(--pr);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}.ord b{display:block;font-weight:700}.ord small{font-size:12px;font-weight:600;color:#6B6E8A;font-variant-numeric:tabular-nums}.ord em{margin-left:auto;font-style:normal;white-space:nowrap}.ord em .sm-lv{display:inline-block}
+@media(max-width:1000px){.spg{grid-template-columns:1fr;gap:0}.spg>div+div .sh:first-child{margin-top:20px}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><span>Mira&rsquo;s</span><i>TG</i><em>Planner</em></div>
+<button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="l" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="menu" id="menu"><div class="mp">
+<div class="nav-label">Calculator</div>
+<nav class="side-nav pages" aria-label="Calculator">
+<a href="goal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg><span>Plan Ahead</span></a>
+<a href="today.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span>Use Today</span></a>
+</nav>
+<div class="nav-label">Knowledge Corner</div>
+<nav class="side-nav pages" aria-label="Knowledge Corner">
+<a href="refinement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span>How Refinement Works</span></a>
+<a href="overview.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 7-8"/></svg><span>Overview</span></a>
+<a href="requirements.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M9 21v-6h6v6"/></svg><span>Building Requirements</span></a>
+<a href="https://mirakingshot.github.io/" class="ext" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span>My other projects</span></a>
+</nav>
+</div></div>
+</aside>
+<script>
+/* phone menu: closes on a tap outside, Escape or the button */
+(()=>{const b=document.getElementById("mb"),m=document.getElementById("menu"),set=o=>{m.classList.toggle("on",o);b.setAttribute("aria-expanded",o)};
+b.onclick=()=>set(!m.classList.contains("on"));m.onclick=e=>{if(e.target==m||e.target.closest("a"))set(false)};
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&m.classList.contains("on")){set(false);b.focus()}})})();
+</script>
+<div class="workspace">
+<header class="topbar">
+<div><h1>Use Today</h1><p>See what you can upgrade today with the Truegold (TG) and Tempered Truegold (TTG) you already have. No more refining, just spending.</p></div>
+<div class="profile"><div><b>Welcome, NPC!</b><span id="srvr"></span></div><span class="avatar">N</span></div>
+</header>
+<div class="wiz" id="wiz">
+<ol class="steps" id="steps"><li><button data-step="1"><i>1</i><span>TG/TTG</span></button></li><li><button data-step="2"><i>2</i><span>Levels</span></button></li><li><button data-step="3"><i>3</i><span>Upgrades</span></button></li><li><button data-step="4"><i>4</i><span>Your spend</span></button></li></ol>
+<section class="card" id="p1"><h2 tabindex="-1"><span class="step">1</span>What do you have now?</h2>
+<div class="row top"><div><label for="tgh"><img class="gi" src="truegold.png" alt="">TG you have now</label><input id="tgh" type="number" min="0" inputmode="numeric" value="0"></div><div><label for="tt"><img class="gi" src="temperedtruegold.png" alt="">TTG you have now</label><input id="tt" type="number" min="0" inputmode="numeric" value="0"></div></div>
+<div class="snav"><span class="note" id="need1">Every upgrade takes both TG and TTG, so fill in both to continue.</span><button class="cta" data-rel="1">Next: building levels</button></div></section>
+<section class="card" id="p2" hidden><h2 tabindex="-1"><span class="step">2</span>Where are you now?</h2>
+<div data-slot></div>
+<p class="note">TG5.1 means 1 of the 5 upgrades from TG5 to TG6 is done.</p>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: upgrades</button></div></section>
+<section class="card" id="p3" hidden><h2 tabindex="-1"><span class="step">3</span>What do you want to upgrade?</h2>
+<div id="none" class="note" style="margin:0"></div>
+<div id="some"><div class="fills"><span id="fl">Fill it for me:</span><div class="seg" role="group" aria-labelledby="fl"><button data-fill="tc">TC first</button><button data-fill="tr">Troops first</button><button data-fill="ch">Cheapest first</button></div><button class="lnk" id="clr">Clear all</button></div>
+<div class="tl wide left" id="left"></div>
+<div data-slot><div id="tw"><div class="w"><table class="stk" id="bt"></table></div><div class="ml" id="ml"></div></div></div>
+<p class="note" id="auto" role="status"></p>
+<p class="note">You can only pick levels you have enough for. Prerequisite buildings are added when an upgrade finishes a full level. <span class="dk">×</span><span class="phn">Reset</span> takes a building back to its current level, or to the lowest level your other upgrades need.</p></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><span class="note" id="need3">Pick at least one upgrade to continue.</span><button class="cta" data-rel="1">See my spend</button></div></section>
+<div id="p4" hidden><section class="card" id="res"></section>
+<div class="snav" style="margin:0 0 22px"><button class="bk" data-rel="-1">Back</button><button class="bk" data-step="2">Change my levels</button></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<footer>made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></footer>
+</div>
+</div>
+<script>
+/* costs, levels and prerequisites match goal.html */
+const N=["Town Center","Embassy","Command Center","Infirmary","Barracks","Stable","Range","War Academy"];
+// Each level is 5 upgrades. [TG, TTG] of each of upgrades 1-4, then [TG, TTG] of the 5th (same figures as requirements.html)
+const U={6:[[200,10,100,20],[50,2,25,5],[40,2,20,4],[40,2,20,4],[90,4,45,9],[90,4,45,9],[90,4,45,9],[90,4,45,9]],7:[[240,15,120,30],[60,3,30,7],[48,3,24,6],[48,3,24,6],[108,6,54,13],[108,6,54,13],[108,6,54,13],[108,6,54,13]],8:[[240,20,120,40],[60,5,30,10],[48,4,24,8],[48,4,24,8],[108,9,54,18],[108,9,54,18],[108,9,54,18],[108,9,54,18]]};
+const TOP=15,SV={a:"Servers 1428–1558",b:"Servers 1559–1689"},MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=id=>document.getElementById(id),f=n=>Math.round(n).toLocaleString();
+const GI='<img class="gi" src="truegold.png" alt="">',TI='<img class="gi" src="temperedtruegold.png" alt="">';
+/* levels are stored as upgrades done past TG5: 0 = TG5, 1 = TG5.1, 5 = TG6 ... 15 = TG8 */
+const name=k=>"TG"+(5+Math.floor(k/5))+(k%5?"."+k%5:""),full=l=>(l-5)*5,lvl=k=>5+Math.floor(k/5);
+/* table order: Infirmary last. Indexes stay the same so saved inputs keep working */
+const ORD=[0,1,2,4,5,6,7,3];
+let cur=N.map(()=>0),goal=N.map(()=>0),fill="tr",at=1;/* fill = the quick fill in use, null once they pick their own */
+
+/* prerequisites to finish level l: [building, level] */
+const pre=(b,l)=>b==0?(l==7?[[1,6],[6,6]]:l==8?[[1,7],[5,7]]:[]):b==2?[[1,l],[0,l]]:[[0,l]];
+const reqs=b=>{const r=[];for(let l=lvl(cur[b])+1;l<=lvl(goal[b]);l++)pre(b,l).forEach(([p,q])=>r.push([p,full(q),l]));return r};
+function raise(){let ch=true;while(ch){ch=false;N.forEach((_,b)=>reqs(b).forEach(([p,k])=>{if(goal[p]<k){goal[p]=k;ch=true}}))}}
+function lower(){let ch=true;while(ch){ch=false;N.forEach((_,b)=>{const x=reqs(b).find(([p,k])=>goal[p]<k);if(x){goal[b]=Math.max(cur[b],full(x[2]-1));ch=true}})}}
+function cost(b){let tg=0,tt=0;for(let k=cur[b];k<goal[b];k++){const u=U[6+Math.floor(k/5)][b],i=k%5==4?2:0;tg+=u[i];tt+=u[i+1]}return{tg,tt}}
+const needs=()=>N.reduce((q,_,b)=>{const c=cost(b);return{tg:q.tg+c.tg,tt:q.tt+c.tt}},{tg:0,tt:0});
+
+/* what they have, and whether the picked upgrades fit in it */
+const amt=id=>Math.max(0,Math.floor(+$(id).value||0)),fits=()=>{const n=needs();return n.tg<=amt("tgh")&&n.tt<=amt("tt")};
+/* try building b at level k, prerequisites included. Keeps it if it fits, otherwise puts everything back */
+function tryAt(b,k){const was=goal;goal=[...was];goal[b]=Math.max(goal[b],k);raise();if(fits())return true;goal=was;return false}
+const canAt=(b,k)=>{const was=goal,ok=tryAt(b,k);goal=was;return ok};
+const most=b=>{for(let k=TOP;k>goal[b];k--)if(tryAt(b,k))return};
+function autoFill(){goal=[...cur];raise();if(!fits()){goal=[...cur];return}
+if(fill=="tr")for(let l=6;l<=8;l++)[4,5,6].forEach(b=>tryAt(b,full(l)));
+if(fill=="ch")for(;;){const T0=amt("tgh"),T1=amt("tt"),was=goal;let best=null;/* share of what they have that the next upgrade uses */
+ORD.forEach(b=>{if(goal[b]<TOP&&tryAt(b,goal[b]+1)){const n=needs(),c=n.tg/T0+n.tt/T1;if(!best||c<best.c-1e-12)best={c,g:goal}}goal=was});if(!best)break;goal=best.g}
+(fill=="tr"?[4,5,6,...ORD]:ORD).forEach(most)}
+/* new amounts or levels: refill, or keep their own picks while they still fit */
+function refresh(){goal=goal.map((g,b)=>Math.max(g,cur[b]));raise();if(!fill&&!fits())fill="tr";if(fill)autoFill();render()}
+
+function table(){const lv=at==2,n=needs(),same=cur.every(x=>x==cur[0]),opt=(v,from,ok,mixed)=>(mixed?'<option value="" selected>Mixed</option>':"")+Array.from({length:TOP+1-from},(_,i)=>i+from).map(k=>'<option value="'+k+'"'+(!mixed&&k==v?" selected":"")+(ok&&!ok(k)?" disabled":"")+'>'+name(k)+'</option>').join("");
+let h='<tr><th>Building</th><th>Current</th><th>After today</th><th>'+GI+'TG</th><th>'+TI+'TTG</th></tr>'+(lv?'<tr class="setall"><td>Set all buildings</td><td><select data-cur="all" aria-label="Current level, all buildings">'+opt(cur[0],0,null,!same)+'</select></td><td></td><td></td><td></td></tr>':"");
+const GRP={0:"General",4:"Troops",7:"Other"};
+ORD.forEach(b=>{const x=N[b],c=cost(b),up=goal[b]>cur[b];if(GRP[b])h+='<tr class="grp"><th colspan="5">'+GRP[b]+'</th></tr>';
+h+='<tr'+(up?' class="up"':"")+'><td>'+x+'</td><td>'+(lv?'<select data-cur="'+b+'" aria-label="'+x+' current level">'+opt(cur[b],0)+'</select>':'<span class="cl">'+name(cur[b])+'</span>')+'</td><td>'+(lv?"":cur[b]==TOP?'<span class="full">Maxed</span>':'<span class="gl-c"><select data-goal="'+b+'" aria-label="'+x+' level after today">'+opt(goal[b],cur[b],k=>k<=goal[b]||canAt(b,k))+'</select><button class="clr" data-clr="'+b+'" aria-label="Reset '+x+'" title="Reset"'+(up?"":" disabled")+'>×</button></span>')+'</td><td class="tg">'+f(c.tg)+'</td><td class="tt">'+f(c.tt)+'</td></tr>'});
+$("bt").innerHTML=h+'<tr class="sum"><td>Total spend</td><td></td><td></td><td>'+f(n.tg)+'</td><td>'+f(n.tt)+'</td></tr>'}
+/* phones: the upgrades step as a tap to edit list, like Plan Ahead. open1 = the building that's open */
+let open1=null;const CHV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function list(){const n=needs(),GRP={0:"General",4:"Troops",7:"Other"};let h="";
+const ctl=(b,can)=>{const v=goal[b],lo=cur[b],who=N[b]+" goal level";return'<div class="ml-s"><span>Goal</span><button data-st="-1,'+b+'" aria-label="Lower '+who+'"'+(v<=lo?" disabled":"")+'>−</button><select data-lg="'+b+'" aria-label="'+who+'"'+(v>lo?' class="up"':"")+'>'+Array.from({length:TOP+1-lo},(_,i)=>i+lo).map(x=>'<option value="'+x+'"'+(x===v?" selected":"")+(can(x)?"":" disabled")+'>'+name(x)+'</option>').join("")+'</select><button data-st="1,'+b+'" aria-label="Raise '+who+'"'+(v>=TOP||!can(v+1)?" disabled":"")+'>+</button></div>'};
+ORD.forEach(b=>{const c=cost(b),up=goal[b]>cur[b],can=k=>k<=goal[b]||canAt(b,k);if(GRP[b])h+='<h3 class="sh">'+GRP[b]+'</h3>';
+h+='<div data-row="'+b+'">'+(cur[b]==TOP?'<div class="ml-r off">'+N[b]+'<span>TG8, done</span></div>':'<button class="ml-r" data-op="'+b+'" aria-expanded="'+(open1===b)+'">'+N[b]+'<span>'+name(cur[b])+(up?' → <b>'+name(goal[b])+'</b>':"")+'</span>'+CHV+'</button>'+(open1===b?'<div class="ml-e">'+ctl(b,can)+'<div class="ml-c"><span>'+(up?"Costs "+f(c.tg)+" TG + "+f(c.tt)+" TTG":can(cur[b]+1)?"Not upgrading today":"Not enough left for the next upgrade")+'</span>'+(up?'<button data-lx="'+b+'">Reset</button>':"")+'</div></div>':""))+'</div>'});
+$("ml").innerHTML=h+'<div class="ml-t"><span>Total spend</span><span>'+f(n.tg)+' TG + '+f(n.tt)+' TTG</span></div>'}
+/* say which other buildings moved because of prerequisites */
+function others(b,was){const o=ORD.filter(x=>x!=b&&goal[x]!=was[x]).map(x=>N[x]+" to "+name(goal[x]));$("auto").textContent=o.length?"Changed to match the prerequisites: "+o.join(", ")+".":""}
+/* x on a building other upgrades need: say why it stays */
+let tmr;function flash(b){const by=ORD.filter(x=>x!=b&&reqs(x).some(([p,k])=>p==b&&k==goal[b])).map(x=>name(goal[x])+" "+N[x]),t=$("toast");
+t.textContent=N[b]+" must be upgraded to "+name(goal[b])+" for your "+(by.length>1?by.slice(0,-1).join(", ")+" and "+by[by.length-1]+" upgrades":by[0]+" upgrade")+".";
+t.classList.add("on");clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove("on"),5000);$("bt").querySelector('[data-goal="'+b+'"]').closest("tr").classList.add("hit");$("ml").querySelector('[data-row="'+b+'"]').classList.add("hit")}
+function resetOne(b){goal[b]=cur[b];raise();fill=null;$("auto").textContent="";$("toast").classList.remove("on");render();if(goal[b]>cur[b])flash(b)}
+$("bt").onclick=e=>{const c=e.target.closest("[data-clr]");if(!c)return;resetOne(+c.dataset.clr);$("bt").querySelector('[data-goal="'+c.dataset.clr+'"]').focus()};
+function setLevel(isC,k,v){if(isC){(k=="all"?N.map((_,b)=>b):[+k]).forEach(b=>cur[b]=v);$("auto").textContent="";refresh();return}
+const b=+k,was=[...goal],down=v<goal[b];goal[b]=v;down?lower():raise();if(!fits())goal=was;else fill=null;others(b,was);render()}
+$("bt").onchange=e=>{const s=e.target,isC=s.dataset.cur!==undefined,k=isC?s.dataset.cur:s.dataset.goal;if(s.value==="")return;setLevel(isC,k,+s.value);$("bt").querySelector(isC?'[data-cur="'+k+'"]':'[data-goal="'+k+'"]').focus()};
+const back=(...q)=>{const e=q.map(x=>$("ml").querySelector(x)).find(x=>x&&!x.disabled);if(e)e.focus({preventScroll:true})};
+$("ml").onchange=e=>{const k=e.target.dataset.lg;setLevel(false,k,+e.target.value);back('[data-lg="'+k+'"]')};
+$("ml").onclick=e=>{const o=e.target.closest("[data-op]"),t=e.target.closest("[data-st]"),x=e.target.closest("[data-lx]");
+if(o){const k=+o.dataset.op;open1=open1===k?null:k;list();back('[data-op="'+k+'"]')}
+if(t){const[d,k]=t.dataset.st.split(",");setLevel(false,k,goal[k]+ +d);back('[data-st="'+t.dataset.st+'"]','[data-lg="'+k+'"]')}
+if(x){resetOne(+x.dataset.lx);back('[data-op="'+x.dataset.lx+'"]')}};
+document.querySelectorAll("[data-fill]").forEach(b=>b.onclick=()=>{fill=b.dataset.fill;$("auto").textContent="";autoFill();render()});
+$("clr").onclick=()=>{fill=null;goal=[...cur];raise();$("auto").textContent="";render()};
+
+/* an order that works: each building goes as far as its prerequisites allow, then the next one */
+function order(){const c=[...cur],out=[];let ch=true;while(ch){ch=false;ORD.forEach(b=>{const from=c[b];let tg=0,tt=0;while(c[b]<goal[b]){const i=c[b]%5==4?2:0,l=lvl(c[b])+1;if(i&&pre(b,l).some(([p,q])=>c[p]<full(q)))break;const u=U[l][b];tg+=u[i];tt+=u[i+1];c[b]++}
+if(c[b]>from){ch=true;out.push({b,from,to:c[b],tg,tt})}})}return out}
+const part=(ic,label,v)=>'<div><span>'+ic+label+'</span><b>'+v+'</b></div>';
+function results(n){const d=new Date(),o=order();
+$("res").innerHTML='<h2>Your Spend for '+MS[d.getUTCMonth()]+" "+d.getUTCDate()+", "+d.getUTCFullYear()+'</h2><div class="spg"><div><h3 class="sh">Upgrade in This Order:</h3><ol class="ord">'+o.map((x,i)=>'<li><i>'+(i+1)+'</i><span><b>'+N[x.b]+'</b><small>'+f(x.tg)+' TG + '+f(x.tt)+' TTG</small></span><em><small>'+name(x.from)+' → </small><b class="sm-lv">'+name(x.to)+'</b></em></li>').join("")+'</ol></div><div><h3 class="sh">You’ll Spend:</h3><div class="tl wide">'+part(GI,"TG",f(n.tg))+part(TI,"TTG",f(n.tt))+'</div><h3 class="sh">Left Over:</h3><div class="tl wide">'+part(GI,"TG",f(amt("tgh")-n.tg))+part(TI,"TTG",f(amt("tt")-n.tt))+'</div></div></div><p class="note">This only counts TG and TTG. Each upgrade also needs its build time and other resources, and some have to finish before the next one can start.</p>'}
+
+/* steps */
+const has=()=>amt("tgh")>0&&amt("tt")>0,ready=n=>n==1||(n==2||n==3?has():n==4&&has()&&needs().tg>0);
+function render(){const n=needs(),slot=$("p"+(at==2?2:3)).querySelector("[data-slot]");if($("tw").parentNode!=slot)slot.append($("tw"));$("wiz").classList.toggle("lvls",at==2);table();if(at==3)list();
+const maxed=cur.every(x=>x==TOP),stuck=!maxed&&!ORD.some(b=>cur[b]<TOP&&(goal[b]>cur[b]||canAt(b,cur[b]+1)));$("some").hidden=maxed||stuck;
+$("none").innerHTML=maxed?"<b>All your buildings are already TG8.</b> There’s nothing left to upgrade.":stuck?"<b>You don’t have enough for any upgrade yet.</b> Use <a href='goal.html'>Plan Ahead</a> to see how much to refine.":"";
+$("left").innerHTML=part(GI,"TG left",f(amt("tgh")-n.tg))+part(TI,"TTG left",f(amt("tt")-n.tt));
+document.querySelectorAll("[data-fill]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.fill==fill));$("clr").disabled=!n.tg;$("need1").hidden=has();$("need3").hidden=n.tg>0||maxed||stuck;
+if(n.tg)results(n);steps();save()}
+function steps(){document.querySelectorAll("[data-step]").forEach(b=>b.disabled=!ready(+b.dataset.step));document.querySelectorAll("[data-rel]").forEach(b=>b.disabled=!ready(at+ +b.dataset.rel));
+[...$("steps").children].forEach((li,i)=>{li.className=i+1<at?"done":i+1==at?"now":"";i+1==at?li.firstChild.setAttribute("aria-current","step"):li.firstChild.removeAttribute("aria-current")});
+[1,2,3,4].forEach(i=>$("p"+i).hidden=i!=at)}
+function goTo(n){at=n;open1=null;$("auto").textContent="";render();$("steps").scrollIntoView();const h=$("p"+n).querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true})}
+$("wiz").addEventListener("click",e=>{const b=e.target.closest("[data-rel],[data-step]");if(!b)return;const n=b.dataset.step?+b.dataset.step:at+ +b.dataset.rel;if(ready(n))goTo(n)});
+$("tgh").oninput=$("tt").oninput=refresh;
+
+/* remember the inputs on this device. First visit starts from what they entered on Plan Ahead */
+function save(){try{localStorage.setItem("tgUseToday",JSON.stringify({cur,goal,fill,tg:$("tgh").value,tt:$("tt").value}))}catch(e){}}
+try{$("srvr").textContent=SV[localStorage.getItem("tgGroup")]||"";const own=localStorage.getItem("tgUseToday"),s=JSON.parse(own||localStorage.getItem("tgMyGoal")||"null"),good=a=>Array.isArray(a)&&a.length==N.length&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=TOP);
+if(s&&good(s.cur)){cur=s.cur;$("tgh").value=Math.max(0,+s.tg||0);$("tt").value=Math.max(0,+s.tt||0);if(own&&good(s.goal)){goal=s.goal;fill=["tc","tr","ch"].includes(s.fill)?s.fill:null}}}catch(e){}
+refresh();
+</script></body></html>

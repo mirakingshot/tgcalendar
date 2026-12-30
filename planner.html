@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Hidden page: nothing links here. Open it at planner.html (index.html?planner still works too). -->
+<title>Truegold Calendar Planner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#EEF0F7;--shell:#fff;--side:#FCFCFE;--tx:#1C1E3C;--mu:#9A9DB5;--ln:#EEEFF5;--soft:#F7F8FC;--pr:#5352D4;--prt:#ECECFC;--co:#F86F6B;--cot:#FEEDEC;--ye:#F2B53C;--yet:#FFF5DE;--s:36px;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+
+/* shell */
+.shell{max-width:1320px;margin:28px auto;display:grid;grid-template-columns:244px minmax(0,1fr);background:var(--shell);border-radius:32px;box-shadow:0 30px 80px rgba(70,80,140,.10);overflow:hidden}
+.sidebar{background:var(--side);padding:34px 22px 26px;display:flex;flex-direction:column;border-right:1px solid var(--ln)}
+.brand{font-size:22px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;margin:0 12px 44px}.brand em,.brand i{font-style:normal;color:var(--pr)}
+.side-nav{display:flex;flex-direction:column;gap:8px}
+.side-nav a{position:relative;display:flex;align-items:center;gap:14px;min-height:46px;padding:10px 14px;line-height:1.25;border-radius:14px;color:var(--mu);text-decoration:none;font-weight:600}
+.side-nav a:hover{color:var(--tx)}
+.side-nav a.active{background:var(--cot);color:var(--tx);font-weight:700}.side-nav a.active svg{color:var(--pr)}
+.side-nav a.active:after{content:"";position:absolute;right:-23px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--pr)}
+.side-nav svg{width:20px;height:20px;flex:none}
+.nav-label{margin:0 14px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#B5B8CC}
+.side-nav+.nav-label{margin-top:30px}
+.ml{display:none}
+.sub{display:flex;flex-direction:column;gap:2px;margin:2px 0 6px 23px;padding-left:9px;border-left:1.5px solid var(--ln)}
+.sub span{white-space:nowrap}
+.srv{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px;border:0;border-radius:12px;background:none;color:var(--mu);text-align:left;cursor:pointer;transition:background .15s}
+.srv:hover{color:var(--tx);background:var(--soft)}
+.srv>span{display:flex;flex-direction:column;min-width:0}
+.srv b{font-size:13px;font-weight:600;line-height:1.3}.srv span small{font-size:11px;color:var(--mu)}
+.dt{width:34px;height:34px;flex:none;border-radius:10px;background:var(--soft);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px;line-height:1}
+.dt small{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:2px}
+.srv[aria-pressed=true]{color:var(--tx)}.srv[aria-pressed=true] b{font-weight:700;color:var(--pr)}
+.srv[aria-pressed=true] .dt{background:var(--pr);color:#fff;box-shadow:0 6px 14px rgba(83,82,212,.3)}.srv[aria-pressed=true] .dt small{color:rgba(255,255,255,.75)}.pill{margin-left:auto;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--pr);color:#fff}
+.promo{margin-top:auto;padding:22px 16px;border-radius:20px;background:var(--soft);text-align:center}
+.promo i{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--cot);color:var(--co);display:grid;place-items:center}
+.promo i svg{width:22px;height:22px}
+.promo span{display:block;font-size:12px;color:var(--mu)}.promo b{display:block;font-weight:700;margin-top:2px}
+
+.workspace{min-width:0;padding:34px 32px 26px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:26px}
+.topbar h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.topbar p{margin:4px 0 0;color:var(--mu);font-size:13px;max-width:620px}
+.profile{display:flex;align-items:center;gap:12px;flex:none;flex-wrap:wrap}
+.cdn{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.profile .cdl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#B5B8CC}
+.profile .cdv{display:flex;gap:6px}
+.profile .cdt{width:46px;height:46px;border-radius:12px;background:var(--prt);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.profile .cdt b{font-size:17px;font-weight:800;color:var(--pr);font-variant-numeric:tabular-nums;text-align:center}
+.profile .cdt small{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-top:3px}
+.profile .cdt:first-child{background:var(--pr);box-shadow:0 6px 14px rgba(83,82,212,.3)}.profile .cdt:first-child b{color:#fff}.profile .cdt:first-child small{color:rgba(255,255,255,.75)}
+@media(max-width:720px){.profile .cdt{width:38px;height:40px;border-radius:10px}.profile .cdt b{font-size:15px}.profile .cdv{gap:4px}}
+.profile .cd-live{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:var(--cot);color:var(--co);font-size:13px;font-weight:800}
+.cd-live i{width:8px;height:8px;border-radius:50%;background:var(--co);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(248,111,107,.5)}100%{box-shadow:0 0 0 8px rgba(248,111,107,0)}}
+@media(prefers-reduced-motion:reduce){.cd-live i{animation:none}}
+.lazy{padding:8px 14px;border:0;border-radius:12px;background:var(--co);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 6px 14px rgba(248,111,107,.3)}.lazy:hover{filter:brightness(1.05)}
+dialog#lz{width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:22px;border:0;border-radius:24px;background:#fff;color:var(--tx);box-shadow:0 30px 80px rgba(28,30,60,.3);overflow:auto}
+dialog#lz::backdrop,dialog#sm::backdrop{background:rgba(28,30,60,.45)}
+dialog#sm{width:min(920px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:22px;border:0;border-radius:24px;background:#fff;color:var(--tx);box-shadow:0 30px 80px rgba(28,30,60,.3);overflow:auto}
+.sumbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 22px;padding:15px;border:0;border-radius:18px;background:linear-gradient(135deg,#7372EA,var(--pr));color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(83,82,212,.28)}
+.sumbtn svg{width:20px;height:20px}.sumbtn:hover{filter:brightness(1.06)}
+@media(max-width:720px){.sumbtn{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;max-width:calc(100vw - 32px);margin:0;padding:11px 18px;border-radius:999px;font-size:13px;white-space:nowrap;z-index:20;box-shadow:0 10px 26px rgba(83,82,212,.4)}.sumbtn svg{width:16px;height:16px}body:has(#sumb:not([hidden])) .workspace{padding-bottom:80px}}
+#sumb[hidden]{display:none!important}
+.sm-tot{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;padding:20px 22px;border-radius:20px;background:var(--prt);margin-bottom:18px}
+.sm-tot span{display:block;font-size:12px;font-weight:800;color:var(--pr);text-transform:uppercase;letter-spacing:.06em}
+.sm-tot strong{display:block;font-size:52px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sm-tot strong small{font-size:20px;color:var(--mu);margin-left:8px;letter-spacing:0}
+.sm-bd{display:flex;gap:8px;flex-wrap:wrap}.sm-bd div{background:#fff;border-radius:12px;padding:8px 12px;font-size:11px;color:var(--mu)}.sm-bd b{display:block;font-size:15px;color:var(--tx);font-variant-numeric:tabular-nums}
+.sm-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.sm-cals{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.sm-cal{--s:28px}.sm-cal h3{margin:0 0 8px;font-size:14px;font-weight:800}
+.sm-cal .cal{row-gap:3px}.sm-cal .cal b{padding-bottom:4px;font-size:9px}.sm-cal .n{font-size:11px;border-radius:9px}.sm-cal .m{height:11px;font-size:9px}
+.sm-leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11px;color:var(--mu)}.sm-leg span{display:flex;align-items:center;gap:6px}.sm-leg i{width:12px;height:12px;border-radius:4px}
+.sm-p{border:1.5px solid var(--ln);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.sm-p h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:700}
+.sm-l{list-style:none;margin:0;padding:0}.sm-l li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--ln);font-size:13px}.sm-l li:first-child{border-top:0}
+.sm-l small{color:var(--mu);font-weight:600}.sm-lv{display:inline-block;min-width:40px;text-align:center;padding:2px 8px;border-radius:7px;background:var(--pr);color:#fff;font-weight:800;font-size:11px}
+.sm-p.p1 .sm-lv{background:var(--ye);color:var(--tx)}
+@media(max-width:760px){.sm-g{grid-template-columns:1fr}.sm-tot strong{font-size:38px}}
+.lz-h{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px}.lz-h h2{margin:0;font-size:18px;font-weight:800}.lz-h p{margin:4px 0 0;font-size:12px;color:var(--mu)}
+.lz-x{width:32px;height:32px;flex:none;border:0;border-radius:10px;background:var(--soft);font-size:18px;line-height:1;cursor:pointer}.lz-x:hover{background:var(--cot);color:var(--co)}
+.lz-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lz-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 16px;border:1.5px solid var(--ln);border-radius:16px}
+.lz-l li:hover{border-color:#D6D6F5}
+.lz-l b{display:block;font-size:13px;font-weight:700;line-height:1.4}
+.lz-st{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lz-st i{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--soft)}.lz-st i.y{background:var(--yet);color:#8A5F00}.lz-st i.p{background:var(--prt);color:var(--pr)}
+.lz-r{text-align:right}.lz-r strong{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}.lz-r small{display:block;font-size:10px;color:var(--mu);font-weight:600;margin-bottom:6px}
+.lz-r button{padding:6px 12px;border:0;border-radius:10px;background:var(--pr);color:#fff;font-size:12px;font-weight:700;cursor:pointer}.lz-r button:hover{filter:brightness(1.1)}
+.lz-l b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lz-l b+b{margin-top:6px}.lz-l b small{font-size:11px;font-weight:600;color:var(--mu)}
+.pp{font-style:normal;font-size:10px;font-weight:800;padding:2px 8px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em}.pp.p1{background:var(--yet);color:#8A5F00}.pp.p2{background:var(--prt);color:var(--pr)}
+.lz-l li.na{background:var(--soft);border-style:dashed;border-color:#D9DAE6}.lz-l li.na:hover{border-color:#D9DAE6}.lz-l li.na b{color:var(--mu);text-decoration:line-through;text-decoration-color:rgba(248,111,107,.6)}.lz-l li.na .pp,.lz-l li.na b small{opacity:.6}
+.lz-l li.na .lz-why b{display:inline;text-decoration:none;color:var(--tx);font-size:12px}
+.lz-note{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:600;color:#8A5F00}.lz-note i{flex:none;width:15px;height:15px;border-radius:50%;background:var(--ye);color:var(--tx);font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+.lz-gl{display:grid;gap:10px}.lz-gl button{padding:16px 18px;border:1.5px solid var(--ln);border-radius:16px;background:#fff;text-align:left;cursor:pointer}.lz-gl button:hover{border-color:var(--pr);background:var(--prt)}.lz-gl b{display:block;font-size:15px}.lz-gl span{font-size:12px;color:var(--mu)}
+.lz-sw>span{white-space:nowrap}.seg2.wrap{flex-wrap:wrap}.lz-sw+.lz-sw{margin-top:-6px}
+.lz-q{margin:0 0 10px;font-size:15px;font-weight:800}
+.lz-sp button{padding:18px}.lz-sp b{font-size:15px;margin-bottom:2px}
+.lz-sw{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:12px;font-weight:600;color:var(--mu)}
+.seg2{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--soft)}.seg2 button{border:0;background:none;padding:6px 12px;border-radius:9px;font-size:12px;font-weight:700;color:var(--mu);cursor:pointer}.seg2 button[aria-pressed=true]{background:#fff;color:var(--pr);box-shadow:0 2px 8px rgba(70,80,140,.12)}
+.lz-why{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:12px;color:var(--tx)}.lz-why i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--co);color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+.lz-no{display:inline-block;padding:6px 12px;border-radius:10px;background:var(--cot);color:var(--co);font-size:12px;font-weight:800;white-space:nowrap}
+.lz-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lz-g button{padding:14px;border:1.5px solid var(--ln);border-radius:16px;background:#fff;text-align:left;cursor:pointer}.lz-g button:hover{border-color:var(--pr);background:var(--prt)}.lz-g b{display:block}.lz-g span{font-size:12px;color:var(--mu)}
+@media(max-width:520px){.lz-l li{grid-template-columns:1fr}.lz-r{display:flex;align-items:center;justify-content:space-between;text-align:left}.lz-r small{margin:0}}
+.profile b{display:block;font-size:13px;text-align:right}.profile div span{display:block;font-size:11px;color:var(--mu);text-align:right}
+.ovl{padding:8px 14px;border-radius:12px;background:var(--tx);color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}.ovl:hover{background:var(--pr)}.ovl.alt{background:var(--prt);color:var(--pr)}.ovl.alt:hover{background:var(--pr);color:#fff}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#8C8BF0,var(--pr));color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 8px 18px rgba(83,82,212,.25)}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.cols:has(#rail[hidden]){grid-template-columns:minmax(0,1fr)}
+#app[hidden],#rail[hidden],#weeks[hidden]{display:none!important}
+.cols>.span{grid-column:1/-1;width:100%}.cols{row-gap:0}#buildings .w{margin-top:14px}
+
+/* cards */
+.card{background:#fff;border-radius:22px;padding:22px;margin-bottom:22px;box-shadow:0 8px 30px rgba(70,80,140,.07)}
+.card h2{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:16px;font-weight:700}
+.hint{position:relative;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--mu);display:inline-grid;place-items:center;font-size:12px;font-weight:800;cursor:help;flex:none}
+.hint:hover,.hint:focus{background:var(--prt);color:var(--pr);outline:none}
+.hint-tip{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);width:280px;max-width:calc(100vw - 32px);padding:12px 14px;border-radius:14px;background:var(--tx);color:#fff;font-size:12px;font-weight:500;line-height:1.5;text-align:left;box-shadow:0 12px 30px rgba(28,30,60,.22);opacity:0;visibility:hidden;transition:opacity .12s;z-index:5;pointer-events:none}
+.hint-tip b{display:block;font-size:13px;margin-bottom:4px}
+.hint:hover .hint-tip,.hint:focus .hint-tip{opacity:1;visibility:visible}
+@media(max-width:720px){.hint-tip{left:auto;right:-40px;transform:none;width:270px}}.step{width:24px;height:24px;border-radius:8px;background:var(--prt);color:var(--pr);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.row.top{margin-top:0}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border:1.5px solid var(--ln);border-radius:16px;background:#fff;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#D6D6F5}
+.opt b{font-size:14px;font-weight:700}.opt span{font-size:12px;color:var(--mu)}
+.opt[aria-pressed=true]{background:var(--prt);border-color:var(--pr)}.opt[aria-pressed=true] b{color:var(--pr)}
+.m-only{display:none}
+label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:6px}
+input,select{width:100%;padding:10px 12px;border:1.5px solid transparent;border-radius:12px;background:var(--soft);font-size:14px}
+input:focus,select:focus{border-color:var(--pr);outline:none}
+.warn{color:var(--co);font-size:13px;font-weight:600;margin-top:8px}.warn:empty{display:none}
+.note{color:var(--mu);font-size:12px;margin:14px 0 0}
+
+/* tables */
+.w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;padding:0 8px 10px;text-align:center;line-height:1.3}
+th small{font-weight:600;text-transform:none;letter-spacing:0}
+td{padding:9px 8px;text-align:center;border-top:1px solid var(--ln)}
+th:first-child,td:first-child{text-align:left}
+#bt td:first-child{font-weight:600}
+.tg{min-width:64px;padding:6px 10px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;color:var(--mu);font-size:12px;font-weight:700;cursor:pointer}
+.tg:hover{border-color:#D6D6F5;color:var(--tx)}
+.tg[aria-pressed=true]{background:var(--pr);border-color:var(--pr);color:#fff;box-shadow:0 5px 12px rgba(83,82,212,.25)}
+.tg.s1[aria-pressed=true]{background:var(--ye);border-color:var(--ye);color:var(--tx);box-shadow:0 5px 12px rgba(242,181,60,.3)}
+body:not(.two) .two-only,body:not(.two) .stg:not(.pdrow){display:none!important}.pdrow{margin-top:16px}.stg{display:flex}
+.stg{align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0}.stg>span{font-size:12px;font-weight:600;color:var(--mu)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--soft)}
+.seg button{display:flex;align-items:center;gap:6px;padding:6px 12px;border:0;border-radius:9px;background:none;color:var(--mu);font-size:12px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--tx);box-shadow:0 2px 8px rgba(70,80,140,.12)}
+.seg i{width:10px;height:10px;border-radius:3px}.k1{background:var(--ye)}.k2{background:var(--pr)}
+.tag{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:6px;background:var(--yet);color:#8A5F00;font-size:10px;font-weight:700}
+.clr{width:26px;height:26px;padding:0;border:0;border-radius:8px;background:var(--cot);color:var(--co);font-weight:700;cursor:pointer;display:inline-grid;place-items:center}
+.clr:disabled{background:var(--soft);color:#C6C8D8;cursor:default}
+#wt td{white-space:nowrap}#wt td:nth-child(3){white-space:normal;min-width:130px}
+.bar{height:6px;background:var(--prt);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--pr);border-radius:3px}
+
+/* summary */
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat b{display:block;font-size:20px;font-weight:800;line-height:1.2}.stat span{display:block;font-size:12px;color:var(--mu)}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;font-style:normal;font-weight:800}
+.ic svg{width:20px;height:20px}
+.i1{background:var(--prt);color:var(--pr)}.i2{background:var(--cot);color:var(--co)}.i3{background:var(--yet);color:var(--ye)}
+.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.ks div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.ks span{display:block;font-size:11px;color:var(--mu)}.ks b{font-size:15px;font-weight:700}
+
+/* calendar */
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#mt{font-size:17px;font-weight:800}
+.nav div{display:flex;gap:8px}
+.nav button{width:30px;height:30px;padding:0;border:1.5px solid var(--ln);border-radius:9px;background:#fff;color:var(--tx);cursor:pointer;display:grid;place-items:center;font-size:16px;line-height:1}
+.nav button#nx:not(:disabled){color:var(--co);border-color:#FBD3D1}
+.nav button:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px}
+.cal b{font-size:10px;font-weight:700;color:var(--mu);text-align:center;text-transform:uppercase;letter-spacing:.04em;padding-bottom:8px}
+.c{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;min-width:0}
+.c:before{content:"";position:absolute;top:0;left:0;right:0;height:var(--s)}
+.c.in:before{background:var(--prt)}
+.c.a:before{left:50%}.c.z:before{right:50%}
+.c.in.rs:before{border-radius:12px 0 0 12px}.c.in.re:before{border-radius:0 12px 12px 0}.c.in.rs.re:before{border-radius:12px}
+.n{position:relative;z-index:1;width:var(--s);height:var(--s);border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:600}
+.c.x .n,.c.off .n{color:#C6C8D8}
+.c.pk{cursor:pointer}.c.pk .n{box-shadow:inset 0 0 0 1.5px var(--pr);color:var(--pr);font-weight:700}
+.c.pk:not(.sel):not(.sel1):hover .n{background:#fff}
+.c.in1:before{background:var(--yet)}
+.c.st .n,.c.sel .n{background:var(--pr);color:#fff;box-shadow:0 6px 14px rgba(83,82,212,.32)}
+.c.sel1 .n{background:var(--ye);color:var(--tx);box-shadow:0 6px 14px rgba(242,181,60,.35)}
+.c.rl .n{background:var(--co);color:#fff;box-shadow:0 6px 14px rgba(248,111,107,.32)}
+.m{height:12px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:700;font-style:normal;color:var(--pr)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--pr)}.dot.kv{background:var(--co)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln);font-size:11px;color:var(--mu)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:5px;flex:none;font-style:normal}
+.lg-ye{background:var(--ye)}.lg-rl{background:var(--co)}.lg-pr{background:var(--pr)}.lg-pk{box-shadow:inset 0 0 0 1.5px var(--pr)}.lg-in{background:var(--prt)}
+.legend i.dot{width:6px;height:6px;margin:0 4px}
+.lg-q{width:auto!important;height:auto!important;color:var(--pr);font-weight:800;font-size:10px}
+
+/* key dates */
+.rail-head{display:flex;justify-content:space-between;align-items:baseline}
+.rail-head span{font-size:12px;color:var(--mu)}
+.kd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.kd li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:stretch}
+.kd time{font-size:11px;color:var(--mu);padding-top:10px}.kd time b{display:block;color:var(--tx);font-size:13px}
+.kd li div{padding:10px 14px;border-radius:0 14px 14px 0;border-left:3px solid var(--pr);background:linear-gradient(90deg,var(--prt),#fff)}
+.kd li.co div{border-color:var(--co);background:linear-gradient(90deg,var(--cot),#fff)}
+.kd li div b{display:block;font-weight:700;color:var(--pr)}.kd li.co div b{color:var(--co)}
+.kd li.ye div{border-color:var(--ye);background:linear-gradient(90deg,var(--yet),#fff)}.kd li.ye div b{color:#8A5F00}
+.kd li div span{font-size:12px;color:var(--mu)}
+.cta{width:100%;margin-top:18px;padding:12px;border:0;border-radius:14px;background:var(--co);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(248,111,107,.3)}
+.cta:hover{filter:brightness(1.04)}
+
+footer{text-align:center;color:var(--mu);font-size:12px;margin-top:6px}
+footer a{color:inherit;font-weight:700;text-decoration:none}
+
+/* responsive */
+@media(max-width:1180px){.shell{grid-template-columns:84px minmax(0,1fr)}.sidebar{padding:30px 14px}.brand{margin:0 0 40px;text-align:center;font-size:18px}.brand em,.brand span{display:none}.side-nav a span,.pill,.srv>span,.nav-label{display:none}.side-nav a{justify-content:center;padding:0}.srv{justify-content:center;padding:4px 0}.sub{margin:4px 0;padding:8px 0;border:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}.jump{margin-top:20px;padding-top:20px;border-top:1px solid var(--ln)}}
+@media(max-width:1000px){.cols{display:flex;flex-direction:column;gap:0}.colmain,#app,.colrail{display:contents}.cols>*>*,#app>*{width:100%}
+#pick{order:1}#start{order:2}#buildings{order:3}#calendar{order:4}#keys{order:5}#results{order:6}#weeks{order:7}footer{order:8}}
+@media(max-width:720px){.shell{display:block;margin:0;border-radius:0;box-shadow:none;background:var(--bg)}.sidebar{display:block;background:none;border:0;padding:20px 16px 0}.brand,.jump,.jl,.ml{display:none}.nav-label.pl{display:block;margin:0 2px 8px}.pages-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pages-nav>a{justify-content:center;padding:0 8px;background:#fff;box-shadow:0 6px 20px rgba(70,80,140,.07);font-size:12px}.pages-nav>a svg{display:none}.pages-nav>a span{display:inline;white-space:normal;text-align:center;line-height:1.2}.pages-nav>a.active{background:var(--prt);box-shadow:inset 0 0 0 1.5px var(--pr)}.pages-nav>a.active:after{display:none}
+.server-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0;padding:0;border:0;order:9;grid-column:1/-1}.server-nav:before{content:"Server group";grid-column:1/-1;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#B5B8CC;margin:0 2px -4px}.srv{justify-content:flex-start;padding:10px;gap:10px;background:#fff;box-shadow:0 6px 20px rgba(70,80,140,.07)}.srv>span{display:flex}.srv b{font-size:13px}.srv[aria-pressed=true]{background:var(--prt);box-shadow:inset 0 0 0 1.5px var(--pr)}.srv[aria-pressed=true]:after{display:none}
+.d-only{display:none}.m-only{display:inline}.workspace{padding:20px 16px}.topbar{flex-direction:column;gap:12px}.avatar{display:none}.topbar h1{font-size:22px}.profile{width:100%;justify-content:space-between}.card{padding:16px;border-radius:20px;margin-bottom:16px}
+#bt th,#bt td{padding-left:2px;padding-right:2px}#bt td:first-child{font-size:12px;line-height:1.25}.tg{min-width:44px;padding:6px 4px}.tg .u{display:none}
+#wt tr:first-child{display:none}#wt tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 0;border-top:1px solid var(--ln)}#wt tr:nth-child(2){border-top:0}
+#wt td{border:0;padding:0;text-align:left;white-space:normal}#wt td:before{content:attr(data-l);display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+#wt td:first-child{grid-column:1/-1;font-weight:700}#wt td:first-child:before{display:none}#wt td:last-child{grid-column:1/-1}}
+@media(max-width:400px){:root{--s:32px}.n{font-size:12px}.legend{grid-template-columns:1fr}}
+@media(max-width:720px){.sidebar .brand{display:block!important;margin:0 2px 18px;text-align:left;font-size:22px}.sidebar .brand em,.sidebar .brand span{display:inline!important}}
+.gi{width:1.3em;height:1.3em;vertical-align:-.32em;margin-right:.3em;object-fit:contain}.gi.gl{width:28px;height:28px;margin:0;vertical-align:middle}.gi.gx{width:46px;height:46px;vertical-align:-5px;margin-right:10px}
+.side-nav a.ext{margin-top:17px}.side-nav a.ext:before{content:"";position:absolute;left:14px;right:14px;top:-13px;height:1px;background:var(--ln)}
+@media(max-width:720px){.side-nav a.ext{grid-column:1/-1;margin-top:9px}.side-nav a.ext:before{top:-9px;left:4px;right:4px;background:#DCDDE8}}
+@media(max-width:720px){.pages-nav>a:nth-of-type(5){grid-column:1/-1}}
+</style></head><body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><span>Mira&rsquo;s</span><i>TG</i><em>Planner</em></div>
+<div class="nav-label pl">Pages</div>
+<div class="nav-label ml">Server group</div>
+<nav class="side-nav pages-nav" aria-label="Pages">
+<a href="planner.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Planner</span></a>
+<div class="sub server-nav" role="group" aria-label="Server group">
+<button class="srv" data-g="a" aria-pressed="false"><i class="dt"><small>Nov</small>23</i><span><b>Nov 23 unlock</b><small>Servers 1428–1558</small></span></button>
+<button class="srv" data-g="b" aria-pressed="false"><i class="dt"><small>Dec</small>21</i><span><b>Dec 21 unlock</b><small>Servers 1559–1689</small></span></button>
+</div>
+<a href="goal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg><span>Plan Ahead</span></a>
+<a href="today.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span>Use Today</span></a>
+<a href="refinement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span>How Refinement Works</span></a>
+<a href="overview.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 7-8"/></svg><span>Overview</span></a>
+<a href="requirements.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12z"/><path d="M9 21v-6h6v6"/></svg><span>Building Requirements</span></a>
+<a href="https://mirakingshot.github.io/" class="ext" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span>My other projects</span></a>
+</nav>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<div><h1>TG6-8 Calendar Planner</h1><p>Pick your TG goal and your targeted prep week. This planner finds the smallest Monday refinement batch that reaches your Tempered Truegold (TTG) goal by then, and lays out each week.</p></div>
+<div class="profile"><button class="lazy" id="lazy">Help me, I’m lazy!</button><div class="cdn" id="cdn" aria-live="off"><span class="cdl" id="cdl">TG6-8 release</span><span class="cdv" id="cdv"></span></div></div>
+</header>
+<div class="cols">
+<div class="colmain">
+<section class="card" id="pick"><h2>Start by picking your server group</h2><p class="note" style="margin:0">Choose <b>Nov 23</b> or <b>Dec 21 unlock</b> <span class="d-only">in the sidebar</span><span class="m-only">above</span> to build your plan.</p></section>
+<div id="app" hidden>
+<section class="card" id="start"><h2><span class="step">1</span>Pick your start date</h2><div class="row top"><button class="opt" id="o1" aria-pressed="true"><b>Release day</b><span id="rd"></span></button><button class="opt" id="o2" aria-pressed="false"><b>Custom start date</b><span>Must be after the release day</span></button></div><div id="cw" hidden style="margin-top:14px;max-width:260px"><label for="cd">Start date</label><input id="cd" type="date"></div><div id="cwr" class="warn"></div><div class="stg pdrow"><span>Construction Prep Day:</span><div class="seg" id="pdp"><button data-pd="0" aria-pressed="true">Mon</button><button data-pd="1" aria-pressed="false">Tue</button><button data-pd="4" aria-pressed="false">Fri</button></div><span>Same prep week; the Monday batch and each day up to it still count.</span></div></section>
+<section class="card" id="buildings"><h2><span class="step">2</span>Buildings to upgrade<span class="hint" tabindex="0" role="button" aria-label="How prerequisites work">?<span class="hint-tip" role="tooltip"><b>Prerequisites are added for you</b>No building can be above the Town Center. A TG7 Town Center needs a TG6 Embassy and Range; a TG8 Town Center needs a TG7 Embassy and Stable. The Command Center needs the Embassy at the same level. Removing an upgrade also removes the ones that depend on it.</span></span></h2>
+<div class="row top"><button class="opt" id="sp1" aria-pressed="true"><b>One spend</b><span>Everything on one prep day</span></button><button class="opt" id="sp2" aria-pressed="false"><b>Two spends</b><span>Finish some first, the rest next prep</span></button></div>
+<div class="stg"><span>Tap cells to set:</span><div class="seg"><button data-stg="1" aria-pressed="true"><i class="k1"></i>1st spend</button><button data-stg="2" aria-pressed="false"><i class="k2"></i>2nd spend</button></div><span id="stgh"></span></div>
+<div class="w"><table id="bt"></table></div>
+<div class="row"><div><label for="cur"><img class="gi" src="temperedtruegold.png" alt="">Current TTG</label><input id="cur" type="number" min="0" value="0"></div>
+<div><label for="mode">Plan for</label><select id="mode"><option value="av">Average luck</option><option value="sh">Shitty luck</option><option value="mn">Guaranteed (worst case)</option></select></div></div></section>
+<section class="card" id="results"><h2 id="pl">Your 6 Week Plan</h2><div id="sum"></div><div id="wr" class="warn"></div></section>
+</div>
+</div>
+<aside class="colrail" id="rail" hidden>
+<section class="card" id="calendar"><h2><span class="step">3</span>Choose your prep day</h2>
+<div class="stg" style="margin:0 0 14px"><span>Picking:</span><div class="seg"><button data-stg="1" aria-pressed="true"><i class="k1"></i>1st spend</button><button data-stg="2" aria-pressed="false"><i class="k2"></i>2nd spend</button></div></div>
+<div class="nav"><span id="mt"></span><div><button id="pv" aria-label="Previous month">‹</button><button id="nx" aria-label="Next month">›</button></div></div>
+<div class="cal" id="cal"></div>
+<div class="legend"><span><i class="lg-rl"></i>TG6-8 release</span><span><i class="lg-pr"></i>Your start / spend day</span><span class="two-only"><i class="lg-ye"></i>1st spend days</span><span><i class="lg-pk"></i>Prep day (tap to pick)</span><span><i class="lg-in"></i>Refining days</span><span><i class="dot kv"></i>KvK battle</span><span><i class="lg-q">×N</i>Refinements that day</span></div>
+<p class="note">Refining starts on your server’s unlock day, when upgrades unlock. Every other day in the band gets 1 refinement, and the prep week’s Monday batch (plus any days up to your prep day) counts because you refine before spending.</p></section>
+<section class="card" id="keys"><div class="rail-head"><h2>Key dates</h2><span id="kdn"></span></div><ul class="kd" id="kd"></ul><button class="cta" id="jump">Show my spend month</button></section>
+</aside>
+<section class="card span" id="weeks" hidden><h2>Week by week</h2><div class="w"><table id="wt"></table></div>
+<p class="note">Weekly cap is 100 refinements: the Monday batch plus 1 per day Tuesday to Sunday. The first refinement each day costs half. Costs: 20/50/100/130/160 TG per refinement across each block of 20. Average TTG per refinement is estimated from the planner’s strategy table, so treat averages as close approximations.</p></section>
+<button class="span sumbtn" id="sumb" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="d-only">Show me a quick summary of this plan</span><span class="m-only">Quick summary</span></button>
+<footer class="span">made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></footer>
+</div>
+</div>
+</div>
+<dialog id="lz" aria-labelledby="lzt">
+<div class="lz-h"><div><h2 id="lzt">Help me, I’m lazy!</h2><p id="lzs">Ready-made plans with the total TG each one needs. Pick one and the planner fills everything in.</p></div><button class="lz-x" id="lzx" aria-label="Close">×</button></div>
+<div id="lzb"></div>
+</dialog>
+<dialog id="sm" aria-labelledby="smt">
+<div class="lz-h"><div><h2 id="smt">Plan summary</h2><p id="sms"></p></div><button class="lz-x" id="smx" aria-label="Close">×</button></div>
+<div id="smb"></div>
+</dialog>
+<script>
+const T=[20,50,100,130,160],MN=[1,2,3,3,3],AV=[1.45,2.15,3.18,3.435,3.71];
+/* shitty luck: the TTG total that 75% of players reach or beat (average minus .6745 standard deviations). VR = variance of one refinement per tier, from the odds on the refinement page */
+const VR=[0.4475,0.1275,0.2176,0.8958,2.1559],Z75=.6745,p75=(av,vr,mn)=>Math.max(mn,av-Z75*Math.sqrt(vr));
+/* add weeks up, then read the TTG total for a luck setting. share() splits a shitty-luck total back over its weeks */
+const add=(...a)=>a.reduce((q,x)=>({mn:q.mn+x.mn,av:q.av+x.av,vr:q.vr+x.vr}),{mn:0,av:0,vr:0}),got=(q,m)=>m=="sh"?p75(q.av,q.vr,q.mn):q[m];
+const share=(rs,m)=>{if(m!="sh")return rs.map(x=>x[m]);const q=add(...rs),d=q.av-got(q,m);return rs.map(x=>x.av-(q.vr?d*x.vr/q.vr:0))};
+const N=["Town Center","Embassy","Command Center","Infirmary","Barracks","Stable","Range","War Academy"];
+const C={6:[[900,60],[225,13],[180,12],[180,12],[405,25],[405,25],[405,25],[405,25]],7:[[1080,90],[270,19],[216,18],[216,18],[486,37],[486,37],[486,37],[486,37]],8:[[1080,120],[270,30],[216,24],[216,24],[486,54],[486,54],[486,54],[486,54]]};
+const S=new Set([0,1,2,4,5,6].flatMap(b=>[6,7,8].map(l=>l+"-"+b)));
+const UNL={a:new Date(2026,10,23),b:new Date(2026,11,21)};let START=UNL.b,ST=UNL.b;const DAY=864e5,MS=["January","February","March","April","May","June","July","August","September","October","November","December"],DW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+let curG=null,sel=5,sel1=1,pd=0,TWO=false,stg=1,vm=new Date(2026,11,1);const S1=new Set(["6-0","7-0","6-1","7-1","6-2","6-4","7-4","6-5","7-5","6-6","7-6"]),WM={};
+const $=id=>document.getElementById(id),f=n=>Math.round(n).toLocaleString();
+const ICAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+const wk=B=>{let tg=0,mn=0,av=0,vr=0;for(let i=1;i<=B+6;i++){const t=Math.floor((i-1)/20);let p=T[t];if(i==1||i>B)p/=2;tg+=p;mn+=MN[t];av+=AV[t];vr+=VR[t]}return{tg,mn,av,vr}};
+const wkN=(B,n)=>{let tg=0,mn=0,av=0,vr=0;for(let i=1;i<=B+n-1;i++){const t=Math.floor((i-1)/20);let p=T[t];if(i==1||i>B)p/=2;tg+=p;mn+=MN[t];av+=AV[t];vr+=VR[t]}return{tg,mn,av,vr}};
+const dOf=n=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+n),dn=d=>Math.round((d-START)/DAY),iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function weeks(){const o=(ST.getDay()+6)%7,s=dn(ST),a=[];for(let m=s-o;m<sel*7;m+=7)a.push(m==s-o?{s:s,n:7-o}:{s:m,n:7});a.push({s:sel*7,n:1+pd,fin:1});return a}
+const wkOf=d=>Math.round((d-START)/DAY/7),addD=(d,n)=>new Date(d.getTime()+n*DAY);
+const fm=d=>MS[d.getMonth()].slice(0,3)+" "+d.getDate();
+const wkM=(B,n)=>WM[B*8+n]||(WM[B*8+n]=wkN(B,n));
+function firstPrep(){let s=1;while(s*7<dn(ST))s+=4;return s}
+function needs(X=S){let tg=0,tt=0;X.forEach(k=>{const[l,b]=k.split("-");tg+=C[l][b][0];tt+=C[l][b][1]});return{tg,tt}}
+function build(){let h="<tr><th>Building</th><th>TG6<br><small><img class='gi' src='temperedtruegold.png' alt=''>TTG</small></th><th>TG7<br><small><img class='gi' src='temperedtruegold.png' alt=''>TTG</small></th><th>TG8<br><small><img class='gi' src='temperedtruegold.png' alt=''>TTG</small></th><th></th></tr>";
+N.forEach((n,b)=>{h+="<tr><td>"+n+"</td>"+[6,7,8].map(l=>{const k=l+"-"+b,one=TWO&&S1.has(k);return '<td><button class="tg'+(one?' s1':'')+'" data-k="'+k+'" aria-pressed="'+S.has(k)+'"'+(TWO&&S.has(k)?' title="'+(one?'1st':'2nd')+' spend"':'')+'>'+C[l][b][1]+'<span class="u"> TTG</span></button></td>'}).join("")+'<td><button class="clr" data-c="'+b+'" aria-label="Clear '+n+'"'+([6,7,8].some(l=>S.has(l+"-"+b))?"":" disabled")+'>×</button></td></tr>'});
+$("bt").innerHTML=h;
+$("bt").onclick=e=>{const t=e.target.closest("button");if(!t)return;const c=t.dataset.c;if(c!==undefined){[6,7,8].forEach(l=>S.delete(l+"-"+c));fixS();build();render();return}const k=t.dataset.k;if(!k)return;
+if(TWO&&stg==1){if(S1.has(k)){S1.delete(k);prune(S1)}else deps(k).forEach(x=>{S.add(x);S1.add(x)})}
+else if(TWO&&S1.has(k)){S1.delete(k);prune(S1)}
+else if(S.has(k)){S.delete(k);fixS()}else deps(k).forEach(x=>S.add(x));
+build();render()}}
+// prerequisites: lower level of same building; nothing above the Town Center; TG7 TC needs TG6 Embassy + Range, TG8 TC needs TG7 Embassy + Stable; Command Center needs same-level Embassy
+function req(k){const l=+k[0],b=+k.slice(2),r=[];if(l>6)r.push((l-1)+"-"+b);if(b)r.push(l+"-0");if(b==0&&l>6)r.push((l-1)+"-1",l==7?"6-6":"7-5");if(b==2)r.push(l+"-1");return r}
+function deps(k){const o=new Set(),st=[k];while(st.length){const x=st.pop();if(!o.has(x)){o.add(x);st.push(...req(x))}}return o}
+function prune(X){let ch=true;while(ch){ch=false;X.forEach(k=>{if(req(k).some(y=>!X.has(y))){X.delete(k);ch=true}})}}
+function fixS(){prune(S);S1.forEach(k=>{if(!S.has(k))S1.delete(k)});prune(S1)}
+function cal(p=plan()){const y=vm.getFullYear(),m=vm.getMonth(),pad=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate(),end=sel*7+pd,e1=TWO?sel1*7+pd:-1e9,s0=dn(ST);
+$('mt').textContent=MS[m]+', '+y;$('pv').disabled=y*12+m<=START.getFullYear()*12+START.getMonth();$('nx').disabled=y==2027&&m==5;
+let h=DW.map(x=>'<b>'+x+'</b>').join('');
+for(let i=pad;i>0;i--)h+='<div class="c x"><span class="n">'+new Date(y,m,1-i).getDate()+'</span><i class="m"></i></div>';
+for(let d=1;d<=nd;d++){const dt=new Date(y,m,d),dd=dn(dt),ds=dd-s0,w=Math.floor(dd/7),dow=dt.getDay(),mon=dow==1,ms=mon&&w>=1&&w%4==1,pdd=dow==pd+1&&w>=1&&w%4==1,ok=pdd&&ds>=0&&!(TWO&&stg==2&&dd<=e1),pm=addD(dt,-5),kv=dow==6&&wkOf(pm)>=1&&wkOf(pm)%4==1,inP=ds>=0&&dd<=end,bt=ds==0||(mon&&ds>0),fst=TWO&&dd<=e1,B=fst?p.B1:p.B2;
+let k='c',lb=[];
+if(inP)k+=' in'+(fst?' in1':'');if(ds==0)k+=' a';if(dd==end)k+=' z';if(dow==0||d==1)k+=' rs';if(dow==6||d==nd)k+=' re';if(dow==0)k+=' sun';if(ds<0)k+=' off';
+if(dd==0){k+=' rl';lb.push('TG6-8 release')}if(ds==0&&dd!=0){k+=' st';lb.push('Your start')}if(ok)k+=' pk';if(dd==end){k+=' sel';lb.push(TWO?'2nd spend':'Spend day')}if(dd==e1){k+=' sel1';lb.push('1st spend')}if(ms)lb.push('Prep week starts');if(kv)lb.push('KvK battle');
+const cnt=dayN(p,dd,ds,dow);if(inP)lb.push(cnt+' refinement'+(cnt==1?'':'s'));
+const mk=(inP?'×'+cnt:'')+(kv?'<span class="dot kv"></span>':pdd&&!inP?'<span class="dot"></span>':'');
+const body='<span class="n">'+d+'</span><i class="m">'+mk+'</i>',tl=fm(dt)+(lb.length?': '+lb.join(', '):'');
+h+=ok?'<button class="'+k+'" data-w="'+w+'" aria-label="'+tl+'" aria-pressed="'+(dd==end||dd==e1)+'" title="'+tl+'">'+body+'</button>':'<div class="'+k+'" title="'+tl+'">'+body+'</div>'}
+const rem=(7-(pad+nd)%7)%7;for(let i=1;i<=rem;i++)h+='<div class="c x"><span class="n">'+i+'</span><i class="m"></i></div>';
+$('cal').innerHTML=h}
+$("pv").onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);cal()};
+$("nx").onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);cal()};
+$("cal").onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;const w=+b.dataset.w;if(TWO&&stg==1){sel1=w;if(sel<=w)sel=w+4}else sel=w;render()};
+function syncStg(){document.querySelectorAll("[data-stg]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.stg==stg));$("stgh").textContent=stg==1?"Tap a yellow cell again to move it to the 2nd spend.":"Tap a yellow cell to move it to the 2nd spend."}
+document.querySelectorAll("[data-stg]").forEach(x=>x.onclick=()=>{stg=+x.dataset.stg;syncStg();cal()});
+function setTwo(v){TWO=v;$("sp1").setAttribute("aria-pressed",!v);$("sp2").setAttribute("aria-pressed",v);document.body.classList.toggle("two",v);
+if(v){sel1=firstPrep();if(sel<=sel1)sel=sel1+4;if(!S1.size){const h8=[...S].some(k=>k[0]=="8");S.forEach(k=>{if(k[0]=="6"||(h8&&k[0]=="7"))S1.add(k)});prune(S1)}stg=1;syncStg()}build();render()}
+document.querySelectorAll("[data-pd]").forEach(x=>x.onclick=()=>{pd=+x.dataset.pd;document.querySelectorAll("[data-pd]").forEach(y=>y.setAttribute("aria-pressed",y==x));render()});
+$("sp1").onclick=()=>setTwo(false);$("sp2").onclick=()=>setTwo(true);
+$("jump").onclick=()=>{const e=dOf(sel*7+pd);vm=new Date(e.getFullYear(),e.getMonth(),1);cal();$("calendar").scrollIntoView({behavior:"smooth",block:"start"})};
+function plan(){const m=$("mode").value,cur=+$("cur").value||0,n=needs(),W=weeks(),need=Math.max(0,n.tt-cur),R=(b,L)=>add(...L.map(x=>wkM(b,x.n))),c=(b,x)=>wkM(b,x).tg;
+/* ×94 on Monday is the most efficient batch, but the only hard cap is 100 a week. In a spend week only the days up to the spend count,
+   so if ×94 isn't enough, that week's Monday can go up to 100 minus the daily refinements before the spend (Mon 100, Tue 99, Fri 96). */
+const MAXS=100-pd;
+if(!TWO){const tot=b=>got(R(b,W),m);let B=1;while(B<94&&tot(B)<need)B++;if(tot(B)>=need)return{m,B1:B,B2:B,need,ok:true,ok1:true,n,W};
+const base=R(94,W.filter(x=>!x.fin));for(let Y=95;Y<=MAXS;Y++)if(got(add(base,wkM(Y,1+pd)),m)>=need)return{m,B1:94,B2:94,Y,need,ok:true,ok1:true,n,W};return{m,B1:94,B2:94,need,ok:false,ok1:true,n,W}}
+const n1=needs(S1),n2={tg:n.tg-n1.tg,tt:n.tt-n1.tt},e1=sel1*7,pre=W.filter(x=>x.s<e1),post=W.filter(x=>x.s>e1);
+/* the 1st spend needs enough by that day; the 2nd needs enough for both by the end */
+const s1=b=>got(add(R(b,pre),wkM(b,1+pd)),m),Q=[];for(let b=1;b<=94;b++)Q[b]=R(b,post);const by2=(A,b)=>cur+got(add(A,Q[b]),m)>=n.tt-1e-9,k1=b=>pre.reduce((q,x)=>q+c(b,x.n),0)+c(b,7),k2=b=>post.reduce((q,x)=>q+c(b,x.n),0);
+let best=null,f1=0;
+for(let b1=1;b1<=94;b1++){const t1=s1(b1);if(cur+t1<n1.tt)continue;if(!f1)f1=b1;const A=add(R(b1,pre),wkM(b1,7));let b2=1;while(b2<94&&!by2(A,b2))b2++;if(!by2(A,b2))continue;const cost=k1(b1)+k2(b2);if(!best||cost<best.cost)best={b1,b2,cost}}
+if(best)return{m,B1:best.b1,B2:best.b2,need,ok:true,ok1:true,n,n1,n2,W};
+/* fallback: run ×94 weeks and, where needed, a bigger spend-week Monday (X for the 1st spend, Y for the 2nd) */
+const pre94=R(94,pre);let X,sg,A;
+if(f1)A=add(pre94,wkM(94,7));
+else{for(let x=95;x<=MAXS;x++)if(cur+got(add(pre94,wkM(x,1+pd)),m)>=n1.tt){X=x;sg=Math.min(6-pd,100-x-pd);A=add(pre94,wkM(x,1+pd+sg));break}
+if(!X)return{m,B1:94,B2:94,need,ok:false,ok1:false,n,n1,n2,W}}
+const nf94=R(94,post.filter(x=>!x.fin));let b2=1;while(b2<94&&!by2(A,b2))b2++;
+if(by2(A,b2))return{m,B1:94,B2:b2,X,sg,need,ok:true,ok1:true,n,n1,n2,W};
+for(let Y=95;Y<=MAXS;Y++)if(cur+got(add(A,nf94,wkM(Y,1+pd)),m)>=n.tt-1e-9)return{m,B1:94,B2:94,X,sg,Y,need,ok:true,ok1:true,n,n1,n2,W};
+return{m,B1:94,B2:94,X,sg,need,ok:false,ok1:true,n,n1,n2,W}}
+/* refinements for a plan week / day, including the "full 100 on the 1st spend Monday" case */
+function wkRow(p,y){const e1=sel1*7;if(p.Y&&y.fin)return wkN(p.Y,1+pd);return TWO&&p.X&&y.s==e1?wkN(p.X,1+pd+p.sg):wkN(!TWO||y.s<=e1?p.B1:p.B2,y.n)}
+function dayN(p,dd,ds,dow){const e1=sel1*7;if(p.Y&&dd==sel*7)return p.Y;if(TWO&&p.X&&dd>=e1&&dd<e1+7){const k=dd-e1;return k==0?p.X:k<=pd+p.sg?1:0}return ds==0||(dow==1&&ds>0)?(TWO&&dd<=e1+pd?p.B1:p.B2):1}
+function render(){const p=plan(),W=p.W,n=p.n,end=dOf(sel*7+pd),e1=sel1*7,d1=dOf(e1+pd),PD=DW[pd+1],dt=pd==0?"":pd==1?", 1 on "+PD:", 1 a day to "+PD,big=x=>"Mon ×"+x+" (above the usual ×94)"+dt,sp=x=>pd?"Mon ×"+x+", 1 a day to "+PD+", then spend":"Mon ×"+x+", then spend",Bw=y=>!TWO||y.s<=e1?p.B1:p.B2,RT=W.reduce((q,y)=>q+wkRow(p,y).tg,0),dif=TWO&&p.B1!=p.B2;
+$("sum").innerHTML='<div class="kp">'+(TWO?'<div class="stat"><i class="ic i3">'+ICAL+'</i><div><b>'+fm(d1)+", "+d1.getFullYear()+'</b><span>1st spend</span></div></div>':'')+'<div class="stat"><i class="ic i1">'+ICAL+'</i><div><b>'+fm(end)+", "+end.getFullYear()+'</b><span>'+(TWO?'2nd spend':'Spend date')+'</span></div></div><div class="stat"><i class="ic i2">×</i><div><b>'+(dif?p.B1+' → '+p.B2:p.B1)+'</b><span>Monday batch</span></div></div>'+(TWO?'':'<div class="stat"><i class="ic i3"><img class="gi gl" src="temperedtruegold.png" alt=""></i><div><b>'+f(p.need)+'</b><span>TTG still needed</span></div></div>')+'</div><div class="ks">'+(TWO?'<div><span><img class="gi" src="temperedtruegold.png" alt="">TTG for 1st / 2nd spend</span><b>'+f(p.n1.tt)+' / '+f(p.n2.tt)+'</b></div>':'')+'<div><span><img class="gi" src="truegold.png" alt="">TG on refining, per week</span><b>'+(dif?f(wk(p.B1).tg)+' → '+f(wk(p.B2).tg):f(wk(p.B1).tg))+'</b></div><div><span><img class="gi" src="truegold.png" alt="">TG on refining, total</span><b>'+f(RT)+'</b></div><div><span><img class="gi" src="truegold.png" alt="">TG for the upgrades</span><b>'+f(n.tg)+'</b></div><div><span><img class="gi" src="truegold.png" alt="">TG needed overall</span><b>'+f(RT+n.tg)+'</b></div></div>';
+if(p.X||p.Y)$("sum").insertAdjacentHTML("beforeend",'<p class="note"><b>Heads up:</b> ×94 on Monday is the most efficient batch, but it isn’t enough here. The only hard limit is 100 refinements a week, and in a spend week only the days up to the spend count, so the plan goes bigger: '+[p.X?'<b>×'+p.X+'</b> on the Monday before the 1st spend ('+fm(d1)+')'+(p.sg!=null?', leaving '+(p.sg?p.sg+' daily refinement'+(p.sg>1?'s':'')+' for the rest of that week':'none for the rest of that week'):''):'',p.Y?'<b>×'+p.Y+'</b> on the Monday before the '+(TWO?'2nd ':'')+'spend ('+fm(end)+')':''].filter(Boolean).join(' and ')+'.</p>');
+$("wr").textContent=TWO&&!S1.size?"Nothing is set for the 1st spend yet. Choose 1st spend above the building table, then tap the cells to finish first.":TWO&&!p.ok1?"Even the full weekly cap (×94 a week and up to ×"+(100-pd)+" on the spend week’s Monday) does not reach the 1st spend goal ("+f(p.n1.tt)+" TTG) by "+fm(d1)+". Pick a later 1st spend Monday or move buildings to the 2nd spend.":p.ok?"":"Even the full weekly cap (×94 a week and up to ×"+(100-pd)+" on the spend week’s Monday) does not reach "+f(p.need)+" TTG by "+(TWO?"the 2nd spend":"this date")+". Choose a later Monday or fewer buildings.";
+let h="<tr><th>Week</th><th>Dates</th><th>Plan</th><th><img class='gi' src='truegold.png' alt=''>TG</th><th><img class='gi' src='temperedtruegold.png' alt=''>TTG this week</th><th><img class='gi' src='temperedtruegold.png' alt=''>Running TTG</th></tr>",run=+$("cur").value||0;const ts=share(W.map(y=>wkRow(p,y)),p.m);
+W.forEach((y,i)=>{const B=Bw(y),q=wkRow(p,y),per=ts[i];run+=per;const mid=TWO&&y.s==e1,pct=Math.min(100,run/Math.max(1,n.tt)*100),a=dOf(y.s),b=dOf(y.s+y.n-1),mon=a.getDay()==1,pl=y.fin?(p.Y?big(p.Y)+", then spend":sp(B))+(TWO?" (2nd)":""):mid?(p.X?big(p.X)+", 1st spend"+(p.sg?", then 1 a day for "+p.sg+" day"+(p.sg>1?"s":""):""):"Mon ×"+B+", 1st spend "+PD+", then 1 a day"):(i==0&&!mon?"Start day ×"+B+(y.n>1?", then 1 a day":""):"Mon ×"+B+", then 1 a day");
+h+='<tr><td data-l="Week">Week '+(i+1)+(i==0?(dn(ST)==0?" (unlock "+fm(START)+")":" (your start)"):"")+'</td><td data-l="Dates">'+(y.n>1?fm(a)+" – "+fm(b):fm(a))+'</td><td data-l="Plan">'+pl+'</td><td data-l="TG">'+f(q.tg)+'</td><td data-l="TTG this week">'+(p.m=="mn"?"≥ ":"≈ ")+f(per)+'</td><td data-l="Running TTG">'+f(run)+" of "+f(n.tt)+(y.fin?"":'<div class="bar"><i style="width:'+pct+'%"></i></div>')+(mid?'<span class="tag">1st spend uses '+f(p.n1.tt)+' TTG</span>':'')+"</td></tr>"});
+$("pl").textContent="Your "+W.length+" Week Plan";$("wt").innerHTML=h;
+const kd=[[START,"TG6-8 release","Upgrades unlock, refining starts","co"]];if(dn(ST)>0)kd.push([ST,"Your start","First refining day, ×"+p.B1,""]);
+if(TWO)kd.push([d1,"1st spend",p.X?big(p.X)+", then spend":sp(p.B1),"ye"]);
+kd.push([end,TWO?"2nd spend":"Spend day",p.Y?big(p.Y)+", then spend":sp(p.B2),""],[dOf(sel*7+5),"KvK battle","Saturday after your spend","co"]);
+$("kdn").textContent=W.length+" weeks";
+$("kd").innerHTML=kd.map(([d,t,s,c])=>'<li class="'+c+'"><time>'+DW[d.getDay()]+'<b>'+fm(d)+'</b></time><div><b>'+t+'</b><span>'+s+'</span></div></li>').join("");
+cal(p)}
+document.querySelectorAll(".srv").forEach(b=>b.onclick=()=>{document.querySelectorAll(".srv").forEach(x=>x.setAttribute("aria-pressed",x==b));START=UNL[b.dataset.g];curG=b.dataset.g;tick();$("cd").min=iso(dOf(1));$("cd").max="2027-06-14";$("cd").value="";$("o1").setAttribute("aria-pressed","true");$("o2").setAttribute("aria-pressed","false");$("cw").hidden=true;$("rd").textContent=fm(START)+", "+START.getFullYear();$("pick").hidden=true;$("app").hidden=false;$("weeks").hidden=false;$("sumb").hidden=false;$("rail").hidden=false;try{history.replaceState(null,"","?g="+b.dataset.g);localStorage.setItem("tgGroup",b.dataset.g)}catch(e){}applyStart()});
+function applyStart(){let v=START,msg="";if($("o2").getAttribute("aria-pressed")=="true"){const p=$("cd").value.split("-"),d=p.length==3?new Date(+p[0],+p[1]-1,+p[2]):null;if(d&&d>START&&d<=new Date(2027,5,14))v=d;else msg="Pick a date after "+fm(START)+" and on or before Jun 14."}
+$("cwr").textContent=msg;ST=v;sel=5;while(sel*7<dn(ST))sel+=4;sel1=firstPrep();if(TWO&&sel<=sel1)sel=sel1+4;vm=new Date(ST.getFullYear(),ST.getMonth(),1);render()}
+$("o1").onclick=()=>{$("o1").setAttribute("aria-pressed","true");$("o2").setAttribute("aria-pressed","false");$("cw").hidden=true;applyStart()};
+$("o2").onclick=()=>{$("o1").setAttribute("aria-pressed","false");$("o2").setAttribute("aria-pressed","true");$("cw").hidden=false;if(!$("cd").value)$("cd").value=iso(dOf(1));applyStart()};
+$("cd").onchange=applyStart;
+$("cur").oninput=render;$("mode").onchange=render;setTwo(true);
+/* quick plan summary */
+function miniCal(y,m,p){const pad=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate(),end=sel*7+pd,e1=TWO?sel1*7+pd:-1e9,s0=dn(ST),blank='<div class="c x"><span class="n"></span><i class="m"></i></div>';
+let h=DW.map(x=>'<b>'+x[0]+'</b>').join('');for(let i=0;i<pad;i++)h+=blank;
+for(let d=1;d<=nd;d++){const dt=new Date(y,m,d),dd=dn(dt),ds=dd-s0,dow=dt.getDay(),inP=ds>=0&&dd<=end,bt=ds==0||(dow==1&&ds>0),fst=TWO&&dd<=e1,B=fst?p.B1:p.B2;let k='c';
+if(inP)k+=' in'+(fst?' in1':'');if(ds==0)k+=' a';if(dd==end)k+=' z';if(dow==0||d==1)k+=' rs';if(dow==6||d==nd)k+=' re';if(ds<0||dd>end)k+=' off';if(dd==0)k+=' rl';if(ds==0&&dd!=0)k+=' st';if(dd==end)k+=' sel';if(dd==e1)k+=' sel1';
+h+='<div class="'+k+'"><span class="n">'+d+'</span><i class="m">'+(inP?'×'+dayN(p,dd,ds,dow):'')+'</i></div>'}
+for(let i=(pad+nd)%7;i&&i<7;i++)h+=blank;return h}
+function summary(){const p=plan(),n=p.n,e1=sel1*7,d1=dOf(e1+pd),d2=dOf(sel*7+pd),RT=p.W.reduce((q,y)=>q+wkRow(p,y).tg,0),dif=TWO&&p.B1!=p.B2,g=document.querySelector('.srv[aria-pressed="true"]');
+const lv=(X,b)=>Math.max(0,...[6,7,8].filter(l=>X.has(l+"-"+b))),row=(b,l,from)=>'<li><span>'+N[b]+'</span><span>'+(from?'<small>TG'+from+' → </small>':'')+'<b class="sm-lv">TG'+l+'</b></span></li>';
+const blk=(c,label,dt,rows,tt)=>'<div class="sm-p '+c+'"><h3><i class="pp '+c+'">'+label+'</i><span>'+DW[dt.getDay()]+', '+fm(dt)+', '+dt.getFullYear()+'</span></h3><ul class="sm-l">'+(rows.length?rows.join(""):'<li><small>Nothing set for this spend</small></li>')+'</ul><p class="note" style="margin-top:8px">Spends '+f(tt)+' TTG</p></div>';
+let lev;/* assumes every building starts at TG5 */
+if(TWO){const r1=[],r2=[];N.forEach((_,b)=>{const a=lv(S1,b),z=lv(S,b);if(a)r1.push(row(b,a,5));if(z>a)r2.push(row(b,z,a||5))});lev=blk("p1","1st Prep",d1,r1,p.n1.tt)+blk("p2","2nd Prep",d2,r2,p.n2.tt)}
+else{const r=[];N.forEach((_,b)=>{const z=lv(S,b);if(z)r.push(row(b,z,5))});lev=blk("p2","Prep day",d2,r,n.tt)}
+const months=[];let y=ST.getFullYear(),m=ST.getMonth();while(y*12+m<=d2.getFullYear()*12+d2.getMonth()){months.push([y,m]);if(++m>11){m=0;y++}}
+$("sms").textContent=(g?g.querySelector("b").textContent+" · "+g.querySelector("span small").textContent+" · ":"")+p.W.length+"-week plan · "+(TWO?"2 spends":"1 spend")+" · "+({av:"average luck",sh:"shitty luck",mn:"guaranteed"}[$("mode").value]);
+$("smb").innerHTML=(p.ok&&(!TWO||p.ok1)?'':'<p class="warn" style="margin:0 0 12px">'+$("wr").textContent+'</p>')+
+'<div class="sm-tot"><div><span>Total TG needed for this plan</span><strong><img class="gi gx" src="truegold.png" alt="">'+f(RT+n.tg)+'<small>TG</small></strong></div><div class="sm-bd"><div><b>'+f(RT)+'</b>refining</div><div><b>'+f(n.tg)+'</b>upgrades</div><div><b>×'+(dif?p.B1+' → ×'+p.B2:p.B1)+'</b>Monday batch</div></div></div>'+
+'<div class="sm-g"><div><div class="sm-cals">'+months.map(([y,m])=>'<div class="sm-cal"><h3>'+MS[m]+' '+y+'</h3><div class="cal">'+miniCal(y,m,p)+'</div></div>').join("")+'</div><div class="sm-leg"><span><i class="lg-rl"></i>Release</span>'+(TWO?'<span><i class="lg-ye"></i>1st spend</span>':'')+'<span><i class="lg-pr"></i>'+(TWO?'2nd spend':'Spend day')+'</span><span><i class="lg-in"></i>Refining days</span><span><b style="color:var(--pr)">×N</b>Refinements that day</span></div></div><div>'+lev+'</div></div>'}
+$("sumb").onclick=()=>{summary();$("sm").showModal()};
+$("smx").onclick=()=>$("sm").close();
+$("sm").onclick=e=>{if(e.target==$("sm")){const r=$("sm").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("sm").close()}};
+/* release countdown: unlock is 00:00 UTC on the release day */
+const UTCD=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),p2=n=>String(n).padStart(2,"0");
+function tick(){const now=Date.now(),up=Object.keys(UNL).filter(k=>UTCD(UNL[k])>now),g=curG||up[0]||"b",left=UTCD(UNL[g])-now,lbl=fm(UNL[g])+" unlock";
+if(left<=0){$("cdl").textContent=lbl+" · 00:00 UTC";$("cdv").innerHTML='<span class="cd-live"><i></i>TG6-8 is live</span>';$("cdn").classList.add("live");return}
+$("cdn").classList.remove("live");const s=Math.floor(left/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+$("cdl").textContent=lbl+" · 00:00 UTC";$("cdv").innerHTML=[[d,"days"],[p2(h),"hrs"],[p2(m),"min"],[p2(s%60),"sec"]].map(([v,u])=>'<span class="cdt"><b>'+v+'</b><small>'+u+'</small></span>').join("")}
+tick();setInterval(tick,1000);
+/* "Help me, I'm lazy!" presets. Buildings: 0 TC, 1 Embassy, 2 CC, 3 Infirmary, 4 Barracks, 5 Stable, 6 Range, 7 War Academy. Prerequisites are added automatically. */
+const TR=[0,4,5,6],ALL=[0,1,2,3,4,5,6,7];
+const PRESETS=[
+/* mid spend presets are grouped by goal (g) and shown in this order */
+{k:"mid",g:"asap",l1:"TG8 TC, Troops",s2:[[8,TR]],at:1},
+{k:"mid",g:"asap",l1:"TG8 TC + Barracks, TG7 Stable + Range, TG6 CC",l2:"TG8 TC, Troops, Command Center",s1:[[8,[0,4]],[7,[5,6]],[6,[2]]],s2:[[8,[0,2,4,5,6]]]},
+{k:"mid",g:"asap",l1:"TG8 TC + Barracks, TG7 Stable + Range",l2:"TG8 TC, Troops",s1:[[8,[0,4]],[7,[5,6]]],s2:[[8,TR]]},
+{k:"mid",g:"asap",l1:"TG8 TC + Barracks, TG7 Stable, TG6 Range",l2:"TG8 TC, Troops",s1:[[8,[0,4]],[7,[5]],[6,[6]]],s2:[[8,TR]]},
+{k:"mid",g:"jan",l1:"TG7 TC, Troops",l2:"TG8 TC, Troops",s1:[[7,TR]],s2:[[8,TR]]},
+{k:"mid",g:"jan",l1:"TG7 TC, Troops, Command Center",l2:"TG8 TC, Troops, Command Center",s1:[[7,[0,2,4,5,6]]],s2:[[8,[0,2,4,5,6]]]},
+{k:"mid",g:"jan",l1:"TG7 TC, Troops, TG6 Command Center",l2:"TG8 TC, Troops, Command Center",s1:[[7,TR],[6,[2]]],s2:[[8,[0,2,4,5,6]]]},
+{k:"mid",g:"tg7",l1:"TG7 TC, Troops",s2:[[7,TR]],at:1},
+{k:"mid",g:"tg7",l1:"TG7 TC, Troops, Command Center",s2:[[7,[0,2,4,5,6]]],at:1},
+{k:"mid",g:"tg7",l2:"TG7 TC, Troops, Command Center",s2:[[7,[0,2,4,5,6]]]},
+{k:"f2p",l1:"TG6 TC, Troops",l2:"TG7 TC, Troops",s1:[[6,TR]],s2:[[7,TR]]},
+{k:"f2p",l1:"TG6 TC, Troops",s2:[[6,TR]],at:1},
+{k:"f2p",l2:"TG6 TC, Troops",s2:[[6,TR]]}];
+let spend=null;try{spend=localStorage.getItem("tgSpend")}catch(e){}
+const SPEND={f2p:["F2P / low spend","Smaller goals that fit a lighter TG budget"],mid:["Mid spend +","Bigger TG7 and TG8 pushes"]};
+let goal=null,hz=null,LZ=[];try{goal=localStorage.getItem("tgGoal");hz=localStorage.getItem("tgHz")}catch(e){}
+const GOAL={asap:["I’m pushing TG8 ASAP","As much TG8 as possible by the 1st prep"],jan:["I want TG8 by the next prep in January","Before Flamedragon"],tg7:["I’m only focused on TG7 right now","TG7 only, no TG8 yet"]};
+function presetSets(p){const a=new Set(),b=new Set(),add=(X,list)=>(list||[]).forEach(([l,bs])=>bs.forEach(x=>deps(l+"-"+x).forEach(k=>X.add(k))));add(a,p.s1);add(b,p.s2);a.forEach(k=>b.add(k));return{S:b,S1:a}}
+function applyState(p){const q=presetSets(p),p1=firstPrep();S.clear();q.S.forEach(k=>S.add(k));S1.clear();q.S1.forEach(k=>S1.add(k));TWO=!!p.s1;sel1=p1;sel=p.at==1?p1:p1+4}
+function evalPreset(p){const keep={S:[...S],S1:[...S1],TWO,sel,sel1};applyState(p);const r=plan(),e1=sel1*7,RT=r.W.reduce((q,y)=>q+wkRow(r,y).tg,0),cur=+$("cur").value||0,mx=TWO?null:cur+got(add(...r.W.map(y=>wkN(y.fin?100-pd:94,y.n))),r.m),out={tot:RT+r.n.tg,ok:r.ok&&(!TWO||r.ok1),B1:r.B1,B2:r.B2,two:TWO,d1:dOf(sel1*7+pd),d2:dOf(sel*7+pd),mx,need:r.n.tt};
+S.clear();keep.S.forEach(k=>S.add(k));S1.clear();keep.S1.forEach(k=>S1.add(k));TWO=keep.TWO;sel=keep.sel;sel1=keep.sel1;return out}
+/* true when a plan works with average luck but not with shitty luck */
+function okIn(p,m){const s=$("mode"),o=s.value;s.value=m;const r=evalPreset(p);s.value=o;return r.ok}
+const avgOnly=p=>okIn(p,"av")&&!okIn(p,"sh");
+function lazyList(){if($("app").hidden){$("lzb").innerHTML='<p class="note" style="margin:0 0 12px">Pick your server group first so the totals use the right dates.</p><div class="lz-g">'+[...document.querySelectorAll(".srv")].map(b=>'<button data-lg="'+b.dataset.g+'"><b>'+b.querySelector("b").textContent+'</b><span>'+b.querySelector("span small").textContent+'</span></button>').join("")+'</div>';return}
+$("lzs").textContent="Totals use your start date, "+DW[pd+1]+" prep day, current TTG and "+({av:"average luck",sh:"shitty luck",mn:"guaranteed"}[$("mode").value])+" setting. Pick one and the planner fills everything in.";
+if(!SPEND[spend]){$("lzb").innerHTML='<p class="lz-q">I’m more…</p><div class="lz-g lz-sp">'+Object.entries(SPEND).map(([k,[t,s]])=>'<button data-sp="'+k+'"><b>'+t+'</b><span>'+s+'</span></button>').join("")+'</div>';return}
+let seg='<div class="lz-sw"><span>I’m more</span><div class="seg2">'+Object.entries(SPEND).map(([k,[t]])=>'<button data-sp="'+k+'" aria-pressed="'+(k==spend)+'">'+t+'</button>').join("")+'</div></div>';
+const mid=spend=="mid";
+if(mid&&!GOAL[goal]){$("lzb").innerHTML=seg+'<p class="lz-q">My goal…</p><div class="lz-gl">'+Object.entries(GOAL).map(([k,[t,s]])=>'<button data-goal="'+k+'"><b>'+t+'</b><span>'+s+'</span></button>').join("")+'</div>';return}
+if(mid)seg+='<div class="lz-sw"><span>My goal</span><div class="seg2 wrap">'+Object.entries(GOAL).map(([k,[t]])=>'<button data-goal="'+k+'" aria-pressed="'+(k==goal)+'">'+t.replace(/^I’m |^I want /,"").replace(/^./,c=>c.toUpperCase())+'</button>').join("")+'</div></div>';
+const d1t=fm(dOf(firstPrep()*7+pd)),HZ={1:["I only want to look at the "+d1t+" prep right now","FYI: full TG8 won’t be possible, just infantry (Barracks)"],2:["I want to plan for the next 2 preps",d1t+" and the prep 4 weeks after"]};
+if(mid&&!HZ[hz]){$("lzb").innerHTML=seg+'<p class="lz-q">How far ahead?</p><div class="lz-gl">'+Object.entries(HZ).map(([k,[t,s]])=>'<button data-hz="'+k+'"><b>'+t+'</b><span>'+s+'</span></button>').join("")+'</div>';return}
+if(mid)seg+='<div class="lz-sw"><span>Preps</span><div class="seg2">'+[["1",d1t+" only"],["2","Next 2 preps"]].map(([k,t])=>'<button data-hz="'+k+'" aria-pressed="'+(k==hz)+'">'+t+'</button>').join("")+'</div></div>';
+/* "1st prep only": keep just each plan's 1st-prep part */
+let src=PRESETS.filter(p=>p.k==spend&&(!mid||p.g==goal));
+if(mid&&hz=="1")src=src.filter(p=>p.s1||p.at==1).map(p=>p.s1?Object.assign({},p,{s1:undefined,s2:p.s1,l2:undefined,at:1}):p);
+LZ=src;const items=src.map((p,i)=>({p,i,r:evalPreset(p)}));if(!mid)items.sort((a,b)=>(a.r.ok-b.r.ok)||(a.r.tot-b.r.tot));
+$("lzb").innerHTML=seg+'<ul class="lz-l">'+items.map(({p,i,r})=>{const ln=(n,t,d)=>t?'<b><i class="pp p'+n+'">'+(n==1?"1st":"2nd")+' Prep</i>'+t+'<small>'+fm(d)+'</small></b>':"",title=ln(1,p.l1,r.two||p.at==1?r.d1:r.d2)+ln(2,p.l2,r.d2),nt=avgOnly(p)?'<div class="lz-note"><i>!</i>Only possible with average luck. It isn’t attainable with shitty luck.</div>':'';
+if(!r.ok)return'<li class="na"><div>'+title+nt+'<div class="lz-why"><i>✕</i><span>Not possible. '+(r.mx!=null?'Even the full weekly cap (×94 a week, up to ×100 on the spend Monday) only reaches about <b>'+f(r.mx)+'</b> of the <b>'+f(r.need)+'</b> TTG needed by then.':'Even the full weekly cap can’t reach these goals in time.')+'</span></div></div><div class="lz-r"><span class="lz-no">Not possible</span></div></li>';
+return'<li><div>'+title+nt+'<div class="lz-st">'+(r.two?'<i>×'+r.B1+' → ×'+r.B2+' Monday batch</i>':'<i>×'+r.B1+' Monday batch</i>')+'</div></div><div class="lz-r"><strong>'+f(r.tot)+'</strong><small><img class="gi" src="truegold.png" alt="">TG needed in total</small><button data-p="'+i+'">Use this plan</button></div></li>'}).join("")+'</ul><p class="note">Totals include refining plus the upgrade costs. Prerequisites like the Embassy are included automatically.</p>'}
+$("lazy").onclick=()=>{lazyList();$("lz").showModal()};
+$("lzx").onclick=()=>$("lz").close();
+$("lz").onclick=e=>{if(e.target==$("lz")){const r=$("lz").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){$("lz").close();return}}const g=e.target.closest("[data-lg]");if(g){document.querySelector('.srv[data-g="'+g.dataset.lg+'"]').click();lazyList();return}
+const sp=e.target.closest("[data-sp]");if(sp){spend=sp.dataset.sp;try{localStorage.setItem("tgSpend",spend)}catch(x){}lazyList();return}
+const gl=e.target.closest("[data-goal]");if(gl){goal=gl.dataset.goal;try{localStorage.setItem("tgGoal",goal)}catch(x){}lazyList();return}
+const hzb=e.target.closest("[data-hz]");if(hzb){hz=hzb.dataset.hz;try{localStorage.setItem("tgHz",hz)}catch(x){}lazyList();return}
+const b=e.target.closest("[data-p]");if(!b)return;applyState(LZ[+b.dataset.p]);$("sp1").setAttribute("aria-pressed",!TWO);$("sp2").setAttribute("aria-pressed",TWO);document.body.classList.toggle("two",TWO);stg=1;syncStg();build();render();const e2=dOf((TWO?sel1:sel)*7+pd);vm=new Date(e2.getFullYear(),e2.getMonth(),1);cal();$("lz").close();$("results").scrollIntoView({behavior:"smooth",block:"start"})};
+{const g=new URLSearchParams(location.search).get("g"),b=g&&document.querySelector('.srv[data-g="'+g+'"]');if(b)b.click()}
+</script></body></html>
